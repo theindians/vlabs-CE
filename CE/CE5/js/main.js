@@ -1814,7 +1814,7 @@ const Scenes = {
       Dom.hideAll()
       Scenes.setStepHeading(
         "Step 5",
-        "Lift the one side of column and attach CT prop."
+        "Lift the one side of wall and attach CT prop."
       );
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
