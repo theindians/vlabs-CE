@@ -2724,11 +2724,11 @@ let muteBtn = get(".btn-mute");
 muteBtn.addEventListener("click", () => {
   if (isMute) {
     isMute = false;
-    muteBtn.src = "./src/images/speech_off_btn.png";
+    muteBtn.src = "./src/images/speech_on_btn.png";
     muteBtn.title = "Click to Mute";
   } else {
     isMute = true;
-    muteBtn.src = "./src/images/speech_on_btn.png";
+    muteBtn.src = "./src/images/speech_off_btn.png";
     muteBtn.title = "Click to Unmute";
   }
 });
