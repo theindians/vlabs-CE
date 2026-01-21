@@ -3,38 +3,34 @@ let isMute = false;
 
 // * Current Date
 let cd = new Date();
-var currentDateGlobal = `${cd.getDate()} - ${
-  cd.getMonth() + 1
-} - ${cd.getFullYear()}`;
- ;
-
+var currentDateGlobal = `${cd.getDate()} - ${cd.getMonth() + 1} - ${cd.getFullYear()}`;
 // * Quiz object
 const Quiz = {
   quizData: [
     {
-      "question": "Which material is typically used for lightweight formwork in low-rise structures?",
-      "a": "Timber",
-      "b": "Steel",
-      "c": "Aluminum",
-      "d": "Plastic ",
-      "correct": "a"
+      question: "Which material is typically used for lightweight formwork in low-rise structures?",
+      a: "Timber",
+      b: "Steel",
+      c: "Aluminum",
+      d: "Plastic ",
+      correct: "a",
     },
     {
-      "question": "Which type of formwork is recommended for projects requiring fast and repetitive construction cycles?",
-      "a": "Slipform",
-      "b": "Modular formwork",
-      "c": "Tunnel formwork",
-      "d": "Timber formwork ",
-      "correct": "c"
+      question: "Which type of formwork is recommended for projects requiring fast and repetitive construction cycles?",
+      a: "Slipform",
+      b: "Modular formwork",
+      c: "Tunnel formwork",
+      d: "Timber formwork ",
+      correct: "c",
     },
     {
-      "question": "What is one disadvantage of using traditional timber formwork?",
-      "a": "Low cost",
-      "b": "High reuse potential",
-      "c": "Susceptibility to moisture damage",
-      "d": "High durability",
-      "correct": "c"
-    }
+      question: "What is one disadvantage of using traditional timber formwork?",
+      a: "Low cost",
+      b: "High reuse potential",
+      c: "Susceptibility to moisture damage",
+      d: "High durability",
+      correct: "c",
+    },
   ],
   quiz_contianer: document.querySelector(".quiz-container"),
   quiz: document.getElementById("quiz"),
@@ -50,8 +46,6 @@ const Quiz = {
   currentQuiz: 0,
   score: 0,
   loadQuiz() {
-
-    
     if (this.currentQuiz >= this.quizData.length) {
       return;
     }
@@ -76,15 +70,13 @@ const Quiz = {
       if (answerEl.checked) {
         answer = answerEl.id;
       }
-
     });
     this.answerEls.forEach((answerEl) => {
       if (answer != undefined) {
         answerEl.disabled = true;
       }
-
     });
-    
+
     return answer;
   },
 
@@ -104,17 +96,14 @@ const Quiz = {
     // this.ansDom.style.display = "none";
   },
   init() {
-    let okBtn = document.getElementById("quizSubmit") ;
+    let okBtn = document.getElementById("quizSubmit");
     okBtn.textContent = "Submit";
     // onclick for quiz close btn
     // document.querySelector("#closeQuiz").onclick = () => {
     //   this.close();
     // };
     // onclick for quiz submit btn
-    document.getElementById("quizSubmit").onclick = ()=> {
-
-
-      
+    document.getElementById("quizSubmit").onclick = () => {
       // for disable multiple submit
       if (this.loadQuizCallCount - 1 !== this.currentQuiz) {
         return;
@@ -145,10 +134,10 @@ const Quiz = {
         //for ok button
 
         okBtn.textContent = "Ok";
-        okBtn.onclick = function(){
+        okBtn.onclick = function () {
           Quiz.close();
           Quiz.init();
-        }                                                                                                                      
+        };
 
         // to stop the next question
         // if (this.currentQuiz < this.quizData.length) {
@@ -161,9 +150,9 @@ const Quiz = {
         // }
       }
       // this.close();
-    }
+    };
   },
-}
+};
 
 // * ChartJs
 const ChartGraph = {
@@ -191,7 +180,7 @@ const ChartGraph = {
   delete: function () {
     this.ctxBox.style.display = "none";
     this.currGr.destroy();
-   },
+  },
   view: function (num, left, top, height = null, width = null) {
     if (height != null) this.ctxBox.style.height = height + "px!important";
     if (width != null) this.ctxBox.style.width = width + "px!important";
@@ -216,7 +205,7 @@ const ChartGraph = {
           // },
         ],
       },
-      options: { 
+      options: {
         borderWidth: 3,
         scales: {
           y: {
@@ -227,7 +216,7 @@ const ChartGraph = {
     });
     return this;
   },
-}
+};
 
 Quiz.init();
 
@@ -238,31 +227,30 @@ let isPerformNext = false;
 let isRunning = false;
 // to set isProcessRunning and also sync the progressbar + drawer
 // ! and toggle the next btn active / deactive
-function toggleNextBtn(){
-  let nextBtn = document.querySelector(".btn-next")
-  nextBtn.classList.toggle("btn-deactive")
+function toggleNextBtn() {
+  let nextBtn = document.querySelector(".btn-next");
+  nextBtn.classList.toggle("btn-deactive");
 }
 const setIsProcessRunning = (value) => {
   // calling toggle the next
-  if(value != isRunning){
-    toggleNextBtn()
+  if (value != isRunning) {
+    toggleNextBtn();
   }
   // the step is ended
-  if(!value){
-    // reset showArrowMenuItemNumber 
-    Scenes.menuItemNumber = 1
+  if (!value) {
+    // reset showArrowMenuItemNumber
+    Scenes.menuItemNumber = 1;
     setCC("Click 'Next' to go to next step");
     get(".blinkArrow").classList.add("bright");
     Dom.setBlinkArrow(true, 790, 415).play();
-    Scenes.activeAllMenuItems()
+    Scenes.activeAllMenuItems();
   }
   isRunning = value;
-  if(value){
-    Dom.hideAll()
+  if (value) {
+    Dom.hideAll();
     get(".blinkArrow").classList.remove("bright");
     window.speechSynthesis.cancel();
-    if(ccQueue)
-      ccQueue = []
+    if (ccQueue) ccQueue = [];
   }
 };
 
@@ -313,10 +301,7 @@ let student_name = "";
 
 // ! text to audio
 
-const 
-
-
-textToSpeach = (text) => {
+const textToSpeach = (text) => {
   // if(isMute){
   //   return;
   // }
@@ -327,7 +312,7 @@ textToSpeach = (text) => {
   return utterance;
 };
 
-//queue for 
+//queue for
 let ccQueue = [];
 // for subtitile
 let ccObj = null;
@@ -335,24 +320,23 @@ function setCC(text = null, speed = null) {
   if (ccObj != null) {
     ccObj.destroy();
   }
-  
+
   let ccDom = get(".steps-subtitle .subtitle");
   ccQueue.push(text);
   ccObj = new Typed(ccDom, {
     strings: ["", ...ccQueue],
     typeSpeed: 25,
-    onStringTyped(){
-       ;
+    onStringTyped() {
       ccQueue.shift();
       // if(ccQueue.length != 0){
       //   setCC(ccQueue.shift())
       // }
-    }
+    },
   });
   if (!isMute) textToSpeach(text);
   return ccDom;
 }
-   
+
 class Dom {
   constructor(selector) {
     this.item = null;
@@ -361,14 +345,12 @@ class Dom {
     } else {
       this.item = src.get(selector);
     }
-    this.selector = selector
+    this.selector = selector;
     // push
   }
-  hidden(isHidden){
-    if(isHidden == false)
-      this.item.style.visibility = "visible"
-    else
-      this.item.style.visibility = "hidden"
+  hidden(isHidden) {
+    if (isHidden == false) this.item.style.visibility = "visible";
+    else this.item.style.visibility = "hidden";
   }
   setContent(text) {
     this.item.innerHTML = text;
@@ -393,35 +375,25 @@ class Dom {
   get() {
     return this.item;
   }
-  set(
-    left = null,
-    top = null,
-    height = null,
-    width = null,
-    bottom = null,
-    right = null,
-    disp = "block"
-  ) {
+  set(left = null, top = null, height = null, width = null, bottom = null, right = null, disp = "block") {
     //! push for every element
-    this.push()
+    this.push();
 
     // coordinates
-    this.left = left
-    this.top = top
-    this.bottom = bottom
-    this.right = right
-    this.height = height
-    this.width = width
-    this.item.style.opacity = 1
-    this.item.style.transform = "translateX(0) translateY(0)"
+    this.left = left;
+    this.top = top;
+    this.bottom = bottom;
+    this.right = right;
+    this.height = height;
+    this.width = width;
+    this.item.style.opacity = 1;
+    this.item.style.transform = "translateX(0) translateY(0)";
 
     if (this.left !== null) this.item.style.left = String(this.left) + "px";
     if (this.top !== null) this.item.style.top = String(this.top) + "px";
-    if (this.bottom !== null)
-      this.item.style.bottom = String(this.bottom) + "px";
+    if (this.bottom !== null) this.item.style.bottom = String(this.bottom) + "px";
     if (this.right !== null) this.item.style.right = String(this.right) + "px";
-    if (this.height !== null)
-      this.item.style.height = String(this.height) + "px";
+    if (this.height !== null) this.item.style.height = String(this.height) + "px";
     if (this.width !== null) this.item.style.width = String(this.width) + "px";
     this.show(disp);
     return this;
@@ -443,10 +415,10 @@ class Dom {
   // * static elements/objects of anime
   static arrayOfAnimes = [];
   static arrayOfItems = [];
-  static animePush(animeObj){
+  static animePush(animeObj) {
     Dom.arrayOfAnimes.push(animeObj);
   }
-  static resetAnimeItems(){
+  static resetAnimeItems() {
     Dom.arrayOfAnimes = [];
   }
   static hideAll() {
@@ -459,29 +431,19 @@ class Dom {
       i.opacity();
     }
     // * reset animes
-    for (let i of Dom.arrayOfAnimes){
+    for (let i of Dom.arrayOfAnimes) {
       // to reset each anime after back btn pressed
       i.reset();
-    } 
+    }
     Dom.resetItems();
   }
   static resetItems() {
     Dom.arrayOfItems = [];
   }
-  static setBlinkArrow(
-    isX = true,
-    left = null,
-    top = null,
-    height = 60,
-    width = 60,
-    rotate = 0
-  ) {
+  static setBlinkArrow(isX = true, left = null, top = null, height = 60, width = 60, rotate = 0) {
     // because we added the blinkArrow image out of the anime-main
-    top += 130
-    let blinkArrow = new Dom(".blinkArrow")
-      .set(left, top, height, width)
-      .rotate(rotate)
-      .zIndex(200);
+    top += 130;
+    let blinkArrow = new Dom(".blinkArrow").set(left, top, height, width).rotate(rotate).zIndex(200);
     if (isX === -1) {
       blinkArrow.hide();
       return;
@@ -508,8 +470,7 @@ class Dom {
     return blink;
   }
   push() {
-    if(this.selector != ".anime-header")
-      Dom.arrayOfItems.push(this);
+    if (this.selector != ".anime-header") Dom.arrayOfItems.push(this);
     return this;
   }
 }
@@ -709,83 +670,78 @@ const Scenes = {
     contentAdderBox: new Dom(".content-adder-box"),
     btn_save: new Dom(".btn-save"),
     btn_next: new Dom(".btn-next"),
-    
 
     // ! Images starts from here
-    
-back_wall_full : new Dom("back_wall_full"),
-front_connector_1 : new Dom("front_connector_1"),
-front_connector_10 : new Dom("front_connector_10"),
-front_connector_11 : new Dom("front_connector_11"),
-front_connector_12 : new Dom("front_connector_12"),
-front_connector_2 : new Dom("front_connector_2"),
-front_connector_3 : new Dom("front_connector_3"),
-front_connector_4 : new Dom("front_connector_4"),
-front_connector_5 : new Dom("front_connector_5"),
-front_connector_6 : new Dom("front_connector_6"),
-front_connector_7 : new Dom("front_connector_7"),
-front_connector_8 : new Dom("front_connector_8"),
-front_connector_9 : new Dom("front_connector_9"),
-front_connector_nut_1 : new Dom("front_connector_nut_1"),
-front_connector_nut_10 : new Dom("front_connector_nut_10"),
-front_connector_nut_11 : new Dom("front_connector_nut_11"),
-front_connector_nut_12 : new Dom("front_connector_nut_12"),
-front_connector_nut_2 : new Dom("front_connector_nut_2"),
-front_connector_nut_3 : new Dom("front_connector_nut_3"),
-front_connector_nut_4 : new Dom("front_connector_nut_4"),
-front_connector_nut_5 : new Dom("front_connector_nut_5"),
-front_connector_nut_6 : new Dom("front_connector_nut_6"),
-front_connector_nut_7 : new Dom("front_connector_nut_7"),
-front_connector_nut_8 : new Dom("front_connector_nut_8"),
-front_connector_nut_9 : new Dom("front_connector_nut_9"),
-front_ct_prop_1 : new Dom("front_ct_prop_1"),
-front_ct_prop_2 : new Dom("front_ct_prop_2"),
-front_ct_prop_3 : new Dom("front_ct_prop_3"),
-front_ct_prop_4 : new Dom("front_ct_prop_4"),
-front_ct_prop_base_1 : new Dom("front_ct_prop_base_1"),
-front_ct_prop_base_2 : new Dom("front_ct_prop_base_2"),
-front_ct_prop_pin_1 : new Dom("front_ct_prop_pin_1"),
-front_ct_prop_pin_2 : new Dom("front_ct_prop_pin_2"),
-front_ct_prop_pin_3 : new Dom("front_ct_prop_pin_3"),
-front_ct_prop_pin_4 : new Dom("front_ct_prop_pin_4"),
-front_panel_1 : new Dom("front_panel_1"),
-front_panel_2 : new Dom("front_panel_2"),
-front_panel_3 : new Dom("front_panel_3"),
-front_panel_4 : new Dom("front_panel_4"),
-front_panel_5 : new Dom("front_panel_5"),
-front_panel_6 : new Dom("front_panel_6"),
-front_panel_7 : new Dom("front_panel_7"),
-front_panel_8 : new Dom("front_panel_8"),
-front_wedge_pin_1 : new Dom("front_wedge_pin_1"),
-front_wedge_pin_10 : new Dom("front_wedge_pin_10"),
-front_wedge_pin_11 : new Dom("front_wedge_pin_11"),
-front_wedge_pin_12 : new Dom("front_wedge_pin_12"),
-front_wedge_pin_13 : new Dom("front_wedge_pin_13"),
-front_wedge_pin_14 : new Dom("front_wedge_pin_14"),
-front_wedge_pin_2 : new Dom("front_wedge_pin_2"),
-front_wedge_pin_3 : new Dom("front_wedge_pin_3"),
-front_wedge_pin_4 : new Dom("front_wedge_pin_4"),
-front_wedge_pin_5 : new Dom("front_wedge_pin_5"),
-front_wedge_pin_6 : new Dom("front_wedge_pin_6"),
-front_wedge_pin_7 : new Dom("front_wedge_pin_7"),
-front_wedge_pin_8 : new Dom("front_wedge_pin_8"),
-front_wedge_pin_9 : new Dom("front_wedge_pin_9"),
-left_stop_end : new Dom("left_stop_end"),
-left_stop_end_waler_1 : new Dom("left_stop_end_waler_1"),
-left_stop_end_waler_1_nut : new Dom("left_stop_end_waler_1_nut"),
-left_stop_end_waler_2 : new Dom("left_stop_end_waler_2"),
-left_stop_end_waler_2_nut : new Dom("left_stop_end_waler_2_nut"),
-panel_back : new Dom("panel_back"),
-panel_front : new Dom("panel_front"),
-photoscap : new Dom("photoscap"),
-right_stop_end_full : new Dom("right_stop_end_full"),
-temp2 : new Dom("temp2"),
-template_img : new Dom("template_img"),
-objective : new Dom("objective"),
 
-
-
-
+    back_wall_full: new Dom("back_wall_full"),
+    front_connector_1: new Dom("front_connector_1"),
+    front_connector_10: new Dom("front_connector_10"),
+    front_connector_11: new Dom("front_connector_11"),
+    front_connector_12: new Dom("front_connector_12"),
+    front_connector_2: new Dom("front_connector_2"),
+    front_connector_3: new Dom("front_connector_3"),
+    front_connector_4: new Dom("front_connector_4"),
+    front_connector_5: new Dom("front_connector_5"),
+    front_connector_6: new Dom("front_connector_6"),
+    front_connector_7: new Dom("front_connector_7"),
+    front_connector_8: new Dom("front_connector_8"),
+    front_connector_9: new Dom("front_connector_9"),
+    front_connector_nut_1: new Dom("front_connector_nut_1"),
+    front_connector_nut_10: new Dom("front_connector_nut_10"),
+    front_connector_nut_11: new Dom("front_connector_nut_11"),
+    front_connector_nut_12: new Dom("front_connector_nut_12"),
+    front_connector_nut_2: new Dom("front_connector_nut_2"),
+    front_connector_nut_3: new Dom("front_connector_nut_3"),
+    front_connector_nut_4: new Dom("front_connector_nut_4"),
+    front_connector_nut_5: new Dom("front_connector_nut_5"),
+    front_connector_nut_6: new Dom("front_connector_nut_6"),
+    front_connector_nut_7: new Dom("front_connector_nut_7"),
+    front_connector_nut_8: new Dom("front_connector_nut_8"),
+    front_connector_nut_9: new Dom("front_connector_nut_9"),
+    front_ct_prop_1: new Dom("front_ct_prop_1"),
+    front_ct_prop_2: new Dom("front_ct_prop_2"),
+    front_ct_prop_3: new Dom("front_ct_prop_3"),
+    front_ct_prop_4: new Dom("front_ct_prop_4"),
+    front_ct_prop_base_1: new Dom("front_ct_prop_base_1"),
+    front_ct_prop_base_2: new Dom("front_ct_prop_base_2"),
+    front_ct_prop_pin_1: new Dom("front_ct_prop_pin_1"),
+    front_ct_prop_pin_2: new Dom("front_ct_prop_pin_2"),
+    front_ct_prop_pin_3: new Dom("front_ct_prop_pin_3"),
+    front_ct_prop_pin_4: new Dom("front_ct_prop_pin_4"),
+    front_panel_1: new Dom("front_panel_1"),
+    front_panel_2: new Dom("front_panel_2"),
+    front_panel_3: new Dom("front_panel_3"),
+    front_panel_4: new Dom("front_panel_4"),
+    front_panel_5: new Dom("front_panel_5"),
+    front_panel_6: new Dom("front_panel_6"),
+    front_panel_7: new Dom("front_panel_7"),
+    front_panel_8: new Dom("front_panel_8"),
+    front_wedge_pin_1: new Dom("front_wedge_pin_1"),
+    front_wedge_pin_10: new Dom("front_wedge_pin_10"),
+    front_wedge_pin_11: new Dom("front_wedge_pin_11"),
+    front_wedge_pin_12: new Dom("front_wedge_pin_12"),
+    front_wedge_pin_13: new Dom("front_wedge_pin_13"),
+    front_wedge_pin_14: new Dom("front_wedge_pin_14"),
+    front_wedge_pin_2: new Dom("front_wedge_pin_2"),
+    front_wedge_pin_3: new Dom("front_wedge_pin_3"),
+    front_wedge_pin_4: new Dom("front_wedge_pin_4"),
+    front_wedge_pin_5: new Dom("front_wedge_pin_5"),
+    front_wedge_pin_6: new Dom("front_wedge_pin_6"),
+    front_wedge_pin_7: new Dom("front_wedge_pin_7"),
+    front_wedge_pin_8: new Dom("front_wedge_pin_8"),
+    front_wedge_pin_9: new Dom("front_wedge_pin_9"),
+    left_stop_end: new Dom("left_stop_end"),
+    left_stop_end_waler_1: new Dom("left_stop_end_waler_1"),
+    left_stop_end_waler_1_nut: new Dom("left_stop_end_waler_1_nut"),
+    left_stop_end_waler_2: new Dom("left_stop_end_waler_2"),
+    left_stop_end_waler_2_nut: new Dom("left_stop_end_waler_2_nut"),
+    panel_back: new Dom("panel_back"),
+    panel_front: new Dom("panel_front"),
+    photoscap: new Dom("photoscap"),
+    right_stop_end_full: new Dom("right_stop_end_full"),
+    temp2: new Dom("temp2"),
+    template_img: new Dom("template_img"),
+    objective: new Dom("objective"),
   },
   deleteAll() {
     for (i in this.img) {
@@ -804,36 +760,36 @@ objective : new Dom("objective"),
   },
   // ! Show arrow according to menu item number
   menuItemNumber: 1,
-  showArrowForMenuItem(){
-    this.disableInvalidMenuItemsClick()
+  showArrowForMenuItem() {
+    this.disableInvalidMenuItemsClick();
 
-    let menuLeftOffset = get(".content-adder-box").offsetLeft
-    let gapArrowWith = 71
+    let menuLeftOffset = get(".content-adder-box").offsetLeft;
+    let gapArrowWith = 71;
 
-    this.leftGap = menuLeftOffset - gapArrowWith
+    this.leftGap = menuLeftOffset - gapArrowWith;
 
-    let initialFixedTop = -35
-    let gapTopFixed = 50
-    let finalTop = initialFixedTop
+    let initialFixedTop = -35;
+    let gapTopFixed = 50;
+    let finalTop = initialFixedTop;
 
-    for(let i=1;i< this.menuItemNumber;i++){
-      finalTop+=gapTopFixed 
+    for (let i = 1; i < this.menuItemNumber; i++) {
+      finalTop += gapTopFixed;
     }
 
-    this.menuItemNumber++
-    Dom.setBlinkArrow(true, this.leftGap, finalTop).play()
+    this.menuItemNumber++;
+    Dom.setBlinkArrow(true, this.leftGap, finalTop).play();
   },
   // ! to disable menu item clicks
-  disableInvalidMenuItemsClick(){
-    let allMenuItems = getAll(".content-adder-box li")
-    allMenuItems.forEach(menuItem => {
-      menuItem.style.pointerEvents = "none"
-    })
+  disableInvalidMenuItemsClick() {
+    let allMenuItems = getAll(".content-adder-box li");
+    allMenuItems.forEach((menuItem) => {
+      menuItem.style.pointerEvents = "none";
+    });
 
-    allMenuItems[this.menuItemNumber - 1].style.pointerEvents = ""
+    allMenuItems[this.menuItemNumber - 1].style.pointerEvents = "";
   },
-  activeAllMenuItems(){
-    getAll(".content-adder-box li").forEach(item=>item.style.pointerEvents = "")
+  activeAllMenuItems() {
+    getAll(".content-adder-box li").forEach((item) => (item.style.pointerEvents = ""));
   },
   currentStep: 0,
   subCurrentStep: 0,
@@ -860,8 +816,8 @@ objective : new Dom("objective"),
       setIsProcessRunning(true);
 
       // ! set The experiment name
-      let welcomeBoxExpName = get(".welcome-box .title span:nth-child(2)")
-      welcomeBoxExpName.innerHTML = Scenes.experimentNameIntro
+      let welcomeBoxExpName = get(".welcome-box .title span:nth-child(2)");
+      welcomeBoxExpName.innerHTML = Scenes.experimentNameIntro;
 
       // starting elements
 
@@ -884,8 +840,8 @@ objective : new Dom("objective"),
           return;
         }
         // take only first space
-        let spaceIndex = student_name.indexOf(" ")
-        spaceIndex = spaceIndex == -1 ? student_name.length : spaceIndex + 1 
+        let spaceIndex = student_name.indexOf(" ");
+        spaceIndex = spaceIndex == -1 ? student_name.length : spaceIndex + 1;
         let fName = student_name.slice(0, spaceIndex);
         hide(error);
         let tl = anime.timeline({
@@ -922,23 +878,23 @@ objective : new Dom("objective"),
               Scenes.items.talk_cloud.set(450, -40, 180).push();
               setCC("");
             },
-            endDelay:  3000,
+            endDelay: 3000,
             opacity: [0, 1],
           })
           .add({
-            begin(){
-               // to hide previous step images
-               intru.destroy();
-               Dom.hideAll();
+            begin() {
+              // to hide previous step images
+              intru.destroy();
+              Dom.hideAll();
               Scenes.items.welcomeBox.show("flex");
-            }
+            },
           })
-            .add({
-              duration: 12000,
-              complete() {
-                setCC("Click 'Next' to go to next step");
-                Dom.setBlinkArrow(true, 790, 444).play();
-                setIsProcessRunning(false);
+          .add({
+            duration: 12000,
+            complete() {
+              setCC("Click 'Next' to go to next step");
+              Dom.setBlinkArrow(true, 790, 444).play();
+              setIsProcessRunning(false);
             },
           });
       };
@@ -946,280 +902,258 @@ objective : new Dom("objective"),
     }),
     (objective = function () {
       setIsProcessRunning(true);
-      Dom.hideAll()
+      Dom.hideAll();
 
       // to stop current voice
       window.speechSynthesis.cancel();
- 
+
       Scenes.items.welcomeBox.hide();
       Dom.setBlinkArrow(-1);
       setCC("");
-      
+
       // * Required Items
-      Scenes.items.projectIntro.show()
-      Scenes.items.objective.set(47, 83, 360)
-      
+      Scenes.items.projectIntro.show();
+      Scenes.items.objective.set(47, 83, 360);
 
-    anime({
-      duration:4000, 
-      complete(){
-        setIsProcessRunning(false);
-        Dom.setBlinkArrow(true, 790, 415).play();
-        setCC("Click 'Next' to go to next step");
-
-      }
-
-    })
-    return true;
+      anime({
+        duration: 4000,
+        complete() {
+          setIsProcessRunning(false);
+          Dom.setBlinkArrow(true, 790, 415).play();
+          setCC("Click 'Next' to go to next step");
+        },
+      });
+      return true;
     }),
     (step1 = function () {
       setIsProcessRunning(true);
-      Scenes.items.projectIntro.hide()
-      Dom.hideAll()
-      Scenes.setStepHeading(
-        "Step 1",
-        "Construct one side of a wall."
-      );
+      Scenes.items.projectIntro.hide();
+      Dom.hideAll();
+      Scenes.setStepHeading("Step 1", "Construct one side of a wall.");
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
 
       //! Required Items
-     
+
       // ! final pos
 
       // content adder
       Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
-      Scenes.contentAdderAddBtn("Panel")
-      Scenes.contentAdderAddBtn("Wedge Pin")
-      Scenes.contentAdderAddBtn("Props")
-      
-      
-      //!Final position 
+      Scenes.contentAdderAddBtn("Panel");
+      Scenes.contentAdderAddBtn("Wedge Pin");
+      Scenes.contentAdderAddBtn("Props");
+
+      //!Final position
       let panels = [
-        Scenes.items.front_panel_1.set(0,0).zIndex(2).hide(),
-        Scenes.items.front_panel_2.set(0,0).zIndex(2).hide(),
-        Scenes.items.front_panel_3.set(0,0).zIndex(2).hide(),
-        Scenes.items.front_panel_4.set(0,0).zIndex(2).hide(),
-        Scenes.items.front_panel_5.set(0,0).zIndex(2).hide(),
-        Scenes.items.front_panel_6.set(0,0).zIndex(2).hide(),
-        Scenes.items.front_panel_7.set(0,0).zIndex(2).hide(),
-        Scenes.items.front_panel_8.set(0,0).zIndex(2).hide(),
-      ]
+        Scenes.items.front_panel_1.set(0, 0).zIndex(2).hide(),
+        Scenes.items.front_panel_2.set(0, 0).zIndex(2).hide(),
+        Scenes.items.front_panel_3.set(0, 0).zIndex(2).hide(),
+        Scenes.items.front_panel_4.set(0, 0).zIndex(2).hide(),
+        Scenes.items.front_panel_5.set(0, 0).zIndex(2).hide(),
+        Scenes.items.front_panel_6.set(0, 0).zIndex(2).hide(),
+        Scenes.items.front_panel_7.set(0, 0).zIndex(2).hide(),
+        Scenes.items.front_panel_8.set(0, 0).zIndex(2).hide(),
+      ];
 
       let pins = [
-      Scenes.items.front_wedge_pin_1.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_2.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_3.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_4.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_5.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_6.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_7.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_8.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_9.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_10.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_11.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_12.set(0,0).zIndex(3).hide(),      
-      Scenes.items.front_wedge_pin_13.set(0,0).zIndex(3).hide(),
-      Scenes.items.front_wedge_pin_14.set(0,0).zIndex(3).hide(),
-      ]
-      
+        Scenes.items.front_wedge_pin_1.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_2.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_3.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_4.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_5.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_6.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_7.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_8.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_9.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_10.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_11.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_12.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_13.set(0, 0).zIndex(3).hide(),
+        Scenes.items.front_wedge_pin_14.set(0, 0).zIndex(3).hide(),
+      ];
+
       let props = [
-        Scenes.items.front_ct_prop_base_1.set(0,0).zIndex(4).hide(),
-      Scenes.items.front_ct_prop_1.set(0,0).zIndex(4).hide(),
-      Scenes.items.front_ct_prop_2.set(0,0).zIndex(4).hide(),
-      Scenes.items.front_ct_prop_pin_1.set(0,0).zIndex(4).hide(),
-      Scenes.items.front_ct_prop_pin_2.set(0,0).zIndex(4).hide(),
-      
-      
-      Scenes.items.front_ct_prop_base_2.set(0,0).zIndex(4).hide(),
-      Scenes.items.front_ct_prop_3.set(0,0).zIndex(4).hide(),
-      Scenes.items.front_ct_prop_4.set(0,0).zIndex(4).hide(),
-      Scenes.items.front_ct_prop_pin_2.set(0,0).zIndex(4).hide(),
-      Scenes.items.front_ct_prop_pin_4.set(0,0).zIndex(4).hide(),
-      ]
- 
-      
-      
+        Scenes.items.front_ct_prop_base_1.set(0, 0).zIndex(4).hide(),
+        Scenes.items.front_ct_prop_1.set(0, 0).zIndex(4).hide(),
+        Scenes.items.front_ct_prop_2.set(0, 0).zIndex(4).hide(),
+        Scenes.items.front_ct_prop_pin_1.set(0, 0).zIndex(4).hide(),
+        Scenes.items.front_ct_prop_pin_2.set(0, 0).zIndex(4).hide(),
+
+        Scenes.items.front_ct_prop_base_2.set(0, 0).zIndex(4).hide(),
+        Scenes.items.front_ct_prop_3.set(0, 0).zIndex(4).hide(),
+        Scenes.items.front_ct_prop_4.set(0, 0).zIndex(4).hide(),
+        Scenes.items.front_ct_prop_pin_2.set(0, 0).zIndex(4).hide(),
+        Scenes.items.front_ct_prop_pin_4.set(0, 0).zIndex(4).hide(),
+      ];
+
       let menuItemAnimes = [
         // panel anime
-        ()=>{
-          function panelAnime(idx=0){
-            if(idx == panels.length){
-              setCC("Click on the 'Wedge Pin' to attach panels together.");      
-              Scenes.showArrowForMenuItem()
+        () => {
+          function panelAnime(idx = 0) {
+            if (idx == panels.length) {
+              setCC("Click on the 'Wedge Pin' to attach panels together.");
+              Scenes.showArrowForMenuItem();
               return;
             }
-            let target = panels[idx].set(-480,0)
+            let target = panels[idx].set(-480, 0);
             anime({
               targets: target.item,
               keyframes: [
                 {
-                  begin(){
+                  begin() {
                     // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
                   },
                   duration: 0,
                 },
-                {left: 0},
-                {top: 0}
+                { left: 0 },
+                { top: 0 },
               ],
-              easing: 'easeInOutQuad',
+              easing: "easeInOutQuad",
               duration: 3000,
-              complete(){
-                panelAnime(idx+1);
-              }
-            })
-            
+              complete() {
+                panelAnime(idx + 1);
+              },
+            });
           }
           panelAnime();
         },
         // wedge pin
-        ()=>{
-          function wedgePinAnime(idx=0){
-            if(idx == pins.length){
-              setCC("Click on the 'props' to support pannels.");      
-              Scenes.showArrowForMenuItem()
+        () => {
+          function wedgePinAnime(idx = 0) {
+            if (idx == pins.length) {
+              setCC("Click on the 'props' to support pannels.");
+              Scenes.showArrowForMenuItem();
               return;
             }
-            let target = pins[idx].set(-480,0)
+            let target = pins[idx].set(-480, 0);
             anime({
               targets: target.item,
               keyframes: [
                 {
-                  begin(){
+                  begin() {
                     // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
                   },
                   duration: 0,
                 },
-                {left: 0},
-                {top: 0}
+                { left: 0 },
+                { top: 0 },
               ],
-              easing: 'easeInOutQuad',
+              easing: "easeInOutQuad",
               duration: 3000,
-              complete(){
-                wedgePinAnime(idx+1);
-              }
-            })
-
-            
+              complete() {
+                wedgePinAnime(idx + 1);
+              },
+            });
           }
           wedgePinAnime();
         },
         // props anime
-        ()=>{
-          function propAnime(idx=0){
-            if(idx == props.length){
+        () => {
+          function propAnime(idx = 0) {
+            if (idx == props.length) {
               setIsProcessRunning(false);
               return;
             }
-            let target = props[idx].set(-480,0)
+            let target = props[idx].set(-480, 0);
             anime({
               targets: target.item,
               keyframes: [
                 {
-                  begin(){
+                  begin() {
                     // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
                   },
                   duration: 0,
                 },
-                {left: 0},
-                {top: 0}
+                { left: 0 },
+                { top: 0 },
               ],
-              easing: 'easeInOutQuad',
+              easing: "easeInOutQuad",
               duration: 3000,
-              complete(){
-                propAnime(idx+1);
-              }
-            })
-
-            
+              complete() {
+                propAnime(idx + 1);
+              },
+            });
           }
           propAnime();
         },
+      ];
 
-      ]
+      // Attaching onclick functions with menu
+      let contentAdderBtns = getAll(".content-adder-box .btn");
+      contentAdderBtns.forEach((menuItem, idx) => {
+        menuItem.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          menuItemAnimes[idx]();
+        };
+      });
 
-        // Attaching onclick functions with menu
-        let contentAdderBtns = getAll(".content-adder-box .btn")
-        contentAdderBtns.forEach((menuItem,idx) =>{
-          menuItem.onclick = ()=>{
-            Dom.setBlinkArrow(-1)
-            menuItemAnimes[idx]()
-          }
-        })
-      
-      setCC("Click on the 'Panel' to add panels in the lab.");      
-      Scenes.showArrowForMenuItem()
-  
-          anime({
-            duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
-          });
-        // };
+      setCC("Click on the 'Panel' to add panels in the lab.");
+      Scenes.showArrowForMenuItem();
+
+      anime({
+        duration: 1000,
+        complete() {
+          Quiz.loadQuiz();
+        },
+      });
+      // };
       return true;
     }),
     (step2 = function () {
       setIsProcessRunning(true);
-      Dom.hideAll()
-      Scenes.setStepHeading(
-        "Step 2",
-        "Attaching alignment clamp and nut to connect the wall corners rigidly."
-      );
+      Dom.hideAll();
+      Scenes.setStepHeading("Step 2", "Attaching alignment clamp and nut to connect the wall corners rigidly.");
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
 
       //! Required Items from previous steps
-      
+
       //panels
-      Scenes.items.front_panel_1.set(0,0).zIndex(2)
-      Scenes.items.front_panel_2.set(0,0).zIndex(2)
-      Scenes.items.front_panel_3.set(0,0).zIndex(2)
-      Scenes.items.front_panel_4.set(0,0).zIndex(2)
-      Scenes.items.front_panel_5.set(0,0).zIndex(2)
-      Scenes.items.front_panel_6.set(0,0).zIndex(2)
-      Scenes.items.front_panel_7.set(0,0).zIndex(2)
-      Scenes.items.front_panel_8.set(0,0).zIndex(2)
+      Scenes.items.front_panel_1.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_2.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_3.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_4.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_5.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_6.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_7.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_8.set(0, 0).zIndex(2);
 
       // wedge pins
-      Scenes.items.front_wedge_pin_1.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_2.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_3.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_4.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_5.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_6.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_7.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_8.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_9.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_10.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_11.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_12.set(0,0).zIndex(3)      
-      Scenes.items.front_wedge_pin_13.set(0,0).zIndex(3)
-      Scenes.items.front_wedge_pin_14.set(0,0).zIndex(3)
+      Scenes.items.front_wedge_pin_1.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_2.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_3.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_4.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_5.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_6.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_7.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_8.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_9.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_10.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_11.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_12.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_13.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_14.set(0, 0).zIndex(3);
 
       //props
-      Scenes.items.front_ct_prop_1.set(0,0).zIndex(4)
-      Scenes.items.front_ct_prop_2.set(0,0).zIndex(4)
-      Scenes.items.front_ct_prop_base_1.set(0,0).zIndex(4)
-      Scenes.items.front_ct_prop_pin_1.set(0,0).zIndex(4)
-      Scenes.items.front_ct_prop_pin_2.set(0,0).zIndex(4)
+      Scenes.items.front_ct_prop_1.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_2.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_base_1.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_pin_1.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_pin_2.set(0, 0).zIndex(4);
 
-      
-      Scenes.items.front_ct_prop_3.set(0,0).zIndex(4)
-      Scenes.items.front_ct_prop_4.set(0,0).zIndex(4)
-      Scenes.items.front_ct_prop_base_2.set(0,0).zIndex(4)
-      Scenes.items.front_ct_prop_pin_2.set(0,0).zIndex(4)
-      Scenes.items.front_ct_prop_pin_4.set(0,0).zIndex(4)
-
+      Scenes.items.front_ct_prop_3.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_4.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_base_2.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_pin_2.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_pin_4.set(0, 0).zIndex(4);
 
       // content adder
       Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
-      Scenes.contentAdderAddBtn("Connector")
-      Scenes.contentAdderAddBtn("Nut")
-      
+      Scenes.contentAdderAddBtn("Connector");
+      Scenes.contentAdderAddBtn("Nut");
 
-      //!Final position 
-      let Connectors= [
+      //!Final position
+      let Connectors = [
         Scenes.items.front_connector_1.set(400, 40).zIndex(3).hide(),
         Scenes.items.front_connector_2.set(400, 40).zIndex(3).hide(),
         Scenes.items.front_connector_3.set(400, 40).zIndex(3).hide(),
@@ -1232,7 +1166,7 @@ objective : new Dom("objective"),
         Scenes.items.front_connector_10.set(400, 40).zIndex(3).hide(),
         Scenes.items.front_connector_11.set(400, 40).zIndex(3).hide(),
         Scenes.items.front_connector_12.set(400, 40).zIndex(3).hide(),
-      ]
+      ];
 
       let nuts = [
         Scenes.items.front_connector_nut_1.set(400, 40).zIndex(5).hide(),
@@ -1247,392 +1181,368 @@ objective : new Dom("objective"),
         Scenes.items.front_connector_nut_10.set(400, 40).zIndex(5).hide(),
         Scenes.items.front_connector_nut_11.set(400, 40).zIndex(5).hide(),
         Scenes.items.front_connector_nut_12.set(400, 40).zIndex(5).hide(),
-      ]
+      ];
 
       let menuItemAnimes = [
         // connectors anime
-        ()=>{
-          function connectorAnime(idx=0){
-            if(idx == Connectors.length){
-              setCC("Click on the 'Nut' to tie connectors.");      
-              Scenes.showArrowForMenuItem()
+        () => {
+          function connectorAnime(idx = 0) {
+            if (idx == Connectors.length) {
+              setCC("Click on the 'Nut' to tie connectors.");
+              Scenes.showArrowForMenuItem();
 
               return;
             }
-            let target = Connectors[idx].set(-480,0)
+            let target = Connectors[idx].set(-480, 0);
             anime({
               targets: target.item,
               keyframes: [
                 {
-                  begin(){
+                  begin() {
                     // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
                   },
                   duration: 0,
                 },
-                {left: 0},
-                {top: 0}
+                { left: 0 },
+                { top: 0 },
               ],
-              easing: 'easeInOutQuad',
+              easing: "easeInOutQuad",
               duration: 3000,
-              complete(){
-                connectorAnime(idx+1);
-              }
-            })
-
-            
+              complete() {
+                connectorAnime(idx + 1);
+              },
+            });
           }
           connectorAnime();
         },
         // nut anime
-        ()=>{
-          function nutAnime(idx=0){
-            if(idx == nuts.length){
+        () => {
+          function nutAnime(idx = 0) {
+            if (idx == nuts.length) {
               setIsProcessRunning(false);
               return;
             }
-            let target = nuts[idx].set(-480,0)
+            let target = nuts[idx].set(-480, 0);
             anime({
               targets: target.item,
               keyframes: [
                 {
-                  begin(){
+                  begin() {
                     // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
                   },
                   duration: 0,
                 },
-                {left: 0},
-                {top: 0}
+                { left: 0 },
+                { top: 0 },
               ],
-              easing: 'easeInOutQuad',
+              easing: "easeInOutQuad",
               duration: 3000,
-              complete(){
-                nutAnime(idx+1);
-              }
-            })
-
-            
+              complete() {
+                nutAnime(idx + 1);
+              },
+            });
           }
           nutAnime();
         },
-      ]
+      ];
 
-        // Attaching onclick functions with menu
-        let contentAdderBtns = getAll(".content-adder-box .btn")
-        contentAdderBtns.forEach((menuItem,idx) =>{
-          menuItem.onclick = ()=>{
-            Dom.setBlinkArrow(-1)
-            menuItemAnimes[idx]()
-          }
-        })
-      
-      setCC("Click on the 'Connector' and attach it with panels.");      
-      Scenes.showArrowForMenuItem()
+      // Attaching onclick functions with menu
+      let contentAdderBtns = getAll(".content-adder-box .btn");
+      contentAdderBtns.forEach((menuItem, idx) => {
+        menuItem.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          menuItemAnimes[idx]();
+        };
+      });
 
-  
-          anime({
-            duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
-          });
-        // };
+      setCC("Click on the 'Connector' and attach it with panels.");
+      Scenes.showArrowForMenuItem();
+
+      anime({
+        duration: 1000,
+        complete() {
+          Quiz.loadQuiz();
+        },
+      });
+      // };
       return true;
     }),
     (step3 = function () {
       setIsProcessRunning(true);
-      Dom.hideAll()
-      Scenes.setStepHeading(
-        "Step 3",
-        "Construct remaining sides of the wall using compensation waller and stopends."
-      );
+      Dom.hideAll();
+      Scenes.setStepHeading("Step 3", "Construct remaining sides of the wall using compensation waller and stopends.");
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
 
       //! Required Items from previous steps
-      
-    //panels
-    Scenes.items.front_panel_1.set(0,0).zIndex(2)
-    Scenes.items.front_panel_2.set(0,0).zIndex(2)
-    Scenes.items.front_panel_3.set(0,0).zIndex(2)
-    Scenes.items.front_panel_4.set(0,0).zIndex(2)
-    Scenes.items.front_panel_5.set(0,0).zIndex(2)
-    Scenes.items.front_panel_6.set(0,0).zIndex(2)
-    Scenes.items.front_panel_7.set(0,0).zIndex(2)
-    Scenes.items.front_panel_8.set(0,0).zIndex(2)
 
-    // wedge pins
-    Scenes.items.front_wedge_pin_1.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_2.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_3.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_4.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_5.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_6.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_7.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_8.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_9.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_10.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_11.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_12.set(0,0).zIndex(3)      
-    Scenes.items.front_wedge_pin_13.set(0,0).zIndex(3)
-    Scenes.items.front_wedge_pin_14.set(0,0).zIndex(3)
+      //panels
+      Scenes.items.front_panel_1.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_2.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_3.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_4.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_5.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_6.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_7.set(0, 0).zIndex(2);
+      Scenes.items.front_panel_8.set(0, 0).zIndex(2);
 
-    //props
-    Scenes.items.front_ct_prop_1.set(0,0).zIndex(4)
-    Scenes.items.front_ct_prop_2.set(0,0).zIndex(4)
-    Scenes.items.front_ct_prop_base_1.set(0,0).zIndex(4)
-    Scenes.items.front_ct_prop_pin_1.set(0,0).zIndex(4)
-    Scenes.items.front_ct_prop_pin_2.set(0,0).zIndex(4)
+      // wedge pins
+      Scenes.items.front_wedge_pin_1.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_2.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_3.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_4.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_5.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_6.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_7.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_8.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_9.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_10.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_11.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_12.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_13.set(0, 0).zIndex(3);
+      Scenes.items.front_wedge_pin_14.set(0, 0).zIndex(3);
 
-    
-    Scenes.items.front_ct_prop_3.set(0,0).zIndex(4)
-    Scenes.items.front_ct_prop_4.set(0,0).zIndex(4)
-    Scenes.items.front_ct_prop_base_2.set(0,0).zIndex(4)
-    Scenes.items.front_ct_prop_pin_2.set(0,0).zIndex(4)
-    Scenes.items.front_ct_prop_pin_4.set(0,0).zIndex(4)
+      //props
+      Scenes.items.front_ct_prop_1.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_2.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_base_1.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_pin_1.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_pin_2.set(0, 0).zIndex(4);
 
+      Scenes.items.front_ct_prop_3.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_4.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_base_2.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_pin_2.set(0, 0).zIndex(4);
+      Scenes.items.front_ct_prop_pin_4.set(0, 0).zIndex(4);
 
-
-      Scenes.items.front_connector_1.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_1.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_2.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_2.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_3.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_3.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_4.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_4.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_5.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_5.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_6.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_6.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_7.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_7.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_8.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_8.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_9.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_9.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_10.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_10.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_11.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_11.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_12.set(0, 0).zIndex(5)
-      Scenes.items.front_connector_nut_12.set(0, 40).zIndex(5)
+      Scenes.items.front_connector_1.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_1.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_2.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_2.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_3.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_3.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_4.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_4.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_5.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_5.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_6.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_6.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_7.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_7.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_8.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_8.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_9.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_9.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_10.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_10.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_11.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_11.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_12.set(0, 0).zIndex(5);
+      Scenes.items.front_connector_nut_12.set(0, 40).zIndex(5);
 
       //!final position
 
-      Scenes.items.back_wall_full.set(0,0).hide()
+      Scenes.items.back_wall_full.set(0, 0).hide();
 
-      Scenes.items.left_stop_end.set(0,0).hide()
+      Scenes.items.left_stop_end.set(0, 0).hide();
 
-      Scenes.items.left_stop_end_waler_1.set(0,0).zIndex(3).hide()
-      Scenes.items.left_stop_end_waler_2.set(0,0).zIndex(3).hide()
+      Scenes.items.left_stop_end_waler_1.set(0, 0).zIndex(3).hide();
+      Scenes.items.left_stop_end_waler_2.set(0, 0).zIndex(3).hide();
 
-      Scenes.items.left_stop_end_waler_1_nut.set(0,0).zIndex(4).hide()
-      Scenes.items.left_stop_end_waler_2_nut.set(0,0).zIndex(4).hide()
+      Scenes.items.left_stop_end_waler_1_nut.set(0, 0).zIndex(4).hide();
+      Scenes.items.left_stop_end_waler_2_nut.set(0, 0).zIndex(4).hide();
 
-      Scenes.items.right_stop_end_full.set(0,0).hide()
+      Scenes.items.right_stop_end_full.set(0, 0).hide();
 
       // content adder
       Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
-      Scenes.contentAdderAddBtn("Back Wall")
-      Scenes.contentAdderAddBtn("Left Stop End")
-      Scenes.contentAdderAddBtn("Waler")
-      Scenes.contentAdderAddBtn("Nut")
-      Scenes.contentAdderAddBtn("Right Stop End")
+      Scenes.contentAdderAddBtn("Back Wall");
+      Scenes.contentAdderAddBtn("Left Stop End");
+      Scenes.contentAdderAddBtn("Waler");
+      Scenes.contentAdderAddBtn("Nut");
+      Scenes.contentAdderAddBtn("Right Stop End");
 
       let menuItemAnimes = [
         // back wall anime
-        ()=>{
-            let target = Scenes.items.back_wall_full.set(-480,-20)
-            anime({
-              targets: target.item,
-              keyframes: [
-                {
-                  begin(){
-                    // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
-                  },
-                  duration: 0,
-                },
-                {top: 0},
-                {left: 0},
-              ],
-              easing: 'easeInOutQuad',
-              duration: 3000,
-              complete(){
-                setCC("Click on the 'Left Stop End' and attach it with wall.");      
-                Scenes.showArrowForMenuItem()
-
-              }
-            })
-
-            
-          },
-        // left stop end anime
-        ()=>{
-            let target = Scenes.items.left_stop_end.set(-480,-20)
-            anime({
-              targets: target.item,
-              keyframes: [
-                {
-                  begin(){
-                    // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
-                  },
-                  duration: 0,
-                },
-                {top: 0},
-                {left: 0},
-              ],
-              easing: 'easeInOutQuad',
-              duration: 3000,
-              complete(){
-                setCC("Click on the 'Waler' and attach it with stop end.");      
-                Scenes.showArrowForMenuItem()
-
-              }
-            })
-
-            
-          },
-        // waler anime
-        ()=>{
-            let target = Scenes.items.left_stop_end_waler_1.set(-480,0)
-            anime({
-              targets: target.item,
-              keyframes: [
-                {
-                  begin(){
-                    // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
-                  },
-                  duration: 0,
-                },
-                {left: 0},
-                {top: 0}
-              ],
-              easing: 'easeInOutQuad',
-              duration: 3000,
-              complete(){
-                anime({
-                  targets: Scenes.items.left_stop_end_waler_2.set(-480,0).item,
-                  keyframes: [
-                    {
-                      begin(){
-                        // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
-                      },
-                      duration: 0,
-                    },
-                    {left: 0},
-                    {top: 0}
-                  ],
-                  easing: 'easeInOutQuad',
-                  duration: 3000,
-                  complete(){
-                    setCC("Click on the 'Nut' and attach it with waler.");      
-                    Scenes.showArrowForMenuItem()
-
-                  }
-                })
-
-              }
-            })
-
-            
-          },
-        // nut anime
-        ()=>{
-            let target = Scenes.items.left_stop_end_waler_1_nut.set(-480,0)
-            anime({
-              targets: target.item,
-              keyframes: [
-                {
-                  begin(){
-                    // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
-                  },
-                  duration: 0,
-                },
-                {left: 0},
-                {top: 0}
-              ],
-              easing: 'easeInOutQuad',
-              duration: 3000,
-              complete(){
-                anime({
-                  targets: Scenes.items.left_stop_end_waler_2_nut.set(-480,0).item,
-                  keyframes: [
-                    {
-                      begin(){
-                        // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
-                      },
-                      duration: 0,
-                    },
-                    {left: 0},
-                    {top: 0}
-                  ],
-                  easing: 'easeInOutQuad',
-                  duration: 3000,
-                  complete(){
-                    setCC("Click on the 'Right Stop End' and attach it with wall.");      
-                    Scenes.showArrowForMenuItem()
-
-                  }
-                })
-
-              }
-            })   
-          },
-
-        //right stop end anime
-        ()=>{
+        () => {
+          let target = Scenes.items.back_wall_full.set(-480, -20);
           anime({
-            targets: Scenes.items.right_stop_end_full.set(880,0).item,
+            targets: target.item,
             keyframes: [
               {
-                begin(){
+                begin() {
                   // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
                 },
                 duration: 0,
               },
-              {left: 0},
-              {top: 0}
+              { top: 0 },
+              { left: 0 },
             ],
-            easing: 'easeInOutQuad',
+            easing: "easeInOutQuad",
             duration: 3000,
-            complete(){
-              setIsProcessRunning(false);
-            }
-          })
-        },
-      ]
-      
-
-        // Attaching onclick functions with menu
-        let contentAdderBtns = getAll(".content-adder-box .btn")
-        contentAdderBtns.forEach((menuItem,idx) =>{
-          menuItem.onclick = ()=>{
-            Dom.setBlinkArrow(-1)
-            menuItemAnimes[idx]()
-          }
-        })
-      
-      setCC("Click on the 'Back Wall' to add it in the lab.");      
-      Scenes.showArrowForMenuItem()
-
-    // setCC("Click 'Next' to go to next step");
-        //   Dom.setBlinkArrow(true, 790, 408).play();
-        //   setIsProcessRunning(false);
-          anime({
-            duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
+            complete() {
+              setCC("Click on the 'Left Stop End' and attach it with wall.");
+              Scenes.showArrowForMenuItem();
+            },
           });
-        // };
+        },
+        // left stop end anime
+        () => {
+          let target = Scenes.items.left_stop_end.set(-480, -20);
+          anime({
+            targets: target.item,
+            keyframes: [
+              {
+                begin() {
+                  // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
+                },
+                duration: 0,
+              },
+              { top: 0 },
+              { left: 0 },
+            ],
+            easing: "easeInOutQuad",
+            duration: 3000,
+            complete() {
+              setCC("Click on the 'Waler' and attach it with stop end.");
+              Scenes.showArrowForMenuItem();
+            },
+          });
+        },
+        // waler anime
+        () => {
+          let target = Scenes.items.left_stop_end_waler_1.set(-480, 0);
+          anime({
+            targets: target.item,
+            keyframes: [
+              {
+                begin() {
+                  // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
+                },
+                duration: 0,
+              },
+              { left: 0 },
+              { top: 0 },
+            ],
+            easing: "easeInOutQuad",
+            duration: 3000,
+            complete() {
+              anime({
+                targets: Scenes.items.left_stop_end_waler_2.set(-480, 0).item,
+                keyframes: [
+                  {
+                    begin() {
+                      // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
+                    },
+                    duration: 0,
+                  },
+                  { left: 0 },
+                  { top: 0 },
+                ],
+                easing: "easeInOutQuad",
+                duration: 3000,
+                complete() {
+                  setCC("Click on the 'Nut' and attach it with waler.");
+                  Scenes.showArrowForMenuItem();
+                },
+              });
+            },
+          });
+        },
+        // nut anime
+        () => {
+          let target = Scenes.items.left_stop_end_waler_1_nut.set(-480, 0);
+          anime({
+            targets: target.item,
+            keyframes: [
+              {
+                begin() {
+                  // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
+                },
+                duration: 0,
+              },
+              { left: 0 },
+              { top: 0 },
+            ],
+            easing: "easeInOutQuad",
+            duration: 3000,
+            complete() {
+              anime({
+                targets: Scenes.items.left_stop_end_waler_2_nut.set(-480, 0).item,
+                keyframes: [
+                  {
+                    begin() {
+                      // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
+                    },
+                    duration: 0,
+                  },
+                  { left: 0 },
+                  { top: 0 },
+                ],
+                easing: "easeInOutQuad",
+                duration: 3000,
+                complete() {
+                  setCC("Click on the 'Right Stop End' and attach it with wall.");
+                  Scenes.showArrowForMenuItem();
+                },
+              });
+            },
+          });
+        },
+
+        //right stop end anime
+        () => {
+          anime({
+            targets: Scenes.items.right_stop_end_full.set(880, 0).item,
+            keyframes: [
+              {
+                begin() {
+                  // Scenes.items.left_wall_panel_external_croner_1.set(-60,-30)
+                },
+                duration: 0,
+              },
+              { left: 0 },
+              { top: 0 },
+            ],
+            easing: "easeInOutQuad",
+            duration: 3000,
+            complete() {
+              setIsProcessRunning(false);
+            },
+          });
+        },
+      ];
+
+      // Attaching onclick functions with menu
+      let contentAdderBtns = getAll(".content-adder-box .btn");
+      contentAdderBtns.forEach((menuItem, idx) => {
+        menuItem.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          menuItemAnimes[idx]();
+        };
+      });
+
+      setCC("Click on the 'Back Wall' to add it in the lab.");
+      Scenes.showArrowForMenuItem();
+
+      // setCC("Click 'Next' to go to next step");
+      //   Dom.setBlinkArrow(true, 790, 408).play();
+      //   setIsProcessRunning(false);
+      anime({
+        duration: 1000,
+        complete() {
+          Quiz.loadQuiz();
+        },
+      });
+      // };
       return true;
     }),
     (completed = function () {
       Dom.hideAll();
       Scenes.items.contentAdderBox.setContent("");
 
-            let certificateExpName = get(".certificate .student-detail .row span:nth-child(2)")
-      certificateExpName.innerHTML = Scenes.experimentNameCertificate
+      let certificateExpName = get(".certificate .student-detail .row span:nth-child(2)");
+      certificateExpName.innerHTML = Scenes.experimentNameCertificate;
 
       // get(".btn-save").style.display = "block";
       Scenes.items.btn_save.show().push();
@@ -1651,7 +1561,7 @@ objective : new Dom("objective"),
       nxtBtn.innerHTML = "Restart";
       nxtBtn.onclick = function () {
         location.reload();
-      }
+      };
 
       return true;
     }),
@@ -1663,36 +1573,35 @@ objective : new Dom("objective"),
     // }
     if (this.currentStep > 1) {
       Scenes.items.btn_next.setContent("Next");
-      Scenes.items.btn_next.item.onclick = ()=>{}
+      Scenes.items.btn_next.item.onclick = () => {};
       this.currentStep -= 2;
-      this.steps[this.currentStep]()
-      this.currentStep++
-      backDrawerItem()
+      this.steps[this.currentStep]();
+      this.currentStep++;
+      backDrawerItem();
       backProgressBar();
       // reset menu item for showArrow
-      this.menuItemNumber = 1
+      this.menuItemNumber = 1;
     }
   },
   next() {
     //! animation isRunning
     if (isRunning) {
-      return
+      return;
     }
     if (this.currentStep < this.steps.length) {
       if (this.steps[this.currentStep]()) {
         nextDrawerItem();
         nextProgressBar();
         this.currentStep++;
-      }         
+      }
     } else {
-      
     }
   },
-}
+};
 
 // stepcalling
-Scenes.currentStep = 0
-Scenes.next()  
+Scenes.currentStep = 0;
+Scenes.next();
 // Scenes.steps[3]()
 // Scenes.next()
 // Scenes.next()
@@ -1734,5 +1643,3 @@ muteBtn.addEventListener("click", () => {
 
 // i really enjoyed the voice of keybord
 // its amazing
-
- 

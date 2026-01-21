@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="./css/certificate.css" />
     <link rel="stylesheet" href="./css/chart.css" />
 
-    <link rel="stylesheet" href="./final_styling/fix_styling.css">
+    <link rel="stylesheet" href="./final_styling/fix_styling.css" />
     <script src="./js/jquery.min.js"></script>
     <script src="./final_styling/fix_styling.js"></script>
   </head>
@@ -56,9 +56,7 @@
             <li>
               <a>
                 <span class="step">
-                  <span
-                    >Construct one side of a column.</span
-                  >
+                  <span>Construct one side of a column.</span>
                 </span>
               </a>
             </li>
@@ -72,9 +70,7 @@
             <li>
               <a>
                 <span class="step">
-                  <span>
-                    Attaching external conrer to connect all the sides of a column.
-                  </span>
+                  <span> Attaching external conrer to connect all the sides of a column. </span>
                 </span>
               </a>
             </li>
@@ -136,10 +132,7 @@
           <section class="progress-bar">
             <div class="progressbar">
               <div class="progress" id="progress"></div>
-              <div
-                class="progress-step progress-step-active"
-                data-title=""
-              ></div>
+              <div class="progress-step progress-step-active" data-title=""></div>
               <div class="progress-step" data-title=""></div>
               <div class="progress-step" data-title=""></div>
               <div class="progress-step" data-title=""></div>
@@ -166,8 +159,7 @@
                 class="btn btn-mute"
                 style="height: 40px; z-index: 5; position: absolute; right: 5px"
                 src="./src/images/template_imgs/speech_off_btn.png"
-                title="Click To Mute"
-              />
+                title="Click To Mute" />
             </section>
 
             <!-- * Project Intro Goes Here -->
@@ -175,69 +167,50 @@
               <span class="heading">Objective:</span>
               <p class="description">To Set the Column Formwork (PERI).</p>
               <span class="heading">Apparatus Materials:</span>
-              <p class="description">
-                Form panel, Form corner, Push prop, Brace Kicker, Wedge pin . 
-              </p>
+              <p class="description">Form panel, Form corner, Push prop, Brace Kicker, Wedge pin .</p>
             </div>
 
             <!-- * Steps Heading Template -->
             <div class="step-heading">
               <p class="step-title">Step 1</p>
-              <p class="step-description">
-                Calculation of cross-sectional area:
-              </p>
-            
+              <p class="step-description">Calculation of cross-sectional area:</p>
             </div>
-            
+
             <!-- * Content Adder Box -->
             <ul class="content-adder-box">
               <!-- <li class="btn content-adder">Footing</li> -->
             </ul>
 
             <!-- * Blink Arrow -->
-            <img
-                class="blinkArrow"
-                src="./src/images/template_imgs/blinkArrow.webp"
-              />
-            
-             <section class="anime-main">
-            <!-- <section class="anime-main" onmousemove="getCursor(event)"> -->
+            <img class="blinkArrow" src="./src/images/template_imgs/blinkArrow.webp" />
+
+            <section class="anime-main">
+              <!-- <section class="anime-main" onmousemove="getCursor(event)"> -->
               <!-- * Welcome note About Experiment-->
               <div class="welcome-box">
-                <img
-                  class="iit-logo"
-                  src="./src/images/template_imgs/iit-delhi-logo.png"
-                  alt=""
-                />
+                <img class="iit-logo" src="./src/images/template_imgs/iit-delhi-logo.png" alt="" />
                 <div class="title">
                   <span>Welcome to</span>
                   <span>Foundation in Beam Formwork Experiment</span>
-                  <span
-                    >of Formwork Technology in Civil Engineering Virtual
-                    Lab</span
-                  >
-                  <span
-                    >developed by Prof. K. N. Jha, Department of Civil
-                    Engineering, IIT Delhi.</span
-                  >
+                  <span>of Formwork Technology in Civil Engineering Virtual Lab</span>
+                  <span>developed by Prof. K. N. Jha, Department of Civil Engineering, IIT Delhi.</span>
                 </div>
                 <div class="prof-description">
                   <img
                     class="prof-img"
                     src="./src/images/template_imgs/prof_image_kn_jha.jpeg"
-                    alt="Prof. K. N. Jha Image"
-                  />
+                    alt="Prof. K. N. Jha Image" />
                   <span>Prof. K. N. Jha</span>
                   <span>IIT Delhi</span>
                 </div>
               </div>
 
               <!-- * Student Name section -->
-              <form onsubmit="return false" class="user-input">
+              <form onsubmit="return false;" class="user-input">
                 <p>Enter your name:</p>
                 <input type="text" name="" id="stuName" />
                 <p class="error">Please enter your name before start</p>
-                <input class="btn" id="nameSubmitBtn" type="submit" value="Start"/>
+                <input class="btn" id="nameSubmitBtn" type="submit" value="Start" />
               </form>
 
               <!-- * Calculations Table -->
@@ -255,9 +228,7 @@
                     <td class="cell"></td>
                   </tr>
                   <tr>
-                    <th class="cell" scope="col">
-                      Cross-sectional area (mm<sup>2</sup>)
-                    </th>
+                    <th class="cell" scope="col">Cross-sectional area (mm<sup>2</sup>)</th>
                     <td class="cell"></td>
                   </tr>
                 </tbody>
@@ -268,17 +239,10 @@
                 <section class="table__header">
                   <h4 style="margin-left: 32px">
                     Results<br />Date of test: <span id="date"></span><br />
-                                               Grade of Steel: 550 SD steel
+                    Grade of Steel: 550 SD steel
                   </h4>
                 </section>
-                <section
-                  class="table__body"
-                  style="
-                    display: flex;
-                    justify-content: center;
-                    overflow-y: overlay;
-                  "
-                >
+                <section class="table__body" style="display: flex; justify-content: center; overflow-y: overlay">
                   <table class="">
                     <tbody>
                       <tr>
@@ -286,38 +250,25 @@
                         <td class="cell">698</td>
                       </tr>
                       <tr>
-                        <th class="cell" scope="col">
-                          Length of specimen (mm)
-                        </th>
+                        <th class="cell" scope="col">Length of specimen (mm)</th>
                         <td class="cell">805</td>
                       </tr>
                       <tr>
                         <th class="cell" scope="col">
-                          Effective cross-sectional area,
-                          S<sub>o</sub>(mm<sup>2</sup>) =
-                          <img
-                            height="45"
-                            src="./src/images/S0_formula5"
-                            alt=""
-                          />
+                          Effective cross-sectional area, S<sub>o</sub>(mm<sup>2</sup>) =
+                          <img height="45" src="./src/images/S0_formula5" alt="" />
                         </th>
                         <td class="cell">110.4</td>
                       </tr>
                       <tr>
                         <th class="cell" scope="col">
                           Original gauge length L (mm) =
-                          <img
-                            height="20"
-                            src="./src/images/S0_formula3"
-                            alt=""
-                          />
+                          <img height="20" src="./src/images/S0_formula3" alt="" />
                         </th>
                         <td class="cell">59.4</td>
                       </tr>
                       <tr>
-                        <th class="cell" scope="col">
-                          Choosen gauge length L<sub>o</sub> (mm)
-                        </th>
+                        <th class="cell" scope="col">Choosen gauge length L<sub>o</sub> (mm)</th>
                         <td class="cell">60</td>
                       </tr>
                       <tr>
@@ -333,21 +284,15 @@
                         <td class="cell">1.25</td>
                       </tr>
                       <tr>
-                        <th class="cell" scope="col">
-                          Final gauge length, L<sub>u</sub> mm
-                        </th>
+                        <th class="cell" scope="col">Final gauge length, L<sub>u</sub> mm</th>
                         <td class="cell">77</td>
                       </tr>
                       <tr>
-                        <th class="cell" scope="col">
-                          Final diameter minimum (mm)
-                        </th>
+                        <th class="cell" scope="col">Final diameter minimum (mm)</th>
                         <td class="cell">7.1</td>
                       </tr>
                       <tr>
-                        <th class="cell" scope="col">
-                          % Elongation after fracture
-                        </th>
+                        <th class="cell" scope="col">% Elongation after fracture</th>
                         <td class="cell">28.33</td>
                       </tr>
                       <tr>
@@ -365,11 +310,9 @@
               </div>
 
               <!-- * Input box format for in anime questions -->
-              <form onsubmit="return false" class="temp-input">
-                <span class="text1"></span
-                ><input class="input" type="text" name="" id="ipnum" /><span
-                  class="text2"
-                ></span>
+              <form onsubmit="return false;" class="temp-input">
+                <span class="text1"></span><input class="input" type="text" name="" id="ipnum" /><span
+                  class="text2"></span>
                 <p class="error"></p>
                 <input class="submit-btn btn" type="submit" value="Submit" />
               </form>
@@ -420,20 +363,13 @@
                 </div>
                 <div class="student-detail">
                   <div class="row">
-                    <span
-                      style="text-transform: capitalize"
-                      class="bold red"
-                      id="certificateStuName"
-                      >Sneha Jadon</span
-                    >
+                    <span style="text-transform: capitalize" class="bold red" id="certificateStuName">Sneha Jadon</span>
                   </div>
                   <div class="row">
                     <span class="cursive" style="text-align: center"
                       >has succesfully performed Virtaul Lab Experiment on
                     </span>
-                    <span
-                      style="font-size: 1.5rem; text-transform: capitalize"
-                      class="bold sans red"
+                    <span style="font-size: 1.5rem; text-transform: capitalize" class="bold sans red"
                       >Foundation in Formwork</span
                     >
                   </div>
@@ -442,9 +378,7 @@
                     <span class="bold sans" id="quizScore">0</span>
                     <span class="bold sans">/5 Marks</span>
                     <span class="cursive">at</span> -->
-                    <span class="bold sans" id="certificateDate"
-                      >Date 10-10-2023</span
-                    >
+                    <span class="bold sans" id="certificateDate">Date 10-10-2023</span>
                   </div>
                   <div class="row">
                     <span class="cursive"
@@ -459,383 +393,276 @@
               <!-- * class main-window-imgs -->
               <!-- ! Example -->
 
-              <img
-                class="main-window-imgs"
-                src="./src/images/template_imgs/arrow.png"
-                title="arrow"
-                alt="arrow"
-              />
+              <img class="main-window-imgs" src="./src/images/template_imgs/arrow.png" title="arrow" alt="arrow" />
 
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/blinkArrow.webp"
                 title="blinkArrow"
-                alt="blinkArrow"
-              />
+                alt="blinkArrow" />
 
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/laerrow.png"
                 title="laerrow"
-                alt="laerrow"
-              />
+                alt="laerrow" />
 
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/laerrow2.png"
                 title="laerrow2"
-                alt="laerrow2"
-              />
+                alt="laerrow2" />
 
-              <img
-                class="main-window-imgs"
-                src="./src/images/template_imgs/logo.png"
-                title="logo"
-                alt="logo"
-              />
+              <img class="main-window-imgs" src="./src/images/template_imgs/logo.png" title="logo" alt="logo" />
 
-              <img
-                class="main-window-imgs"
-                src="./src/images/template_imgs/man.png"
-                title="man"
-                alt="man"
-              />
+              <img class="main-window-imgs" src="./src/images/template_imgs/man.png" title="man" alt="man" />
 
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/measurearrow.png"
                 title="measurearrow"
-                alt="measurearrow"
-              />
+                alt="measurearrow" />
 
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/measurearrow2.png"
                 title="measurearrow2"
-                alt="measurearrow2"
-              />
+                alt="measurearrow2" />
 
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/redsize.png"
                 title="redsize"
-                alt="redsize"
-              />
+                alt="redsize" />
 
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/speech_off_btn.png"
                 title="speech_off_btn"
-                alt="speech_off_btn"
-              />
+                alt="speech_off_btn" />
 
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/speech_on_btn.png"
                 title="speech_on_btn"
-                alt="speech_on_btn"
-              />
+                alt="speech_on_btn" />
 
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/talk_cloud.png"
                 title="talk_cloud"
-                alt="talk_cloud"
-              />
+                alt="talk_cloud" />
               <img
                 class="main-window-imgs"
                 src="./src/images/template_imgs/iit-delhi-logo.png"
                 title="iit-delhi-logo"
-                alt="iit-delhi-logo"
-              />
-              
-            
-<!-- ! Steps images start here -->
+                alt="iit-delhi-logo" />
 
-<img
-        class="main-window-imgs"
-        src="./src/images/column_back_full.png"
-        alt="column_back_full.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner.png"
-        alt="column_corner.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_2.png"
-        alt="column_corner_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_back_1.png"
-        alt="column_corner_back_1.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_back_2.png"
-        alt="column_corner_back_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_front_1.png"
-        alt="column_corner_front_1.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_front_2.png"
-        alt="column_corner_front_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_left.png"
-        alt="column_corner_left.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_left_1.png"
-        alt="column_corner_left_1.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_left_2.png"
-        alt="column_corner_left_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_right.png"
-        alt="column_corner_right.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_right_1.png"
-        alt="column_corner_right_1.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_corner_right_2.png"
-        alt="column_corner_right_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_front_kicker_brace.png"
-        alt="column_front_kicker_brace.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_front_panel.png"
-        alt="column_front_panel.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_front_push_prop_1.png"
-        alt="column_front_push_prop_1.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_front_push_prop_2.png"
-        alt="column_front_push_prop_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_front_push_prop_pin_1.png"
-        alt="column_front_push_prop_pin_1.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_front_push_prop_pin_2.png"
-        alt="column_front_push_prop_pin_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_left_full.png"
-        alt="column_left_full.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_right_full.png"
-        alt="column_right_full.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_1.png"
-        alt="column_wedge_pin_front_1.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_10.png"
-        alt="column_wedge_pin_front_10.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_11.png"
-        alt="column_wedge_pin_front_11.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_12.png"
-        alt="column_wedge_pin_front_12.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_2.png"
-        alt="column_wedge_pin_front_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_3.png"
-        alt="column_wedge_pin_front_3.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_4.png"
-        alt="column_wedge_pin_front_4.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_5.png"
-        alt="column_wedge_pin_front_5.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_6.png"
-        alt="column_wedge_pin_front_6.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_7.png"
-        alt="column_wedge_pin_front_7.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_8.png"
-        alt="column_wedge_pin_front_8.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_front_9.png"
-        alt="column_wedge_pin_front_9.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_left_1.png"
-        alt="column_wedge_pin_left_1.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_left_2.png"
-        alt="column_wedge_pin_left_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_left_3.png"
-        alt="column_wedge_pin_left_3.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_left_4.png"
-        alt="column_wedge_pin_left_4.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_left_5.png"
-        alt="column_wedge_pin_left_5.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_left_6.png"
-        alt="column_wedge_pin_left_6.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_right_1.png"
-        alt="column_wedge_pin_right_1.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_right_2.png"
-        alt="column_wedge_pin_right_2.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_right_3.png"
-        alt="column_wedge_pin_right_3.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_right_4.png"
-        alt="column_wedge_pin_right_4.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_right_5.png"
-        alt="column_wedge_pin_right_5.png"
-    />
-    
-    <img
-        class="main-window-imgs"
-        src="./src/images/column_wedge_pin_right_6.png"
-        alt="column_wedge_pin_right_6.png"
-    />
-    <img
-        class="main-window-imgs"
-        src="./src/images/menu_cover.png"
-    />
-    <img
-        class="main-window-imgs"
-        src="./src/images/menu_cover.png"
-    />
-    <img
-        class="main-window-imgs"
-        src="./src/images/objective.png"
-    />
-    
+              <!-- ! Steps images start here -->
 
-    
+              <img class="main-window-imgs" src="./src/images/column_back_full.png" alt="column_back_full.png" />
+
+              <img class="main-window-imgs" src="./src/images/column_corner.png" alt="column_corner.png" />
+
+              <img class="main-window-imgs" src="./src/images/column_corner_2.png" alt="column_corner_2.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_corner_back_1.png"
+                alt="column_corner_back_1.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_corner_back_2.png"
+                alt="column_corner_back_2.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_corner_front_1.png"
+                alt="column_corner_front_1.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_corner_front_2.png"
+                alt="column_corner_front_2.png" />
+
+              <img class="main-window-imgs" src="./src/images/column_corner_left.png" alt="column_corner_left.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_corner_left_1.png"
+                alt="column_corner_left_1.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_corner_left_2.png"
+                alt="column_corner_left_2.png" />
+
+              <img class="main-window-imgs" src="./src/images/column_corner_right.png" alt="column_corner_right.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_corner_right_1.png"
+                alt="column_corner_right_1.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_corner_right_2.png"
+                alt="column_corner_right_2.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_front_kicker_brace.png"
+                alt="column_front_kicker_brace.png" />
+
+              <img class="main-window-imgs" src="./src/images/column_front_panel.png" alt="column_front_panel.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_front_push_prop_1.png"
+                alt="column_front_push_prop_1.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_front_push_prop_2.png"
+                alt="column_front_push_prop_2.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_front_push_prop_pin_1.png"
+                alt="column_front_push_prop_pin_1.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_front_push_prop_pin_2.png"
+                alt="column_front_push_prop_pin_2.png" />
+
+              <img class="main-window-imgs" src="./src/images/column_left_full.png" alt="column_left_full.png" />
+
+              <img class="main-window-imgs" src="./src/images/column_right_full.png" alt="column_right_full.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_1.png"
+                alt="column_wedge_pin_front_1.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_10.png"
+                alt="column_wedge_pin_front_10.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_11.png"
+                alt="column_wedge_pin_front_11.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_12.png"
+                alt="column_wedge_pin_front_12.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_2.png"
+                alt="column_wedge_pin_front_2.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_3.png"
+                alt="column_wedge_pin_front_3.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_4.png"
+                alt="column_wedge_pin_front_4.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_5.png"
+                alt="column_wedge_pin_front_5.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_6.png"
+                alt="column_wedge_pin_front_6.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_7.png"
+                alt="column_wedge_pin_front_7.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_8.png"
+                alt="column_wedge_pin_front_8.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_front_9.png"
+                alt="column_wedge_pin_front_9.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_left_1.png"
+                alt="column_wedge_pin_left_1.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_left_2.png"
+                alt="column_wedge_pin_left_2.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_left_3.png"
+                alt="column_wedge_pin_left_3.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_left_4.png"
+                alt="column_wedge_pin_left_4.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_left_5.png"
+                alt="column_wedge_pin_left_5.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_left_6.png"
+                alt="column_wedge_pin_left_6.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_right_1.png"
+                alt="column_wedge_pin_right_1.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_right_2.png"
+                alt="column_wedge_pin_right_2.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_right_3.png"
+                alt="column_wedge_pin_right_3.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_right_4.png"
+                alt="column_wedge_pin_right_4.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_right_5.png"
+                alt="column_wedge_pin_right_5.png" />
+
+              <img
+                class="main-window-imgs"
+                src="./src/images/column_wedge_pin_right_6.png"
+                alt="column_wedge_pin_right_6.png" />
+              <img class="main-window-imgs" src="./src/images/menu_cover.png" />
+              <img class="main-window-imgs" src="./src/images/menu_cover.png" />
+              <img class="main-window-imgs" src="./src/images/objective.png" />
 
               <!-- * Videos -->
               <!-- <video muted class="main-window-videos" src="./src/videos/yoke_front_to_back.mp4"></video> -->
@@ -854,67 +681,25 @@
 
               <!-- * Image Box -->
               <div class="image-box">
-                <img class="image" src="" alt="">
+                <img class="image" src="" alt="" />
                 <p class="title">Image Box</p>
               </div>
 
-             <!-- * Temp texts for showing some text in anime -->
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-text"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-text2"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title1"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title2"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title3"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title4"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title5"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title6"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title7"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title8"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title9"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title10"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title11"
-              ></span>
-              <span
-                style="background-color: transparent; font-weight: bold"
-                class="temp temp-title12"
-              ></span>
+              <!-- * Temp texts for showing some text in anime -->
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-text"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-text2"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title1"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title2"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title3"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title4"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title5"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title6"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title7"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title8"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title9"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title10"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title11"></span>
+              <span style="background-color: transparent; font-weight: bold" class="temp temp-title12"></span>
             </section>
 
             <!-- * Anime Footer -->
@@ -926,15 +711,11 @@
                 <p class="subtitle" id="subtitle"></p>
               </div>
               <btn class="btn btn-next">Next</btn>
-              <btn
-                class="btn btn-save"
-                style="position: absolute; right: 90px; bottom: 5px"
-                >Download</btn
-              >
+              <btn class="btn btn-save" style="position: absolute; right: 90px; bottom: 5px">Download</btn>
             </section>
           </main>
         </div>
-      </div>  
+      </div>
     </div>
 
     <script src="./js/src.js"></script>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.min.js
+*.min.css
+js/anime.min.js
+js/jquery.min.js
+js/src.js
+assets/
+src/images/
+src/videos/

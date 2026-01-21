@@ -15,7 +15,7 @@ function nextDrawerItem() {
     }
   }
   activeIdx = activeIdx < listItems.length ? activeIdx + 1 : activeIdx;
-  get("ol .active").scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest"})
+  get("ol .active").scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest" });
 }
 
 function backDrawerItem() {
@@ -27,5 +27,3 @@ function backDrawerItem() {
     listItems[activeIdx - 1].classList.add("active");
   }
 }
-
-

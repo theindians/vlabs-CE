@@ -3,39 +3,34 @@ let isMute = false;
 
 // * Current Date
 let cd = new Date();
-var currentDateGlobal = `${cd.getDate()} - ${
-  cd.getMonth() + 1
-} - ${cd.getFullYear()}`;
- ;
-
+var currentDateGlobal = `${cd.getDate()} - ${cd.getMonth() + 1} - ${cd.getFullYear()}`;
 // * Quiz object
 const Quiz = {
   quizData: [
     {
-      "question": "Which formwork material is best suited for regions with extreme temperature fluctuations?",
-      "a": "Plastic",
-      "b": "Timber",
-      "c": "Steel",
-      "d": "Plywood ",
-      "correct": "c"
+      question: "Which formwork material is best suited for regions with extreme temperature fluctuations?",
+      a: "Plastic",
+      b: "Timber",
+      c: "Steel",
+      d: "Plywood ",
+      correct: "c",
     },
     {
-      "question": "Which method is commonly used to improve the durability of reusable formwork components?",
-      "a": "Using thicker materials",
-      "b": "Applying form release agents",
-      "c": "Using more water in the concrete mix",
-      "d": "Increasing the curing time ",
-      "correct": "b"
+      question: "Which method is commonly used to improve the durability of reusable formwork components?",
+      a: "Using thicker materials",
+      b: "Applying form release agents",
+      c: "Using more water in the concrete mix",
+      d: "Increasing the curing time ",
+      correct: "b",
     },
     {
-      "question": "What is the typical cause of honeycombing in concrete?",
-      "a": "Slow concrete placement",
-      "b": "Insufficient vibration of concrete",
-      "c": "Overuse of formwork materials",
-      "d": "Use of high-quality formwork ",
-      "correct": "b"
+      question: "What is the typical cause of honeycombing in concrete?",
+      a: "Slow concrete placement",
+      b: "Insufficient vibration of concrete",
+      c: "Overuse of formwork materials",
+      d: "Use of high-quality formwork ",
+      correct: "b",
     },
-  
   ],
   quiz_contianer: document.querySelector(".quiz-container"),
   quiz: document.getElementById("quiz"),
@@ -51,8 +46,6 @@ const Quiz = {
   currentQuiz: 0,
   score: 0,
   loadQuiz() {
-
-    
     if (this.currentQuiz >= this.quizData.length) {
       return;
     }
@@ -77,15 +70,13 @@ const Quiz = {
       if (answerEl.checked) {
         answer = answerEl.id;
       }
-
     });
     this.answerEls.forEach((answerEl) => {
       if (answer != undefined) {
         answerEl.disabled = true;
       }
-
     });
-    
+
     return answer;
   },
 
@@ -105,17 +96,14 @@ const Quiz = {
     // this.ansDom.style.display = "none";
   },
   init() {
-    let okBtn = document.getElementById("quizSubmit") ;
+    let okBtn = document.getElementById("quizSubmit");
     okBtn.textContent = "Submit";
     // onclick for quiz close btn
     // document.querySelector("#closeQuiz").onclick = () => {
     //   this.close();
     // };
     // onclick for quiz submit btn
-    document.getElementById("quizSubmit").onclick = ()=> {
-
-
-      
+    document.getElementById("quizSubmit").onclick = () => {
       // for disable multiple submit
       if (this.loadQuizCallCount - 1 !== this.currentQuiz) {
         return;
@@ -146,10 +134,10 @@ const Quiz = {
         //for ok button
 
         okBtn.textContent = "Ok";
-        okBtn.onclick = function(){
+        okBtn.onclick = function () {
           Quiz.close();
           Quiz.init();
-        }                                                                                                                      
+        };
 
         // to stop the next question
         // if (this.currentQuiz < this.quizData.length) {
@@ -162,7 +150,7 @@ const Quiz = {
         // }
       }
       // this.close();
-    }
+    };
   },
 };
 
@@ -192,7 +180,7 @@ const ChartGraph = {
   delete: function () {
     this.ctxBox.style.display = "none";
     this.currGr.destroy();
-   },
+  },
   view: function (num, left, top, height = null, width = null) {
     if (height != null) this.ctxBox.style.height = height + "px!important";
     if (width != null) this.ctxBox.style.width = width + "px!important";
@@ -217,7 +205,7 @@ const ChartGraph = {
           // },
         ],
       },
-      options: { 
+      options: {
         borderWidth: 3,
         scales: {
           y: {
@@ -239,31 +227,30 @@ let isPerformNext = false;
 let isRunning = false;
 // to set isProcessRunning and also sync the progressbar + drawer
 // ! and toggle the next btn active / deactive
-function toggleNextBtn(){
-  let nextBtn = document.querySelector(".btn-next")
-  nextBtn.classList.toggle("btn-deactive")
+function toggleNextBtn() {
+  let nextBtn = document.querySelector(".btn-next");
+  nextBtn.classList.toggle("btn-deactive");
 }
 const setIsProcessRunning = (value) => {
   // calling toggle the next
-  if(value != isRunning){
-    toggleNextBtn()
+  if (value != isRunning) {
+    toggleNextBtn();
   }
   // the step is ended
-  if(!value){
-    // reset showArrowMenuItemNumber 
-    Scenes.menuItemNumber = 1
+  if (!value) {
+    // reset showArrowMenuItemNumber
+    Scenes.menuItemNumber = 1;
     setCC("Click 'Next' to go to next step");
     get(".blinkArrow").classList.add("bright");
     Dom.setBlinkArrow(true, 790, 415).play();
-    Scenes.activeAllMenuItems()
+    Scenes.activeAllMenuItems();
   }
   isRunning = value;
-  if(value){
-    Dom.hideAll()
+  if (value) {
+    Dom.hideAll();
     get(".blinkArrow").classList.remove("bright");
     window.speechSynthesis.cancel();
-    if(ccQueue)
-      ccQueue = []
+    if (ccQueue) ccQueue = [];
   }
 };
 
@@ -314,10 +301,7 @@ let student_name = "";
 
 // ! text to audio
 
-const 
-
-
-textToSpeach = (text) => {
+const textToSpeach = (text) => {
   // if(isMute){
   //   return;
   // }
@@ -328,7 +312,7 @@ textToSpeach = (text) => {
   return utterance;
 };
 
-//queue for 
+//queue for
 let ccQueue = [];
 // for subtitile
 let ccObj = null;
@@ -336,24 +320,23 @@ function setCC(text = null, speed = null) {
   if (ccObj != null) {
     ccObj.destroy();
   }
-  
+
   let ccDom = get(".steps-subtitle .subtitle");
   ccQueue.push(text);
   ccObj = new Typed(ccDom, {
     strings: ["", ...ccQueue],
     typeSpeed: 25,
-    onStringTyped(){
-       ;
+    onStringTyped() {
       ccQueue.shift();
       // if(ccQueue.length != 0){
       //   setCC(ccQueue.shift())
       // }
-    }
+    },
   });
   if (!isMute) textToSpeach(text);
   return ccDom;
 }
-   
+
 class Dom {
   constructor(selector) {
     this.item = null;
@@ -362,14 +345,12 @@ class Dom {
     } else {
       this.item = src.get(selector);
     }
-    this.selector = selector
+    this.selector = selector;
     // push
   }
-  hidden(isHidden){
-    if(isHidden == false)
-      this.item.style.visibility = "visible"
-    else
-      this.item.style.visibility = "hidden"
+  hidden(isHidden) {
+    if (isHidden == false) this.item.style.visibility = "visible";
+    else this.item.style.visibility = "hidden";
   }
   setContent(text) {
     this.item.innerHTML = text;
@@ -394,35 +375,25 @@ class Dom {
   get() {
     return this.item;
   }
-  set(
-    left = null,
-    top = null,
-    height = null,
-    width = null,
-    bottom = null,
-    right = null,
-    disp = "block"
-  ) {
+  set(left = null, top = null, height = null, width = null, bottom = null, right = null, disp = "block") {
     //! push for every element
-    this.push()
+    this.push();
 
     // coordinates
-    this.left = left
-    this.top = top
-    this.bottom = bottom
-    this.right = right
-    this.height = height
-    this.width = width
-    this.item.style.opacity = 1
-    this.item.style.transform = "translateX(0) translateY(0)"
+    this.left = left;
+    this.top = top;
+    this.bottom = bottom;
+    this.right = right;
+    this.height = height;
+    this.width = width;
+    this.item.style.opacity = 1;
+    this.item.style.transform = "translateX(0) translateY(0)";
 
     if (this.left !== null) this.item.style.left = String(this.left) + "px";
     if (this.top !== null) this.item.style.top = String(this.top) + "px";
-    if (this.bottom !== null)
-      this.item.style.bottom = String(this.bottom) + "px";
+    if (this.bottom !== null) this.item.style.bottom = String(this.bottom) + "px";
     if (this.right !== null) this.item.style.right = String(this.right) + "px";
-    if (this.height !== null)
-      this.item.style.height = String(this.height) + "px";
+    if (this.height !== null) this.item.style.height = String(this.height) + "px";
     if (this.width !== null) this.item.style.width = String(this.width) + "px";
     this.show(disp);
     return this;
@@ -444,10 +415,10 @@ class Dom {
   // * static elements/objects of anime
   static arrayOfAnimes = [];
   static arrayOfItems = [];
-  static animePush(animeObj){
+  static animePush(animeObj) {
     Dom.arrayOfAnimes.push(animeObj);
   }
-  static resetAnimeItems(){
+  static resetAnimeItems() {
     Dom.arrayOfAnimes = [];
   }
   static hideAll() {
@@ -460,27 +431,17 @@ class Dom {
       i.opacity();
     }
     // * reset animes
-    for (let i of Dom.arrayOfAnimes){
+    for (let i of Dom.arrayOfAnimes) {
       // to reset each anime after back btn pressed
       i.reset();
-    } 
+    }
     Dom.resetItems();
   }
   static resetItems() {
     Dom.arrayOfItems = [];
   }
-  static setBlinkArrow(
-    isX = true,
-    left = null,
-    top = null,
-    height = 60,
-    width = null,
-    rotate = 0
-  ) {
-    let blinkArrow = new Dom("blinkArrow")
-      .set(left, top, height, width)
-      .rotate(rotate)
-      .zIndex(200);
+  static setBlinkArrow(isX = true, left = null, top = null, height = 60, width = null, rotate = 0) {
+    let blinkArrow = new Dom("blinkArrow").set(left, top, height, width).rotate(rotate).zIndex(200);
     if (isX === -1) {
       blinkArrow.hide();
       return;
@@ -507,8 +468,7 @@ class Dom {
     return blink;
   }
   push() {
-    if(this.selector != ".anime-header")
-      Dom.arrayOfItems.push(this);
+    if (this.selector != ".anime-header") Dom.arrayOfItems.push(this);
     return this;
   }
 }
@@ -861,42 +821,42 @@ const Scenes = {
   },
   // ! Show arrow according to menu item number
   menuItemNumber: 1,
-  showArrowForMenuItem(repeat=false){
-    if(repeat){
+  showArrowForMenuItem(repeat = false) {
+    if (repeat) {
       this.menuItemNumber--;
     }
-    this.disableInvalidMenuItemsClick()
+    this.disableInvalidMenuItemsClick();
 
-    let menuLeftOffset = get(".content-adder-box").offsetLeft
-    let gapArrowWith = 71
+    let menuLeftOffset = get(".content-adder-box").offsetLeft;
+    let gapArrowWith = 71;
 
-    this.leftGap = menuLeftOffset - gapArrowWith
+    this.leftGap = menuLeftOffset - gapArrowWith;
 
-    let initialFixedTop = -35
-    let gapTopFixed = 50
-    let finalTop = initialFixedTop
+    let initialFixedTop = -35;
+    let gapTopFixed = 50;
+    let finalTop = initialFixedTop;
 
-    for(let i=1;i< this.menuItemNumber;i++){
-      finalTop+=gapTopFixed 
+    for (let i = 1; i < this.menuItemNumber; i++) {
+      finalTop += gapTopFixed;
     }
 
-    this.menuItemNumber++
-    Dom.setBlinkArrow(true, this.leftGap, finalTop).play()
+    this.menuItemNumber++;
+    Dom.setBlinkArrow(true, this.leftGap, finalTop).play();
   },
   // ! to disable menu item clicks
-  disableInvalidMenuItemsClick(){
-    let allMenuItems = getAll(".content-adder-box li")
-    allMenuItems.forEach(menuItem => {
-      menuItem.style.pointerEvents = "none"
-    })
+  disableInvalidMenuItemsClick() {
+    let allMenuItems = getAll(".content-adder-box li");
+    allMenuItems.forEach((menuItem) => {
+      menuItem.style.pointerEvents = "none";
+    });
 
-    allMenuItems[this.menuItemNumber - 1].style.pointerEvents = ""
+    allMenuItems[this.menuItemNumber - 1].style.pointerEvents = "";
   },
-  activeAllMenuItems(){
-    getAll(".content-adder-box li").forEach(item=>item.style.pointerEvents = "")
+  activeAllMenuItems() {
+    getAll(".content-adder-box li").forEach((item) => (item.style.pointerEvents = ""));
   },
-  repeatShowArrowForMenuItem(){
-    this.showArrowForMenuItem(true)
+  repeatShowArrowForMenuItem() {
+    this.showArrowForMenuItem(true);
   },
   currentStep: 0,
   subCurrentStep: 0,
@@ -922,10 +882,9 @@ const Scenes = {
       // remove all dom element for back and setProcessRunning
       setIsProcessRunning(true);
 
-
       // ! set The experiment name
-      let welcomeBoxExpName = get(".welcome-box .title span:nth-child(2)")
-      welcomeBoxExpName.innerHTML = Scenes.experimentNameIntro
+      let welcomeBoxExpName = get(".welcome-box .title span:nth-child(2)");
+      welcomeBoxExpName.innerHTML = Scenes.experimentNameIntro;
 
       // starting elements
 
@@ -948,8 +907,8 @@ const Scenes = {
           return;
         }
         // take only first space
-        let spaceIndex = student_name.indexOf(" ")
-        spaceIndex = spaceIndex == -1 ? student_name.length : spaceIndex + 1 
+        let spaceIndex = student_name.indexOf(" ");
+        spaceIndex = spaceIndex == -1 ? student_name.length : spaceIndex + 1;
         let fName = student_name.slice(0, spaceIndex);
         hide(error);
         let tl = anime.timeline({
@@ -990,18 +949,18 @@ const Scenes = {
             opacity: [0, 1],
           })
           .add({
-            begin(){
-               // to hide previous step images
-               intru.destroy();
-               Dom.hideAll();
+            begin() {
+              // to hide previous step images
+              intru.destroy();
+              Dom.hideAll();
               Scenes.items.welcomeBox.show("flex");
-            }
+            },
           })
-            .add({
-              duration: 12000,
-              complete() {
-                setIsProcessRunning(false);
-                Dom.setBlinkArrow(true, 790, 450).play();
+          .add({
+            duration: 12000,
+            complete() {
+              setIsProcessRunning(false);
+              Dom.setBlinkArrow(true, 790, 450).play();
             },
           });
       };
@@ -1009,54 +968,51 @@ const Scenes = {
     }),
     (objective = function () {
       setIsProcessRunning(true);
-      Dom.hideAll()
+      Dom.hideAll();
 
       // to stop current voice
       window.speechSynthesis.cancel();
- 
+
       Scenes.items.welcomeBox.hide();
       Dom.setBlinkArrow(-1);
       setCC("");
-      
+
       // * Required Items
-      Scenes.items.projectIntro.show()
-      Scenes.items.objective.set(0,55)
-      
+      Scenes.items.projectIntro.show();
+      Scenes.items.objective.set(0, 55);
 
-    anime({
-      duration:4000, 
-      complete(){
-        setIsProcessRunning(false);
-        Dom.setBlinkArrow(true, 790, 450).play();
-
-      }
-
-    })
-    return true;
-  }),
+      anime({
+        duration: 4000,
+        complete() {
+          setIsProcessRunning(false);
+          Dom.setBlinkArrow(true, 790, 450).play();
+        },
+      });
+      return true;
+    }),
     (step1 = function () {
       setIsProcessRunning(true);
       // to hide previous step
       Dom.hideAll();
-      Scenes.items.projectIntro.hide()
+      Scenes.items.projectIntro.hide();
       Dom.setBlinkArrow(-1);
 
       Scenes.setStepHeading("Step 1", "Marking the area (rectangularly)");
-      Scenes.items.land.set(0,0,404,950)
+      Scenes.items.land.set(0, 0, 404, 950);
 
-      Scenes.items.chalk_with_hand.set(140,138,80,70).zIndex(6)
-      
-      Scenes.items.chalk_markings1.set(140,150,6,670).zIndex(5)
-      Scenes.items.marking_surface1.set(140,150,8,670).zIndex(5)
+      Scenes.items.chalk_with_hand.set(140, 138, 80, 70).zIndex(6);
 
-      Scenes.items.chalk_markings2.set(757,200,6,100).rotate(90).zIndex(5)
-      Scenes.items.marking_surface2.set(757,200,8,100).rotate(90).zIndex(5)
+      Scenes.items.chalk_markings1.set(140, 150, 6, 670).zIndex(5);
+      Scenes.items.marking_surface1.set(140, 150, 8, 670).zIndex(5);
 
-      Scenes.items.chalk_markings3.set(140,252,6,670).zIndex(5)
-      Scenes.items.marking_surface3.set(140,252,8,670).zIndex(5)
+      Scenes.items.chalk_markings2.set(757, 200, 6, 100).rotate(90).zIndex(5);
+      Scenes.items.marking_surface2.set(757, 200, 8, 100).rotate(90).zIndex(5);
 
-      Scenes.items.chalk_markings4.set(94,200,6,100).rotate(90).zIndex(4)
-      Scenes.items.marking_surface4.set(94,200,8,100).rotate(90).zIndex(4)
+      Scenes.items.chalk_markings3.set(140, 252, 6, 670).zIndex(5);
+      Scenes.items.marking_surface3.set(140, 252, 8, 670).zIndex(5);
+
+      Scenes.items.chalk_markings4.set(94, 200, 6, 100).rotate(90).zIndex(4);
+      Scenes.items.marking_surface4.set(94, 200, 8, 100).rotate(90).zIndex(4);
 
       // Scenes.items.chalk_markings5.set(284,201,6,282.8).rotate(45).zIndex(3)
       // Scenes.items.marking_surface5.set(284,201,8,282.8).rotate(45).zIndex(3)
@@ -1064,72 +1020,91 @@ const Scenes = {
       // Scenes.items.chalk_markings6.set(284,201,6,282.8).rotate(-45).zIndex(2)
       // Scenes.items.marking_surface6.set(284,201,8,282.8).rotate(-45).zIndex(2)
 
-      Scenes.items.tempTitle1.set(815,190).setContent("300 mm").hidden()
-      Scenes.items.tempTitle2.set(425,260).setContent("2400 mm").hidden()
+      Scenes.items.tempTitle1.set(815, 190).setContent("300 mm").hidden();
+      Scenes.items.tempTitle2.set(425, 260).setContent("2400 mm").hidden();
 
-      setCC("Click on the hand to mark the area rectangularly.")
-      Dom.setBlinkArrow(true,65,130 ).play()
+      setCC("Click on the hand to mark the area rectangularly.");
+      Dom.setBlinkArrow(true, 65, 130).play();
       // onclick
-      Scenes.items.chalk_with_hand.item.onclick = ()=>{
+      Scenes.items.chalk_with_hand.item.onclick = () => {
         Dom.setBlinkArrow(-1);
 
-        anime.timeline({
-          easing: "easeOutExpo"
-        })
-        .add({
-          begin(){
-            Scenes.items.anime_main_dom.item.style.overflow = "hidden";
-          },
-          targets: [Scenes.items.chalk_with_hand.item,Scenes.items.marking_surface1.item],
-          translateX: 670,
-          duration: 3000,
-        })
-        .add({
-          begin(){
-            setCC("Marking the vertical length of 300mm")
-          },
-          targets: [Scenes.items.chalk_with_hand.item],
-          translateY: 100,
-          duration: 3000,
-          complete(){
-            Scenes.items.tempTitle1.hidden(false)
-          }
-        },3000)// marking of right vertical surface
-        .add({
-          targets: [Scenes.items.marking_surface2.item],
-          translateX: 100,
-          duration: 3000,
-        },3000)
-        .add({
-          begin(){
-            setCC("Marking the horizontal length of 2400mm")
-          },
-          targets: [Scenes.items.marking_surface3.item],
-          translateX: -670,
-          duration: 3000,
-          complete(){
-            Scenes.items.tempTitle2.hidden(false)
-          }
-        },6000)
-        .add({
-          targets: [Scenes.items.chalk_with_hand.item],
-          translateX: 0,
-          duration: 3000,
-        },6000)
-        .add({
-          targets: [Scenes.items.chalk_with_hand.item],
-          translateY: 0,
-          duration: 3000,
-        },9000)// marking of left vertical surface
-        .add({
-          targets: [Scenes.items.marking_surface4.item],
-          top: "-=100",
-          duration: 3000,
-          complete(){
-            Quiz.loadQuiz()
-            setIsProcessRunning(false)
-          }
-        },9000)
+        anime
+          .timeline({
+            easing: "easeOutExpo",
+          })
+          .add({
+            begin() {
+              Scenes.items.anime_main_dom.item.style.overflow = "hidden";
+            },
+            targets: [Scenes.items.chalk_with_hand.item, Scenes.items.marking_surface1.item],
+            translateX: 670,
+            duration: 3000,
+          })
+          .add(
+            {
+              begin() {
+                setCC("Marking the vertical length of 300mm");
+              },
+              targets: [Scenes.items.chalk_with_hand.item],
+              translateY: 100,
+              duration: 3000,
+              complete() {
+                Scenes.items.tempTitle1.hidden(false);
+              },
+            },
+            3000
+          ) // marking of right vertical surface
+          .add(
+            {
+              targets: [Scenes.items.marking_surface2.item],
+              translateX: 100,
+              duration: 3000,
+            },
+            3000
+          )
+          .add(
+            {
+              begin() {
+                setCC("Marking the horizontal length of 2400mm");
+              },
+              targets: [Scenes.items.marking_surface3.item],
+              translateX: -670,
+              duration: 3000,
+              complete() {
+                Scenes.items.tempTitle2.hidden(false);
+              },
+            },
+            6000
+          )
+          .add(
+            {
+              targets: [Scenes.items.chalk_with_hand.item],
+              translateX: 0,
+              duration: 3000,
+            },
+            6000
+          )
+          .add(
+            {
+              targets: [Scenes.items.chalk_with_hand.item],
+              translateY: 0,
+              duration: 3000,
+            },
+            9000
+          ) // marking of left vertical surface
+          .add(
+            {
+              targets: [Scenes.items.marking_surface4.item],
+              top: "-=100",
+              duration: 3000,
+              complete() {
+                Quiz.loadQuiz();
+                setIsProcessRunning(false);
+              },
+            },
+            9000
+          );
         // .add({
         //   targets: [Scenes.items.chalk_with_hand.item],
         //   left: "+=200",
@@ -1164,8 +1139,8 @@ const Scenes = {
         //     setIsProcessRunning(false)
         //   }
         // },15500)
-      }
-      return true
+      };
+      return true;
     }),
     (step2 = function () {
       // ! fixing the overflow
@@ -1175,13 +1150,13 @@ const Scenes = {
       Dom.hideAll();
       setIsProcessRunning(true);
       Dom.setBlinkArrow(-1);
-      
-      Scenes.setStepHeading("Step 2", "Bring timber beam in the lab and drill holes on it.")
+
+      Scenes.setStepHeading("Step 2", "Bring timber beam in the lab and drill holes on it.");
 
       // * Required Elements
-      Scenes.items.beam_3d_1.set(-170,73,350).rotate(-55)
-      Scenes.items.beam_3d_2.set(950,93,350).zIndex(1)
-      Scenes.items.drill_machine.set(820,325,60).zIndex(2) 
+      Scenes.items.beam_3d_1.set(-170, 73, 350).rotate(-55);
+      Scenes.items.beam_3d_2.set(950, 93, 350).zIndex(1);
+      Scenes.items.drill_machine.set(820, 325, 60).zIndex(2);
 
       // ! remove
       // Scenes.items.beam_3d_1.set(170,73,350)
@@ -1189,658 +1164,638 @@ const Scenes = {
       // Scenes.items.beam_3d_with_holes1.set(170,73,350)
       // Scenes.items.beam_3d_2.set(250,93,350)
       // Scenes.items.beam_3d_with_holes2.set(250,93,350)
-      
+
       // Scenes.items.drill_helper.set(170,73,350)
       // Scenes.items.drill_helper.set(250,93,350)
 
       // Scenes.items.sheathing1.set(170,73,350)
 
-
       // Scenes.items.drill_machine.set(394,150,60)
       // Scenes.items.drill_machine.set(236,254,60)
       // Scenes.items.drill_machine.set(471,170,60)
-      // Scenes.items.drill_machine.set(317,274,60) 
+      // Scenes.items.drill_machine.set(317,274,60)
 
-      Scenes.items.contentAdderBox.set(null,-50).show("flex")
-      Scenes.contentAdderAddBtn("Timber Beam")
-      Scenes.contentAdderAddBtn("Drill Machine")
+      Scenes.items.contentAdderBox.set(null, -50).show("flex");
+      Scenes.contentAdderAddBtn("Timber Beam");
+      Scenes.contentAdderAddBtn("Drill Machine");
 
-      let contentAdderBtns = getAll(".content-adder-box .btn")
-      contentAdderBtns[0].onclick = timberBeamAnime
-      contentAdderBtns[1].onclick = drillMachineAnime
-      
-      let timberBeamCount = 0
-      let drillMachineCount = 0
+      let contentAdderBtns = getAll(".content-adder-box .btn");
+      contentAdderBtns[0].onclick = timberBeamAnime;
+      contentAdderBtns[1].onclick = drillMachineAnime;
 
-      function timberBeamAnime(){
-        switch(timberBeamCount){
+      let timberBeamCount = 0;
+      let drillMachineCount = 0;
+
+      function timberBeamAnime() {
+        switch (timberBeamCount) {
           case 0:
             anime({
-
               targets: Scenes.items.beam_3d_1.item,
-              keyframes : [
-                {left : 170},
-                {rotate: 0},
-              ],
+              keyframes: [{ left: 170 }, { rotate: 0 }],
               easing: "easeInOutQuad",
               duration: 2500,
-              complete(){
-                Scenes.items.drill_helper.set(170,73,350).zIndex(100)
-                setCC("Click on the 'Drill Machine' to drill holes on timber beam.");      
-                Scenes.showArrowForMenuItem()
-              }
-            })
+              complete() {
+                Scenes.items.drill_helper.set(170, 73, 350).zIndex(100);
+                setCC("Click on the 'Drill Machine' to drill holes on timber beam.");
+                Scenes.showArrowForMenuItem();
+              },
+            });
             break;
-            case 1:
-              anime({
-                targets: Scenes.items.beam_3d_2.item,
-                keyframes : [
-                  {left : 250},
-                  {rotate: 0},
-                ],
-                easing: "easeInOutQuad",
-                duration: 2500,
-                complete(){
-                  Scenes.items.drill_helper.set(250,93,350)
-                  setCC("Click on the 'Drill Machine' to drill holes on timber beam.");      
-                  Scenes.showArrowForMenuItem()
-                }
-              })
+          case 1:
+            anime({
+              targets: Scenes.items.beam_3d_2.item,
+              keyframes: [{ left: 250 }, { rotate: 0 }],
+              easing: "easeInOutQuad",
+              duration: 2500,
+              complete() {
+                Scenes.items.drill_helper.set(250, 93, 350);
+                setCC("Click on the 'Drill Machine' to drill holes on timber beam.");
+                Scenes.showArrowForMenuItem();
+              },
+            });
 
-              break
+            break;
         }
-        timberBeamCount++
+        timberBeamCount++;
       }
 
-      function drillMachineAnime(){
-        switch(drillMachineCount){
+      function drillMachineAnime() {
+        switch (drillMachineCount) {
           case 0:
-            anime.timeline({
-              easing: "easeInOutQuad",
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
                 targets: Scenes.items.drill_machine.item,
                 duration: 4000,
-            })
+              })
               .add({
-                keyframes: [                  {left: 394,top: 150},
-                  { left: "-=17",duration: 1500,},
-                  {left: "+=17",duration: 1500,}
+                keyframes: [
+                  { left: 394, top: 150 },
+                  { left: "-=17", duration: 1500 },
+                  { left: "+=17", duration: 1500 },
                 ],
-                complete(){
-                  Scenes.items.beam_3d_1.hide()
-                      Scenes.items.beam_3d_with_one_hole.set(170,73,350)
-                }
+                complete() {
+                  Scenes.items.beam_3d_1.hide();
+                  Scenes.items.beam_3d_with_one_hole.set(170, 73, 350);
+                },
               })
               .add({
                 top: 254,
               })
               .add({
                 keyframes: [
-                  {left: 236,top: 254},
-                  { left: "-=11",duration: 1500,},
-                  {left: "+=11",duration: 1500,}
+                  { left: 236, top: 254 },
+                  { left: "-=11", duration: 1500 },
+                  { left: "+=11", duration: 1500 },
                 ],
-                complete(){
-                  Scenes.items.beam_3d_with_one_hole.hide()
-                  Scenes.items.beam_3d_with_holes1.set(170,73,350) 
-                    
-                }
-              })    
+                complete() {
+                  Scenes.items.beam_3d_with_one_hole.hide();
+                  Scenes.items.beam_3d_with_holes1.set(170, 73, 350);
+                },
+              })
               .add({
                 left: 820,
                 top: 325,
                 duration: 1000,
-                complete(){
-                  setCC("Click on the 'Timber Beam' to add another tim ber beam in the lab.");      
-                  Scenes.menuItemNumber = 1
-                  Scenes.showArrowForMenuItem()
-                }
-              })      
-              break;
+                complete() {
+                  setCC("Click on the 'Timber Beam' to add another tim ber beam in the lab.");
+                  Scenes.menuItemNumber = 1;
+                  Scenes.showArrowForMenuItem();
+                },
+              });
+            break;
 
-              case 1:
-                anime.timeline({
-                  easing: "easeInOutQuad",
-                    targets: Scenes.items.drill_machine.item,
-                    duration: 2000,
-                })
-                  .add({
-                    keyframes: [
-                      {left: 471,top: 170,},
-                      { left: "-=15",duration: 1500,},
-                      {left: "+=15",duration: 1500,}
-                    ],
-                    complete(){
-                      Scenes.items.beam_3d_2.hide()
-                      Scenes.items.beam_3d_with_one_hole.set(250,93,350)        
-                    }
-                  })
-                  .add({
-                    top: 274,
-                  })
-                  .add({
-                    
-                    keyframes: [
-                      {left: 317,},
-                      { left: "-=12",duration: 1500,},
-                      {left: "+=12",duration: 1500,}
-                    ],
-                    complete(){
-                      Scenes.items.beam_3d_with_one_hole.hide()
-                      Scenes.items.beam_3d_with_holes2.set(250,93,350) 
-                        
-                    }
-                  })    
-                  .add({
-                    left: 820,
-                    top: 325,
-                
-                    complete(){
-                      setIsProcessRunning(false);
-                      // Quiz.loadQuiz()
-                    }
-                  })     
-                break
-        }                
-        drillMachineCount++                                     
+          case 1:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                targets: Scenes.items.drill_machine.item,
+                duration: 2000,
+              })
+              .add({
+                keyframes: [
+                  { left: 471, top: 170 },
+                  { left: "-=15", duration: 1500 },
+                  { left: "+=15", duration: 1500 },
+                ],
+                complete() {
+                  Scenes.items.beam_3d_2.hide();
+                  Scenes.items.beam_3d_with_one_hole.set(250, 93, 350);
+                },
+              })
+              .add({
+                top: 274,
+              })
+              .add({
+                keyframes: [{ left: 317 }, { left: "-=12", duration: 1500 }, { left: "+=12", duration: 1500 }],
+                complete() {
+                  Scenes.items.beam_3d_with_one_hole.hide();
+                  Scenes.items.beam_3d_with_holes2.set(250, 93, 350);
+                },
+              })
+              .add({
+                left: 820,
+                top: 325,
+
+                complete() {
+                  setIsProcessRunning(false);
+                  // Quiz.loadQuiz()
+                },
+              });
+            break;
         }
+        drillMachineCount++;
+      }
 
-
-      setCC("Click on the 'Timber Beam' to add Timber beam in the lab.");      
-      Scenes.showArrowForMenuItem()
+      setCC("Click on the 'Timber Beam' to add Timber beam in the lab.");
+      Scenes.showArrowForMenuItem();
       // onclick
-      contentAdderBtns[0].onclick = timberBeamAnime
-      contentAdderBtns[1].onclick = drillMachineAnime
-      contentAdderBtns.forEach(cab=>{
-        let previousFunction = cab.onclick
-        cab.onclick = ()=>{
-          Dom.setBlinkArrow(-1)
-          previousFunction()
-        }
-      })
+      contentAdderBtns[0].onclick = timberBeamAnime;
+      contentAdderBtns[1].onclick = drillMachineAnime;
+      contentAdderBtns.forEach((cab) => {
+        let previousFunction = cab.onclick;
+        cab.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          previousFunction();
+        };
+      });
 
       // remove all the previous elements
       // Dom.hideAll();
-      return true;  
-
+      return true;
     }),
     (step3 = function () {
       setIsProcessRunning(true);
 
       // todo all previous elements hide
       Dom.hideAll();
-      Scenes.items.contentAdderBox.item.innerHTML = ""
+      Scenes.items.contentAdderBox.item.innerHTML = "";
 
       // Required Elements
       Scenes.setStepHeading("Step 3", "Place plywood sheathing on timber beam with the help of nailing ");
 
-      Scenes.items.beam_3d_with_holes1.set(178,78,345)
-      Scenes.items.beam_3d_with_holes2.set(250,93,350)
-      Scenes.items.beam_3d_with_holes_nailing_helper.set(250,93,350).zIndex(5)
-      Scenes.items.hammer.set(800,350,45).zIndex(6)
-      Scenes.items.nail1.set(780,370,30).zIndex(3)
-      Scenes.items.nail2.set(770,370,30).zIndex(3)
-      Scenes.items.nail3.set(760,370,30).zIndex(3)
-      Scenes.items.nail4.set(750,370,30).zIndex(3)
-      Scenes.items.sheathing.set(-370,20,358).zIndex(2)
+      Scenes.items.beam_3d_with_holes1.set(178, 78, 345);
+      Scenes.items.beam_3d_with_holes2.set(250, 93, 350);
+      Scenes.items.beam_3d_with_holes_nailing_helper.set(250, 93, 350).zIndex(5);
+      Scenes.items.hammer.set(800, 350, 45).zIndex(6);
+      Scenes.items.nail1.set(780, 370, 30).zIndex(3);
+      Scenes.items.nail2.set(770, 370, 30).zIndex(3);
+      Scenes.items.nail3.set(760, 370, 30).zIndex(3);
+      Scenes.items.nail4.set(750, 370, 30).zIndex(3);
+      Scenes.items.sheathing.set(-370, 20, 358).zIndex(2);
 
-      let hammerAnime  =  anime({
+      let hammerAnime = anime({
         targets: Scenes.items.hammer.item,
-        keyframes: [
-          {rotateZ: [0, 30]},
-          {rotateZ: [0, 30]},
-          {rotateZ: [0, 30]},
-          {rotateZ: [0, 30]},
-        ],
+        keyframes: [{ rotateZ: [0, 30] }, { rotateZ: [0, 30] }, { rotateZ: [0, 30] }, { rotateZ: [0, 30] }],
         autoplay: false,
         duration: 3000,
-      })
-      
+      });
+
       //! Remove
       // Scenes.items.sheathing.set(170,73,358)
 
       // Scenes.items.sheathing1.set(384,149,30,10).zIndex(4)
       // Scenes.items.nail1.set(385,119,30).zIndex(3)
-      
+
       // Scenes.items.sheathing2.set(263,230,30,10).zIndex(4)
       // Scenes.items.nail2.set(263,200,30).zIndex(3)
       // Scenes.items.sheathing3.set(330,248,30,10).zIndex(4)
       // Scenes.items.nail3.set(460,135,30).zIndex(3)
-      
+
       // Scenes.items.sheathing4.set(459,165,30,10).zIndex(4)0
       // Scenes.items.nail4.set(329,218,30).zIndex(3)
-      
-      
+
       // Scenes.items.hammer.set(387,86,42).zIndex(6)
       // Scenes.items.hammer.set(264,166,42).zIndex(6)
       // Scenes.items.hammer.set(462,102,42).zIndex(6)
       // Scenes.items.hammer.set(330, 184, 42).zIndex(6)
-      
-      // Scenes.items.nail1.set(385,146,30).zIndex(3)
-      
-      Scenes.items.contentAdderBox.set(null,-50).show("flex")
-      Scenes.contentAdderAddBtn("Sheathing")
-      Scenes.contentAdderAddBtn("Nailing")
 
-      let contentAdderBtns = getAll(".content-adder-box .btn")
-      
+      // Scenes.items.nail1.set(385,146,30).zIndex(3)
+
+      Scenes.items.contentAdderBox.set(null, -50).show("flex");
+      Scenes.contentAdderAddBtn("Sheathing");
+      Scenes.contentAdderAddBtn("Nailing");
+
+      let contentAdderBtns = getAll(".content-adder-box .btn");
+
       //* remove
 
+      const sheathingAnime = () => {
+        Dom.setBlinkArrow(-1);
+        anime({
+          easing: "easeInOutQuad",
+          targets: [Scenes.items.sheathing.item],
+          duration: 6000,
+          keyframes: [{ left: 170 }, { top: 73 }],
+          complete() {
+            Scenes.items.sheathing1.set(384, 149, 30, 10).zIndex(4);
+            Scenes.items.sheathing2.set(263, 230, 30, 10).zIndex(4);
+            Scenes.items.sheathing3.set(330, 248, 30, 10).zIndex(4);
+            Scenes.items.sheathing4.set(459, 165, 30, 10).zIndex(4);
 
-      const sheathingAnime = ()=>{
-        Dom.setBlinkArrow(-1)
-            anime({
-              easing: "easeInOutQuad",
-              targets: [Scenes.items.sheathing.item],
-              duration: 6000,
-              keyframes: [
-                {left: 170},
-                {top: 73},
-              ],
-              complete(){
-                Scenes.items.sheathing1.set(384,149,30,10).zIndex(4)
-                Scenes.items.sheathing2.set(263,230,30,10).zIndex(4)
-                Scenes.items.sheathing3.set(330,248,30,10).zIndex(4)
-                Scenes.items.sheathing4.set(459,165,30,10).zIndex(4)
+            Scenes.showArrowForMenuItem();
+            setCC("Click on the 'Nailing' to nail on the sheathing.");
+          },
+        });
+      };
 
-                Scenes.showArrowForMenuItem()
-                setCC("Click on the 'Nailing' to nail on the sheathing.");
-              }
-            })
-          }
+      const nailingAnime = () => {
+        Dom.setBlinkArrow(-1);
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
+            duration: 2000,
+          })
+          // * First nailing anime
+          .add({
+            targets: Scenes.items.nail1.item,
+            keyframes: [{ top: 119 }, { left: 385 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 387,
+            top: 86,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items.nail1.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // * Second nailing animation
+          .add({
+            targets: Scenes.items.nail2.item,
+            keyframes: [{ top: 200 }, { left: 263 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 264,
+            top: 166,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items.nail2.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // * Second nailing animation
+          .add({
+            targets: Scenes.items.nail3.item,
+            keyframes: [{ top: 135 }, { left: 460 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 462,
+            top: 102,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items.nail3.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // * Fourth nailing animation
+          .add({
+            targets: Scenes.items.nail4.item,
+            keyframes: [{ top: 218 }, { left: 329 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 330,
+            top: 184,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items.nail4.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // * nailing completed ---xxx---
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 800,
+            top: 350,
+            rotate: 0,
+            complete() {
+              setIsProcessRunning(false);
+              // Quiz.loadQuiz()
+            },
+          });
+      };
 
-      const nailingAnime = ()=>{
-        Dom.setBlinkArrow(-1)
-            anime.timeline({
-              easing: "easeInOutQuad",
-              duration: 2000,
-            })
-            // * First nailing anime
-            .add({
-              targets: Scenes.items.nail1.item,
-              keyframes:[
-                {top: 119},
-                {left: 385},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 387,
-              top: 86,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items.nail1.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9","+=9"],
-              duration: 3000
-            })
-            // * Second nailing animation
-            .add({
-              targets: Scenes.items.nail2.item,
-              keyframes:[
-                {top: 200},
-                {left: 263},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 264,
-              top: 166,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items.nail2.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9","+=9"],
-              duration: 3000
-            })
-            // * Second nailing animation
-            .add({
-              targets: Scenes.items.nail3.item,
-              keyframes:[
-                {top: 135},
-                {left: 460},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 462,
-              top: 102,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items.nail3.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9","+=9"],
-              duration: 3000
-            })
-            // * Fourth nailing animation
-            .add({
-              targets: Scenes.items.nail4.item,
-              keyframes:[
-                {top: 218},
-                {left: 329},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 330,
-              top: 184,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items.nail4.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9","+=9"],
-              duration: 3000,
-            })
-            // * nailing completed ---xxx---
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 800,
-              top: 350,
-              rotate: 0,
-              complete(){
-                setIsProcessRunning(false);
-                // Quiz.loadQuiz()
-              }
-            })
-      }
-
-      Scenes.showArrowForMenuItem()
+      Scenes.showArrowForMenuItem();
       setCC("Click on the 'Sheathing' to put it on the beam.");
       // onclick
       contentAdderBtns[0].onclick = sheathingAnime;
       contentAdderBtns[1].onclick = nailingAnime;
-      contentAdderBtns.forEach(cab=>{
-        let previousFunction = cab.onclick
-        cab.onclick = ()=>{
-          Dom.setBlinkArrow(-1)
-          previousFunction()
-        }
-      })
+      contentAdderBtns.forEach((cab) => {
+        let previousFunction = cab.onclick;
+        cab.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          previousFunction();
+        };
+      });
       return true;
     }),
     (step4 = function () {
-      Dom.hideAll(); 
+      Dom.hideAll();
       setIsProcessRunning(true);
       Scenes.items.contentAdderBox.setContent("");
-      Scenes.setStepHeading(
-        "Step 4",
-        "Join the steel waler with timber beam using flenge claw assembly."
-      );
+      Scenes.setStepHeading("Step 4", "Join the steel waler with timber beam using flenge claw assembly.");
 
-    // required items
+      // required items
 
-    Scenes.items.flange_claw1.set(569,280,50,60).rotate(0).zIndex(4)
-    Scenes.items.flange_claw2.set(630,280,50,60).rotate(0).zIndex(4)
-    Scenes.items.flange_claw3.set(599,330,50,60).rotate(0).zIndex(4)
-    Scenes.items.flange_claw4.set(660,330,50,60).rotate(0).zIndex(4)
-    Scenes.items.steel_waler_blue1.set(748,280,30,135).zIndex(5)
-    Scenes.items.steel_waler_blue2.set(748,330,30,135).zIndex(5)
+      Scenes.items.flange_claw1.set(569, 280, 50, 60).rotate(0).zIndex(4);
+      Scenes.items.flange_claw2.set(630, 280, 50, 60).rotate(0).zIndex(4);
+      Scenes.items.flange_claw3.set(599, 330, 50, 60).rotate(0).zIndex(4);
+      Scenes.items.flange_claw4.set(660, 330, 50, 60).rotate(0).zIndex(4);
+      Scenes.items.steel_waler_blue1.set(748, 280, 30, 135).zIndex(5);
+      Scenes.items.steel_waler_blue2.set(748, 330, 30, 135).zIndex(5);
 
- 
+      // Scenes.items.flange_claw1.set(611,352,50)
+      // Scenes.items.flange_claw2.set(622,270,50)
+      // Scenes.items.flange_claw3.set(555,352,50)
+      // Scenes.items.flange_claw4.set(562,270,50)
 
-    // Scenes.items.flange_claw1.set(611,352,50)
-    // Scenes.items.flange_claw2.set(622,270,50)
-    // Scenes.items.flange_claw3.set(555,352,50)
-    // Scenes.items.flange_claw4.set(562,270,50)
+      // ! before rotation
+      Scenes.items.beam_3d_with_holes1.set(178 - 160, 78, 345);
+      Scenes.items.beam_3d_with_holes2.set(250 - 160, 93, 350);
+      Scenes.items.beam_3d_with_holes_nailing_helper.set(250 - 160, 93, 350).zIndex(5);
+      Scenes.items.sheathing.set(170 - 160, 75, 358).zIndex(2);
+      Scenes.items.sheathing1.set(384 - 160, 149, 30, 10).zIndex(4);
+      Scenes.items.sheathing2.set(263 - 160, 230, 30, 10).zIndex(4);
+      Scenes.items.sheathing3.set(330 - 160, 248, 30, 10).zIndex(4);
+      Scenes.items.sheathing4.set(459 - 160, 165, 30, 10).zIndex(4);
+      Scenes.items.nail1.set(385 - 160, 148, 30).zIndex(3);
+      Scenes.items.nail2.set(263 - 160, 229, 30).zIndex(3);
+      Scenes.items.nail3.set(460 - 160, 162, 30).zIndex(3);
+      Scenes.items.nail4.set(329 - 160, 247, 30).zIndex(3);
+      Scenes.items.tempTitle1.set(40, 327).setContent("Before Rotation").hide();
 
-    // ! before rotation
-    Scenes.items.beam_3d_with_holes1.set(178-160,78,345)
-    Scenes.items.beam_3d_with_holes2.set(250-160,93,350)
-    Scenes.items.beam_3d_with_holes_nailing_helper.set(250-160,93,350).zIndex(5)
-    Scenes.items.sheathing.set(170-160,75,358).zIndex(2)
-    Scenes.items.sheathing1.set(384-160,149,30,10).zIndex(4)
-    Scenes.items.sheathing2.set(263-160,230,30,10).zIndex(4)
-    Scenes.items.sheathing3.set(330-160,248,30,10).zIndex(4)
-    Scenes.items.sheathing4.set(459-160,165,30,10).zIndex(4)
-    Scenes.items.nail1.set(385-160,148,30).zIndex(3)
-    Scenes.items.nail2.set(263-160,229,30).zIndex(3)
-    Scenes.items.nail3.set(460-160,162,30).zIndex(3)
-    Scenes.items.nail4.set(329-160,247,30).zIndex(3)
-    Scenes.items.tempTitle1.set(40,327).setContent("Before Rotation").hide()
-    
-    // ! after rotation
-    Scenes.items.beam_3d_with_holes3.set(178+150,78,345).zIndex(2).hide()
-    Scenes.items.beam_3d_with_holes4.set(250+150,93,350).zIndex(2).hide()
-    Scenes.items.sheathing_full2.set(173+150,110,358).hide()
-    Scenes.items.tempTitle2.set(340,327).setContent("After Rotation").hide()
-    
-    // Scenes.items.steel_waler1.set()
-    // Scenes.items.steel_waler2.set()
+      // ! after rotation
+      Scenes.items.beam_3d_with_holes3
+        .set(178 + 150, 78, 345)
+        .zIndex(2)
+        .hide();
+      Scenes.items.beam_3d_with_holes4
+        .set(250 + 150, 93, 350)
+        .zIndex(2)
+        .hide();
+      Scenes.items.sheathing_full2.set(173 + 150, 110, 358).hide();
+      Scenes.items.tempTitle2.set(340, 327).setContent("After Rotation").hide();
 
-    
+      // Scenes.items.steel_waler1.set()
+      // Scenes.items.steel_waler2.set()
 
-    //! final pos
-    // Scenes.items.steel_waler1.set(734,328,30)
-    // Scenes.items.steel_waler2.set(734,373,30)
-    // Scenes.items.steel_waler_tilt1.set(300,125,65).zIndex(5).rotate(-4)
-    // Scenes.items.steel_waler_tilt2.set(155,224,65).zIndex(5).rotate(-4)
-    // Scenes.items.flange_claw1.set(378,143,50,60).rotate(127).zIndex(4)
-    // Scenes.items.flange_claw2.set(303,122,50,60).rotate(127).zIndex(4)
-    // Scenes.items.flange_claw3.set(240,244,50,60).rotate(130).zIndex(4)
-    // Scenes.items.flange_claw4.set(156,220,50,60).rotate(130).zIndex(4)
-    
+      //! final pos
+      // Scenes.items.steel_waler1.set(734,328,30)
+      // Scenes.items.steel_waler2.set(734,373,30)
+      // Scenes.items.steel_waler_tilt1.set(300,125,65).zIndex(5).rotate(-4)
+      // Scenes.items.steel_waler_tilt2.set(155,224,65).zIndex(5).rotate(-4)
+      // Scenes.items.flange_claw1.set(378,143,50,60).rotate(127).zIndex(4)
+      // Scenes.items.flange_claw2.set(303,122,50,60).rotate(127).zIndex(4)
+      // Scenes.items.flange_claw3.set(240,244,50,60).rotate(130).zIndex(4)
+      // Scenes.items.flange_claw4.set(156,220,50,60).rotate(130).zIndex(4)
 
-    // content adder
-    Scenes.items.contentAdderBox.set(null, -50).show("flex").push()
-    Scenes.contentAdderAddBtn("Steel Waler")
-    Scenes.contentAdderAddBtn("Flange Claw")
-    let contentAdderBtns = getAll(".content-adder-box .btn")
-      
-    const beforeAfterRotationAnime = ()=>{
-      anime.timeline({
-        easing: "easeInOutQuad",
-        duration: 1000,
-      })
-      .add({
-        complete(){
-          Scenes.items.arrowRound.set(350,70,80)
-        }
-      })
-      .add({
-        complete(){
-          Scenes.items.beam_3d_with_holes3.show()
-          Scenes.items.beam_3d_with_holes4.show()
-          Scenes.items.sheathing_full2.show()
-        }
-      })
-      .add({
-        complete(){
-          Scenes.items.tempTitle1.set(40,327).setContent("Before Rotation").show()
-          Scenes.items.tempTitle2.set(390,327).setContent("After Rotation").show()      
-        }
-      })
-      .add({
-        duration: 4000,
-        complete(){
-          Scenes.items.arrowRound.hide()
-          Scenes.items.tempTitle1.hide()
-          Scenes.items.tempTitle2.hide()
+      // content adder
+      Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
+      Scenes.contentAdderAddBtn("Steel Waler");
+      Scenes.contentAdderAddBtn("Flange Claw");
+      let contentAdderBtns = getAll(".content-adder-box .btn");
 
-
-          Scenes.items.beam_3d_with_holes1.hide()
-          Scenes.items.beam_3d_with_holes2.hide()
-          Scenes.items.beam_3d_with_holes_nailing_helper.hide()
-          Scenes.items.sheathing.hide()
-          Scenes.items.sheathing1.hide()
-          Scenes.items.sheathing2.hide()
-          Scenes.items.sheathing3.hide()
-          Scenes.items.sheathing4.hide()
-          Scenes.items.nail1.hide()
-          Scenes.items.nail2.hide()
-          Scenes.items.nail3.hide()
-          Scenes.items.nail4.hide()
-
-        }
-      })
-      .add({
-        targets: [Scenes.items.beam_3d_with_holes4.item,Scenes.items.beam_3d_with_holes3.item,Scenes.items.sheathing_full2.item],
-        left: "-=200",
-        complete(){
-          Scenes.showArrowForMenuItem()
-          setCC("Click on the 'Steel Waler' to put it on the beam.")
-        }
-      })
-      .add({
-        targets: Scenes.items.beam_3d_with_holes4.item,
-        // left: 
-      })
-
-    }
-    
-    let steelWalerCount = 0
-    const steelWalerAnime = ()=>{
-    switch(steelWalerCount){
-      case 0:
-        anime.timeline({
-          easing: "easeInOutQuad",
-          duration: 2000,
-        })
-        .add({
-          targets: Scenes.items.steel_waler_blue1.item,
-          left: 300,
-          top: 125,
-          complete(){
-            Scenes.items.steel_waler_blue1.hide()
-            // tilt position of stel waler
-            Scenes.items.steel_waler_tilt1.set(300,125,65).zIndex(5).rotate(-4)
-
-            Scenes.showArrowForMenuItem()
-            setCC("Click on the 'Flange Claw' to attach it with steel waler.")
-          }
-        })
-        break
-      
-      case 1:
-        anime.timeline({
-          easing: "easeInOutQuad",
-          duration: 2000,
-        })
-        .add({
-          targets: Scenes.items.steel_waler_blue2.item,
-          left: 155,
-          top: 224,
-          complete(){
-            Scenes.items.steel_waler_blue2.hide()
-            // tilt position of steel waler
-            Scenes.items.steel_waler_tilt2.set(155,224,65).zIndex(5).rotate(-4)
-            Scenes.showArrowForMenuItem()
-            setCC("Click on the 'Flange Claw' to attach it with steel waler.")
-          }
-        })
-        break
-    }
-    steelWalerCount++
-    }
-
-    let flangeClawCount = 0
-    const flangeClawAnime = ()=>{
-      switch(flangeClawCount){
-        case 0:
-          anime.timeline({
+      const beforeAfterRotationAnime = () => {
+        anime
+          .timeline({
             easing: "easeInOutQuad",
-            duration: 2000
+            duration: 1000,
           })
           .add({
-            targets: Scenes.items.flange_claw1.item,
-            left: 303,
-            top: 122,
-            rotate: 127,
+            complete() {
+              Scenes.items.arrowRound.set(350, 70, 80);
+            },
           })
           .add({
-            targets: Scenes.items.flange_claw2.item,
-            left: 378,
-            top: 143,
-            rotate: 127,
-            complete(){
-              Scenes.menuItemNumber = 1
-              Scenes.showArrowForMenuItem()
-              setCC("Click on the 'Steel Waler' to put it on the beam.")
-            }
+            complete() {
+              Scenes.items.beam_3d_with_holes3.show();
+              Scenes.items.beam_3d_with_holes4.show();
+              Scenes.items.sheathing_full2.show();
+            },
           })
-          break
+          .add({
+            complete() {
+              Scenes.items.tempTitle1.set(40, 327).setContent("Before Rotation").show();
+              Scenes.items.tempTitle2.set(390, 327).setContent("After Rotation").show();
+            },
+          })
+          .add({
+            duration: 4000,
+            complete() {
+              Scenes.items.arrowRound.hide();
+              Scenes.items.tempTitle1.hide();
+              Scenes.items.tempTitle2.hide();
+
+              Scenes.items.beam_3d_with_holes1.hide();
+              Scenes.items.beam_3d_with_holes2.hide();
+              Scenes.items.beam_3d_with_holes_nailing_helper.hide();
+              Scenes.items.sheathing.hide();
+              Scenes.items.sheathing1.hide();
+              Scenes.items.sheathing2.hide();
+              Scenes.items.sheathing3.hide();
+              Scenes.items.sheathing4.hide();
+              Scenes.items.nail1.hide();
+              Scenes.items.nail2.hide();
+              Scenes.items.nail3.hide();
+              Scenes.items.nail4.hide();
+            },
+          })
+          .add({
+            targets: [
+              Scenes.items.beam_3d_with_holes4.item,
+              Scenes.items.beam_3d_with_holes3.item,
+              Scenes.items.sheathing_full2.item,
+            ],
+            left: "-=200",
+            complete() {
+              Scenes.showArrowForMenuItem();
+              setCC("Click on the 'Steel Waler' to put it on the beam.");
+            },
+          })
+          .add({
+            targets: Scenes.items.beam_3d_with_holes4.item,
+            // left:
+          });
+      };
+
+      let steelWalerCount = 0;
+      const steelWalerAnime = () => {
+        switch (steelWalerCount) {
+          case 0:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 2000,
+              })
+              .add({
+                targets: Scenes.items.steel_waler_blue1.item,
+                left: 300,
+                top: 125,
+                complete() {
+                  Scenes.items.steel_waler_blue1.hide();
+                  // tilt position of stel waler
+                  Scenes.items.steel_waler_tilt1.set(300, 125, 65).zIndex(5).rotate(-4);
+
+                  Scenes.showArrowForMenuItem();
+                  setCC("Click on the 'Flange Claw' to attach it with steel waler.");
+                },
+              });
+            break;
 
           case 1:
-            anime.timeline({
-              easing: "easeInOutQuad",
-              duration: 2000
-            })
-            .add({
-              targets: Scenes.items.flange_claw3.item,
-              left: 156,
-              top: 220,
-              rotate: 130,
-            })
-            .add({
-              targets: Scenes.items.flange_claw4.item,
-              left: 240,
-              top: 244,
-              rotate: 130,
-              complete(){
-                setIsProcessRunning(false);
-                // Quiz.loadQuiz()
-              }
-            })
-            break
-      }
-      flangeClawCount++;
-    }
-
-     //! starter animes
-     beforeAfterRotationAnime()
-     
-     
-     //onclick pipe waler 
-     contentAdderBtns[0].onclick = steelWalerAnime;
-     contentAdderBtns[1].onclick = flangeClawAnime;
-      contentAdderBtns.forEach(cab=>{
-        let previousFunction = cab.onclick
-        cab.onclick = ()=>{
-          Dom.setBlinkArrow(-1)
-          previousFunction()
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 2000,
+              })
+              .add({
+                targets: Scenes.items.steel_waler_blue2.item,
+                left: 155,
+                top: 224,
+                complete() {
+                  Scenes.items.steel_waler_blue2.hide();
+                  // tilt position of steel waler
+                  Scenes.items.steel_waler_tilt2.set(155, 224, 65).zIndex(5).rotate(-4);
+                  Scenes.showArrowForMenuItem();
+                  setCC("Click on the 'Flange Claw' to attach it with steel waler.");
+                },
+              });
+            break;
         }
-      })
-     return true;
+        steelWalerCount++;
+      };
 
+      let flangeClawCount = 0;
+      const flangeClawAnime = () => {
+        switch (flangeClawCount) {
+          case 0:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 2000,
+              })
+              .add({
+                targets: Scenes.items.flange_claw1.item,
+                left: 303,
+                top: 122,
+                rotate: 127,
+              })
+              .add({
+                targets: Scenes.items.flange_claw2.item,
+                left: 378,
+                top: 143,
+                rotate: 127,
+                complete() {
+                  Scenes.menuItemNumber = 1;
+                  Scenes.showArrowForMenuItem();
+                  setCC("Click on the 'Steel Waler' to put it on the beam.");
+                },
+              });
+            break;
+
+          case 1:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 2000,
+              })
+              .add({
+                targets: Scenes.items.flange_claw3.item,
+                left: 156,
+                top: 220,
+                rotate: 130,
+              })
+              .add({
+                targets: Scenes.items.flange_claw4.item,
+                left: 240,
+                top: 244,
+                rotate: 130,
+                complete() {
+                  setIsProcessRunning(false);
+                  // Quiz.loadQuiz()
+                },
+              });
+            break;
+        }
+        flangeClawCount++;
+      };
+
+      //! starter animes
+      beforeAfterRotationAnime();
+
+      //onclick pipe waler
+      contentAdderBtns[0].onclick = steelWalerAnime;
+      contentAdderBtns[1].onclick = flangeClawAnime;
+      contentAdderBtns.forEach((cab) => {
+        let previousFunction = cab.onclick;
+        cab.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          previousFunction();
+        };
+      });
+      return true;
     }),
     (step5 = function () {
       setIsProcessRunning(true);
-      Dom.hideAll()
-      Scenes.setStepHeading(
-        "Step 5",
-        "Lift the one side of wall and attach CT prop."
-      );
+      Dom.hideAll();
+      Scenes.setStepHeading("Step 5", "Lift the one side of wall and attach CT prop.");
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
 
       //! Required Items
-      Scenes.items.beam_3d_with_holes3.set(178-100,78,345).zIndex(2)
-      Scenes.items.beam_3d_with_holes4.set(250-100,93,350).zIndex(2)
-      Scenes.items.sheathing_full2.set(173-100,110,358)
-      Scenes.items.tempTitle1.set(500,370).setContent("After Lifting").hide()
+      Scenes.items.beam_3d_with_holes3.set(178 - 100, 78, 345).zIndex(2);
+      Scenes.items.beam_3d_with_holes4.set(250 - 100, 93, 350).zIndex(2);
+      Scenes.items.sheathing_full2.set(173 - 100, 110, 358);
+      Scenes.items.tempTitle1.set(500, 370).setContent("After Lifting").hide();
 
-      Scenes.items.steel_waler_tilt1.set(300-50,125,65).zIndex(5).rotate(-4)
-      Scenes.items.steel_waler_tilt2.set(155-50,224,65).zIndex(5).rotate(-4)
-      Scenes.items.flange_claw1.set(378-50,143,50,60).rotate(127).zIndex(4)
-      Scenes.items.flange_claw2.set(303-50,122,50,60).rotate(127).zIndex(4)
-      Scenes.items.flange_claw3.set(240-50,244,50,60).rotate(130).zIndex(4)
-      Scenes.items.flange_claw4.set(156-50,220,50,60).rotate(130).zIndex(4)
-      Scenes.items.column_side1.set(400,10,350).hide()
-      
-      
+      Scenes.items.steel_waler_tilt1
+        .set(300 - 50, 125, 65)
+        .zIndex(5)
+        .rotate(-4);
+      Scenes.items.steel_waler_tilt2
+        .set(155 - 50, 224, 65)
+        .zIndex(5)
+        .rotate(-4);
+      Scenes.items.flange_claw1
+        .set(378 - 50, 143, 50, 60)
+        .rotate(127)
+        .zIndex(4);
+      Scenes.items.flange_claw2
+        .set(303 - 50, 122, 50, 60)
+        .rotate(127)
+        .zIndex(4);
+      Scenes.items.flange_claw3
+        .set(240 - 50, 244, 50, 60)
+        .rotate(130)
+        .zIndex(4);
+      Scenes.items.flange_claw4
+        .set(156 - 50, 220, 50, 60)
+        .rotate(130)
+        .zIndex(4);
+      Scenes.items.column_side1.set(400, 10, 350).hide();
+
       // !final pos
       // Scenes.items.head_adapter1.set(220+150,90,25).rotate(35).zIndex(10)
       // Scenes.items.head_adapter2.set(220+150,250,25).rotate(35).zIndex(10)
       // Scenes.items.ct_prop1.     set(135+150,80,280,50).rotate(32).zIndex(11)
       // Scenes.items.ct_prop2.     set(135+150,210,178,50).rotate(60).zIndex(11)
       // Scenes.items.foot_adapter1.set(55+150,280,75).zIndex(12)
-     
 
       // content adder
       Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
@@ -1850,1091 +1805,1018 @@ const Scenes = {
 
       let contentAdderBtns = getAll(".content-adder-box .btn");
 
-      const beforeAfterAnime = ()=>{
-        anime.timeline({
-          easing: "easeInOutQuad",
-          duration: 1000,
-        })
-        .add({
-          complete(){
-            Scenes.items.arrowRound.set(350,50,65)
-          }
-        })
-        .add({
-          complete(){
-            Scenes.items.column_side1.show()
-          }
-        })
-        .add({
-          complete(){
-            Scenes.items.tempTitle1.show()      
-          }
-        })
-        .add({
-          duration: 4000,
-          complete(){
-            Scenes.items.arrowRound.hide()
-            Scenes.items.tempTitle1.hide()
-  
-  
-            Scenes.items.beam_3d_with_holes3.hide()
-            Scenes.items.beam_3d_with_holes4.hide()
-            Scenes.items.sheathing_full2.hide()
-            Scenes.items.steel_waler_tilt1.hide()
-            Scenes.items.steel_waler_tilt2.hide()
-            Scenes.items.flange_claw1.hide()
-            Scenes.items.flange_claw2.hide()
-            Scenes.items.flange_claw3.hide()
-            Scenes.items.flange_claw4.hide()
-      
-  
-          }
-        })        .add({
-          targets: Scenes.items.column_side1.item,
-          left: "-=150",
-          complete(){
-           
-            Scenes.items.head_adapter1.set(400,360,25    ).zIndex(10)
-            Scenes.items.head_adapter2.set(440,360,25    ).zIndex(10)
-            Scenes.items.foot_adapter1.set(510,310,75    ).zIndex(12)
-            Scenes.items.ct_prop1.     set(187,225,280,50).rotate(90).zIndex(11)
-            Scenes.items.ct_prop2.     set(153,305,178,50).rotate(90).zIndex(11)
-
-            setCC("Click on the 'Head Adapter' to connect it with steel waler.")
-            Scenes.showArrowForMenuItem()
-
-          }
-        })  
-      }
-
-      const headAdapterAnime = ()=>{
-            anime.timeline({
-                easing: "easeInOutQuad",
-                duration: 1000,
-            })
-            .add({
-              targets: Scenes.items.head_adapter1.item,
-              left:220+150,
-              top:90,
-              rotate: 35
-            })
-            .add({
-              targets: Scenes.items.head_adapter2.item,
-              left:220+150,
-              top:250,
-              rotate: 35,
-              complete(){
-                setCC("Click on the 'Foot Adapter' to support the CT Prop.")
-                Scenes.showArrowForMenuItem()
-              }
-            })
-     
-      }
-      
-      const footAdapterAnime = ()=>{
-            anime({
-              easing: "easeInOutQuad",
-              targets: Scenes.items.foot_adapter1.item,
-              left:55+150,
-              top:280,
-              duration: 1000,
-              complete(){
-                setCC("Click on the 'CT Prop' to support the form floor panel.")
-                Scenes.showArrowForMenuItem()
-              }
-            })
-      }
-  
-      const ctPropAnime = ()=>{
-            anime.timeline({
-                easing: "easeInOutQuad",
-                duration: 1000,
-            })
-            .add({
-              targets: Scenes.items.ct_prop1.item,
-              left:135+150, 
-              top:80,
-              rotate: 32
-            })
-            .add({
-              targets: Scenes.items.ct_prop2.item,
-              left:135+150, 
-              top:210,
-              rotate: 60,
-              complete(){
-                setIsProcessRunning(false);
-                // Quiz.loadQuiz()
-              }
-            })
-      }
-
-
-    // !starter animes
-    beforeAfterAnime()
-    
-    
-    //onclick
-    contentAdderBtns[0].onclick = headAdapterAnime
-    contentAdderBtns[1].onclick = footAdapterAnime
-    contentAdderBtns[2].onclick = ctPropAnime
-      contentAdderBtns.forEach(cab=>{
-        let previousFunction = cab.onclick
-        cab.onclick = ()=>{
-          Dom.setBlinkArrow(-1)
-          previousFunction()
-        }
-      })
-    // setCC("Click 'Next' to go to next step");
-        //   Dom.setBlinkArrow(true, 790, 408).play();
-        //   setIsProcessRunning(false);
-          anime({
+      const beforeAfterAnime = () => {
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
             duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
+          })
+          .add({
+            complete() {
+              Scenes.items.arrowRound.set(350, 50, 65);
+            },
+          })
+          .add({
+            complete() {
+              Scenes.items.column_side1.show();
+            },
+          })
+          .add({
+            complete() {
+              Scenes.items.tempTitle1.show();
+            },
+          })
+          .add({
+            duration: 4000,
+            complete() {
+              Scenes.items.arrowRound.hide();
+              Scenes.items.tempTitle1.hide();
+
+              Scenes.items.beam_3d_with_holes3.hide();
+              Scenes.items.beam_3d_with_holes4.hide();
+              Scenes.items.sheathing_full2.hide();
+              Scenes.items.steel_waler_tilt1.hide();
+              Scenes.items.steel_waler_tilt2.hide();
+              Scenes.items.flange_claw1.hide();
+              Scenes.items.flange_claw2.hide();
+              Scenes.items.flange_claw3.hide();
+              Scenes.items.flange_claw4.hide();
+            },
+          })
+          .add({
+            targets: Scenes.items.column_side1.item,
+            left: "-=150",
+            complete() {
+              Scenes.items.head_adapter1.set(400, 360, 25).zIndex(10);
+              Scenes.items.head_adapter2.set(440, 360, 25).zIndex(10);
+              Scenes.items.foot_adapter1.set(510, 310, 75).zIndex(12);
+              Scenes.items.ct_prop1.set(187, 225, 280, 50).rotate(90).zIndex(11);
+              Scenes.items.ct_prop2.set(153, 305, 178, 50).rotate(90).zIndex(11);
+
+              setCC("Click on the 'Head Adapter' to connect it with steel waler.");
+              Scenes.showArrowForMenuItem();
+            },
           });
-        // };
+      };
+
+      const headAdapterAnime = () => {
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
+            duration: 1000,
+          })
+          .add({
+            targets: Scenes.items.head_adapter1.item,
+            left: 220 + 150,
+            top: 90,
+            rotate: 35,
+          })
+          .add({
+            targets: Scenes.items.head_adapter2.item,
+            left: 220 + 150,
+            top: 250,
+            rotate: 35,
+            complete() {
+              setCC("Click on the 'Foot Adapter' to support the CT Prop.");
+              Scenes.showArrowForMenuItem();
+            },
+          });
+      };
+
+      const footAdapterAnime = () => {
+        anime({
+          easing: "easeInOutQuad",
+          targets: Scenes.items.foot_adapter1.item,
+          left: 55 + 150,
+          top: 280,
+          duration: 1000,
+          complete() {
+            setCC("Click on the 'CT Prop' to support the form floor panel.");
+            Scenes.showArrowForMenuItem();
+          },
+        });
+      };
+
+      const ctPropAnime = () => {
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
+            duration: 1000,
+          })
+          .add({
+            targets: Scenes.items.ct_prop1.item,
+            left: 135 + 150,
+            top: 80,
+            rotate: 32,
+          })
+          .add({
+            targets: Scenes.items.ct_prop2.item,
+            left: 135 + 150,
+            top: 210,
+            rotate: 60,
+            complete() {
+              setIsProcessRunning(false);
+              // Quiz.loadQuiz()
+            },
+          });
+      };
+
+      // !starter animes
+      beforeAfterAnime();
+
+      //onclick
+      contentAdderBtns[0].onclick = headAdapterAnime;
+      contentAdderBtns[1].onclick = footAdapterAnime;
+      contentAdderBtns[2].onclick = ctPropAnime;
+      contentAdderBtns.forEach((cab) => {
+        let previousFunction = cab.onclick;
+        cab.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          previousFunction();
+        };
+      });
+      // setCC("Click 'Next' to go to next step");
+      //   Dom.setBlinkArrow(true, 790, 408).play();
+      //   setIsProcessRunning(false);
+      anime({
+        duration: 1000,
+        complete() {
+          Quiz.loadQuiz();
+        },
+      });
+      // };
       return true;
     }),
     (step6 = function () {
       setIsProcessRunning(true);
 
-      Scenes.setStepHeading(
-        "Step 6",
-        "Bring timber beam and drill holes on it to make other side."
-      );
+      Scenes.setStepHeading("Step 6", "Bring timber beam and drill holes on it to make other side.");
 
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
 
       // todo Required Items
-      Scenes.items._wall_beam1.set(950,0)
-      Scenes.items._wall_beam2.set(950,0)
-      Scenes.items._wall_beam3.set(950,0)
-      Scenes.items._wall_beam4.set(950,0)
-      Scenes.items._wall_beam5.set(950,0)
-      Scenes.items._wall_beam6.set(950,0)
-        
-      Scenes.items.drill_machine.set(820,325,60).zIndex(2) 
+      Scenes.items._wall_beam1.set(950, 0);
+      Scenes.items._wall_beam2.set(950, 0);
+      Scenes.items._wall_beam3.set(950, 0);
+      Scenes.items._wall_beam4.set(950, 0);
+      Scenes.items._wall_beam5.set(950, 0);
+      Scenes.items._wall_beam6.set(950, 0);
 
-    // image Box
-    // Scenes.items.imageBox.show("flex").set(750,200)
-    // Scenes.items.imageBoxSrc.item.src = "./src/images/real_head_adapter.png"
-    // Scenes.items.imageBoxTitle.setContent("Head Adapter")
+      Scenes.items.drill_machine.set(820, 325, 60).zIndex(2);
 
-    //! remove
-    // Scenes.items._wall_beam1.set(0,0)
-    // Scenes.items._wall_beam2.set(0,0)
-    // Scenes.items._wall_beam3.set(0,0)
-    // Scenes.items._wall_beam4.set(0,0)
-    // Scenes.items._wall_beam5.set(0,0)
-    // Scenes.items._wall_beam6.set(0,0)
-    // Scenes.items._wall_beam1_drill_layer.set(0,0).zIndex(3)
-    // Scenes.items._wall_beam3_drill_layer.set(0,0).zIndex(3)
-    // Scenes.items._wall_beam5_drill_layer.set(0,0).zIndex(3)
-    
-    // content adder
-    Scenes.items.contentAdderBox.set(null, -50).show("flex").push()
-    
-    Scenes.contentAdderAddBtn("Beam")
-    Scenes.contentAdderAddBtn("Drill")
-    Scenes.contentAdderAddBtn("Repeat")
+      // image Box
+      // Scenes.items.imageBox.show("flex").set(750,200)
+      // Scenes.items.imageBoxSrc.item.src = "./src/images/real_head_adapter.png"
+      // Scenes.items.imageBoxTitle.setContent("Head Adapter")
 
-    let contentAdderBtns = getAll(".content-adder-box .btn")
-    
-    let timberBeamCount = 0
-    let drillMachineCount = 0
+      //! remove
+      // Scenes.items._wall_beam1.set(0,0)
+      // Scenes.items._wall_beam2.set(0,0)
+      // Scenes.items._wall_beam3.set(0,0)
+      // Scenes.items._wall_beam4.set(0,0)
+      // Scenes.items._wall_beam5.set(0,0)
+      // Scenes.items._wall_beam6.set(0,0)
+      // Scenes.items._wall_beam1_drill_layer.set(0,0).zIndex(3)
+      // Scenes.items._wall_beam3_drill_layer.set(0,0).zIndex(3)
+      // Scenes.items._wall_beam5_drill_layer.set(0,0).zIndex(3)
 
-    function timberBeamAnime(){
-      switch(timberBeamCount){
-        case 0:
-          anime(
-          {
-            targets: Scenes.items._wall_beam1.item,
-            left : 0,
-            easing: "easeInOutQuad",
-            duration: 2500,
-            complete(){
-              Scenes.items._wall_beam1_drill_layer.set(0,0).zIndex(3)
-              setCC("Click on the 'Drill Machine' to drill holes on timber beam.")
-              Scenes.showArrowForMenuItem()
+      // content adder
+      Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
 
-            }
-          })
-          break
+      Scenes.contentAdderAddBtn("Beam");
+      Scenes.contentAdderAddBtn("Drill");
+      Scenes.contentAdderAddBtn("Repeat");
+
+      let contentAdderBtns = getAll(".content-adder-box .btn");
+
+      let timberBeamCount = 0;
+      let drillMachineCount = 0;
+
+      function timberBeamAnime() {
+        switch (timberBeamCount) {
+          case 0:
+            anime({
+              targets: Scenes.items._wall_beam1.item,
+              left: 0,
+              easing: "easeInOutQuad",
+              duration: 2500,
+              complete() {
+                Scenes.items._wall_beam1_drill_layer.set(0, 0).zIndex(3);
+                setCC("Click on the 'Drill Machine' to drill holes on timber beam.");
+                Scenes.showArrowForMenuItem();
+              },
+            });
+            break;
 
           case 1:
             anime({
               targets: Scenes.items._wall_beam2.item,
-              left : 0,
+              left: 0,
               easing: "easeInOutQuad",
               duration: 2500,
-              complete(){
-                Scenes.repeatShowArrowForMenuItem()
-              }
-            })
-            break
+              complete() {
+                Scenes.repeatShowArrowForMenuItem();
+              },
+            });
+            break;
 
           case 2:
             anime({
               targets: Scenes.items._wall_beam3.item,
-              left : 0,
+              left: 0,
               easing: "easeInOutQuad",
               duration: 2500,
-              complete(){
-                Scenes.items._wall_beam3_drill_layer.set(0,0).zIndex(3)
-              }
-            })
-            break
+              complete() {
+                Scenes.items._wall_beam3_drill_layer.set(0, 0).zIndex(3);
+              },
+            });
+            break;
 
           case 3:
             anime({
               targets: Scenes.items._wall_beam4.item,
-              left : 0,
+              left: 0,
               easing: "easeInOutQuad",
               duration: 2500,
-              complete(){
-                Scenes.repeatShowArrowForMenuItem()
-              }
-            })
-            break
+              complete() {
+                Scenes.repeatShowArrowForMenuItem();
+              },
+            });
+            break;
 
           case 4:
             anime({
               targets: Scenes.items._wall_beam5.item,
-              left : 0,
+              left: 0,
               easing: "easeInOutQuad",
               duration: 2500,
-              complete(){
-                Scenes.items._wall_beam5_drill_layer.set(0,0).zIndex(3)
-              }
-            })
-            break
+              complete() {
+                Scenes.items._wall_beam5_drill_layer.set(0, 0).zIndex(3);
+              },
+            });
+            break;
 
           case 5:
             anime({
               targets: Scenes.items._wall_beam6.item,
-              left : 0,
+              left: 0,
               easing: "easeInOutQuad",
               duration: 2500,
-              complete(){
-                setIsProcessRunning(false)
+              complete() {
+                setIsProcessRunning(false);
                 // Quiz.loadQuiz()
-              }
-            })
-            break
+              },
+            });
+            break;
+        }
+        timberBeamCount++;
       }
-      timberBeamCount++
-    }
 
-    function drillMachineAnime(){
-      switch(drillMachineCount){
-        case 0:
-          anime.timeline({
-            easing: "easeInOutQuad",
-              targets: Scenes.items.drill_machine.item,
-              duration: 3000,
-          })
-          .add({
-            keyframes: [
-              {left: 214,top: 130},
-              {left: "-=17",duration: 1500},
-              {left: "+=17",duration: 1500}
-            ],
-            complete(){
-              Scenes.items._wall_beam1_with_one_hole.set(0,0)
-            }
-          })
-          .add({
-            top: 221,
-          })
-          .add({
-            keyframes: [
-              {left: 81,top: 221},
-              { left: "-=17",duration: 1500,},
-              {left: "+=17",duration: 1500,}
-            ],
-            complete(){
-              Scenes.items._wall_beam1_with_holes.set(0,0).zIndex(1)
-              // Scenes.items.beam_3d_with_holes1.set(170,73,350) 
-            }
-          })    
-          .add({
-            left: 820,
-            top: 325,
-            duration: 1000,
-            complete(){
-              setCC("Click on the 'Repeat' to repeat the previous step.")   
-              Scenes.showArrowForMenuItem()
-            }
-          })      
-          break
+      function drillMachineAnime() {
+        switch (drillMachineCount) {
+          case 0:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                targets: Scenes.items.drill_machine.item,
+                duration: 3000,
+              })
+              .add({
+                keyframes: [
+                  { left: 214, top: 130 },
+                  { left: "-=17", duration: 1500 },
+                  { left: "+=17", duration: 1500 },
+                ],
+                complete() {
+                  Scenes.items._wall_beam1_with_one_hole.set(0, 0);
+                },
+              })
+              .add({
+                top: 221,
+              })
+              .add({
+                keyframes: [
+                  { left: 81, top: 221 },
+                  { left: "-=17", duration: 1500 },
+                  { left: "+=17", duration: 1500 },
+                ],
+                complete() {
+                  Scenes.items._wall_beam1_with_holes.set(0, 0).zIndex(1);
+                  // Scenes.items.beam_3d_with_holes1.set(170,73,350)
+                },
+              })
+              .add({
+                left: 820,
+                top: 325,
+                duration: 1000,
+                complete() {
+                  setCC("Click on the 'Repeat' to repeat the previous step.");
+                  Scenes.showArrowForMenuItem();
+                },
+              });
+            break;
 
-        case 1:
-          anime.timeline({
-            easing: "easeInOutQuad",
-              targets: Scenes.items.drill_machine.item,
-              duration: 2000,
-          })
-          .add({
-            keyframes: [
-              {left: 371,top: 157},
-              {left: "-=15",duration: 1500,},
-              {left: "+=15",duration: 1500,}
-            ],
-            complete(){
-              Scenes.items._wall_beam3_with_one_hole.set(0,0)        
-            }
-          })
-          .add({
-            top: 247,
-          })
-          .add({
-            keyframes: [
-              {left: 236},
-              { left: "-=17",duration: 1500,},
-              {left: "+=17",duration: 1500,}
-            ],
-            complete(){
-              Scenes.items._wall_beam3_with_holes.set(0,0).zIndex(1)
-              Scenes.repeatShowArrowForMenuItem()
-            }
-          })    
-          .add({
-            left: 820,
-            top: 325,
-            
-          })     
-          break
-
-          case 2:
-            anime.timeline({
-              easing: "easeInOutQuad",
+          case 1:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
                 targets: Scenes.items.drill_machine.item,
                 duration: 2000,
-            })
-            .add({
-              keyframes: [
-                {left: 543,top: 181},
-                {left: "-=15",duration: 1500,},
-                {left: "+=15",duration: 1500,}
-              ],
-              complete(){
-                Scenes.items._wall_beam5_with_one_hole.set(0,0)        
-              }
-            })
-            .add({
-              top: 272,
-            })
-            .add({
-              keyframes: [
-                {left: 407},
-                {left: "-=17",duration: 1500,},
-                {left: "+=17",duration: 1500,}
-              ],
-              complete(){
-                Scenes.items._wall_beam5_with_holes.set(0,0).zIndex(1)
-              Scenes.repeatShowArrowForMenuItem()
-            }
-            })    
-            .add({
-              left: 820,
-              top: 325,
-          
-              
-            })     
-            break
-      }                
-      drillMachineCount++                                     
-    }
+              })
+              .add({
+                keyframes: [
+                  { left: 371, top: 157 },
+                  { left: "-=15", duration: 1500 },
+                  { left: "+=15", duration: 1500 },
+                ],
+                complete() {
+                  Scenes.items._wall_beam3_with_one_hole.set(0, 0);
+                },
+              })
+              .add({
+                top: 247,
+              })
+              .add({
+                keyframes: [{ left: 236 }, { left: "-=17", duration: 1500 }, { left: "+=17", duration: 1500 }],
+                complete() {
+                  Scenes.items._wall_beam3_with_holes.set(0, 0).zIndex(1);
+                  Scenes.repeatShowArrowForMenuItem();
+                },
+              })
+              .add({
+                left: 820,
+                top: 325,
+              });
+            break;
 
-    function repeatBeamDrill(){
-      timberBeamAnime()
-      if(timberBeamCount == 3 || timberBeamCount == 5)
-        anime({
-          duration: 2000,
-          complete(){
-            drillMachineAnime()
-          }
-        })
-    }
-    
-    setCC("Click on the 'Beam' to add beam in the lab.")
-    Scenes.showArrowForMenuItem()
-    //onclick
-    contentAdderBtns[0].onclick = timberBeamAnime
-    contentAdderBtns[1].onclick = drillMachineAnime
-    contentAdderBtns[2].onclick = repeatBeamDrill
-    contentAdderBtns.forEach(cab=>{
-      let previousFunction = cab.onclick
-      cab.onclick = ()=>{
-        Dom.setBlinkArrow(-1)
-        previousFunction()
+          case 2:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                targets: Scenes.items.drill_machine.item,
+                duration: 2000,
+              })
+              .add({
+                keyframes: [
+                  { left: 543, top: 181 },
+                  { left: "-=15", duration: 1500 },
+                  { left: "+=15", duration: 1500 },
+                ],
+                complete() {
+                  Scenes.items._wall_beam5_with_one_hole.set(0, 0);
+                },
+              })
+              .add({
+                top: 272,
+              })
+              .add({
+                keyframes: [{ left: 407 }, { left: "-=17", duration: 1500 }, { left: "+=17", duration: 1500 }],
+                complete() {
+                  Scenes.items._wall_beam5_with_holes.set(0, 0).zIndex(1);
+                  Scenes.repeatShowArrowForMenuItem();
+                },
+              })
+              .add({
+                left: 820,
+                top: 325,
+              });
+            break;
+        }
+        drillMachineCount++;
       }
-    })
-    // setCC("Click 'Next' to go to  next step");
-    //       Dom.setBlinkArrow(true, 790, 408).play();
-    //       setIsProcessRunning(false);
+
+      function repeatBeamDrill() {
+        timberBeamAnime();
+        if (timberBeamCount == 3 || timberBeamCount == 5)
           anime({
-            duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
+            duration: 2000,
+            complete() {
+              drillMachineAnime();
+            },
           });
-        // };
-      return true
+      }
+
+      setCC("Click on the 'Beam' to add beam in the lab.");
+      Scenes.showArrowForMenuItem();
+      //onclick
+      contentAdderBtns[0].onclick = timberBeamAnime;
+      contentAdderBtns[1].onclick = drillMachineAnime;
+      contentAdderBtns[2].onclick = repeatBeamDrill;
+      contentAdderBtns.forEach((cab) => {
+        let previousFunction = cab.onclick;
+        cab.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          previousFunction();
+        };
+      });
+      // setCC("Click 'Next' to go to  next step");
+      //       Dom.setBlinkArrow(true, 790, 408).play();
+      //       setIsProcessRunning(false);
+      anime({
+        duration: 1000,
+        complete() {
+          Quiz.loadQuiz();
+        },
+      });
+      // };
+      return true;
     }),
 
     (step7 = function () {
       setIsProcessRunning(true);
 
-      Scenes.setStepHeading(
-        "Step 7",
-        "Place playwood sheathing on a timberbeam with the help of nailing."
-      );
+      Scenes.setStepHeading("Step 7", "Place playwood sheathing on a timberbeam with the help of nailing.");
 
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
 
       // todo Required Items
-      Scenes.items._wall_beam1_with_holes.set( 0 , 0).zIndex(0)
-      Scenes.items._wall_beam2.set( 0 , 0)
-      Scenes.items._wall_beam3_with_holes.set( 0 , 0).zIndex(0)
-      Scenes.items._wall_beam4.set( 0 , 0)
-      Scenes.items._wall_beam5_with_holes.set( 0 , 0).zIndex(0)
-      Scenes.items._wall_beam6.set( 0 , 0)
+      Scenes.items._wall_beam1_with_holes.set(0, 0).zIndex(0);
+      Scenes.items._wall_beam2.set(0, 0);
+      Scenes.items._wall_beam3_with_holes.set(0, 0).zIndex(0);
+      Scenes.items._wall_beam4.set(0, 0);
+      Scenes.items._wall_beam5_with_holes.set(0, 0).zIndex(0);
+      Scenes.items._wall_beam6.set(0, 0);
 
-      Scenes.items._wall_sheathing1.set(-670,-60)
-      Scenes.items._wall_sheathing2.set(-600,-60)
+      Scenes.items._wall_sheathing1.set(-670, -60);
+      Scenes.items._wall_sheathing2.set(-600, -60);
 
-      Scenes.items.hammer.set(800,350,45).zIndex(6)
+      Scenes.items.hammer.set(800, 350, 45).zIndex(6);
 
-      Scenes.items._wall_nail1.set(400+100,210).zIndex(3)
-      Scenes.items._wall_nail2.set(310+100,210).zIndex(3)
-      Scenes.items._wall_nail3.set(220+100,210).zIndex(3)
-      Scenes.items._wall_nail4.set(130+100,210).zIndex(3)
-      Scenes.items._wall_nail5.set( 35+100,210).zIndex(3)
-      Scenes.items._wall_nail6.set(-55+100,210).zIndex(3)
-      
-      Scenes.items._wall_nail7.set(400+300,115).zIndex(3)
-      Scenes.items._wall_nail8.set(310+300,115).zIndex(3)
-      Scenes.items._wall_nail9.set(220+300,115).zIndex(3)
-      Scenes.items._wall_nail10.set(130+300,115).zIndex(3)
-      Scenes.items._wall_nail11.set(35+300,115).zIndex(3)
-      Scenes.items._wall_nail12.set(-55+300,115).zIndex(3)
+      Scenes.items._wall_nail1.set(400 + 100, 210).zIndex(3);
+      Scenes.items._wall_nail2.set(310 + 100, 210).zIndex(3);
+      Scenes.items._wall_nail3.set(220 + 100, 210).zIndex(3);
+      Scenes.items._wall_nail4.set(130 + 100, 210).zIndex(3);
+      Scenes.items._wall_nail5.set(35 + 100, 210).zIndex(3);
+      Scenes.items._wall_nail6.set(-55 + 100, 210).zIndex(3);
 
-      let hammerAnime  =  anime({
+      Scenes.items._wall_nail7.set(400 + 300, 115).zIndex(3);
+      Scenes.items._wall_nail8.set(310 + 300, 115).zIndex(3);
+      Scenes.items._wall_nail9.set(220 + 300, 115).zIndex(3);
+      Scenes.items._wall_nail10.set(130 + 300, 115).zIndex(3);
+      Scenes.items._wall_nail11.set(35 + 300, 115).zIndex(3);
+      Scenes.items._wall_nail12.set(-55 + 300, 115).zIndex(3);
+
+      let hammerAnime = anime({
         targets: Scenes.items.hammer.item,
-        keyframes: [
-          {rotateZ: [0, 30]},
-          {rotateZ: [0, 30]},
-          {rotateZ: [0, 30]},
-          {rotateZ: [0, 30]},
-        ],
+        keyframes: [{ rotateZ: [0, 30] }, { rotateZ: [0, 30] }, { rotateZ: [0, 30] }, { rotateZ: [0, 30] }],
         autoplay: false,
         duration: 3000,
-      })
+      });
 
-    // image Box
-    // Scenes.items.imageBox.show("flex").set(750,200)
-    // Scenes.items.imageBoxSrc.item.src = "./src/images/real_head_adapter.png"
-    // Scenes.items.imageBoxTitle.setContent("Head Adapter")
+      // image Box
+      // Scenes.items.imageBox.show("flex").set(750,200)
+      // Scenes.items.imageBoxSrc.item.src = "./src/images/real_head_adapter.png"
+      // Scenes.items.imageBoxTitle.setContent("Head Adapter")
 
-    //! remove
-   
-    
-    // content adder
-    Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
-    Scenes.contentAdderAddBtn("Sheathing")
-    Scenes.contentAdderAddBtn("Nailing")
-    let contentAdderBtns = getAll(".content-adder-box .btn");
-    
-     const sheathingAnime = ()=>{
-        Dom.setBlinkArrow(-1)
-            anime.timeline({
-              easing: "easeInOutQuad",
-              
-            })
-            .add({
-              targets: [Scenes.items._wall_sheathing1.item],
-              duration: 6000,
-              keyframes: [
-                {left: 0},
-                {top: 0},
-              ],
-            })
-            .add({
-              targets: [Scenes.items._wall_sheathing2.item],
-              duration: 6000,
-              keyframes: [
-                {left: 0},
-                {top: 0},
-              ],
-              complete(){
-                Scenes.items._wall_wall_without_rotate_layer.set(0,0).zIndex(3)
-                Scenes.showArrowForMenuItem()
-                setCC("Click on the 'Nailing' to nail on the sheathing.");
-              }
-            })
-          }
+      //! remove
 
-      const nailingAnime = ()=>{
-        Dom.setBlinkArrow(-1)
-            anime.timeline({
-              easing: "easeInOutQuad",
-              duration: 2000,
-            })
-            // ! First nailing anime
-            .add({
-              targets: Scenes.items._wall_nail1.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 215,
-              top: 70,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail1.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! Second nailing animation
-            .add({
-              targets: Scenes.items._wall_nail2.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 294,
-              top: 80,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail2.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! Third nailing animation
-            .add({
-              targets: Scenes.items._wall_nail3.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 372,
-              top: 95,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail3.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! 4 nailing animation
-            .add({
-              targets: Scenes.items._wall_nail4.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 450,
-              top: 106,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail4.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! 5 nailing animation
-            .add({
-              targets: Scenes.items._wall_nail5.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 533,
-              top: 118,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail5.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! 6 nailing animation
-            .add({
-              targets: Scenes.items._wall_nail6.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 610,
-              top: 130,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail6.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! 7 nailing animation
-            .add({
-              targets: Scenes.items._wall_nail7.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 73,
-              top: 160,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail7.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! 8 nailing animation
-            .add({
-              targets: Scenes.items._wall_nail8.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 151,
-              top: 167,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail8.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! 9 nailing animation
-            .add({
-              targets: Scenes.items._wall_nail9.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 229,
-              top: 180,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail9.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! 10 nailing animation
-            .add({
-              targets: Scenes.items._wall_nail10.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 307,
-              top: 190,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail10.item, Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! 11 nailing animation
-            .add({
-              targets: Scenes.items._wall_nail11.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 390,
-              top: 200,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail11.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! 12  nailing animation
-            .add({
-              targets: Scenes.items._wall_nail12.item,
-              keyframes:[
-                {top: 0},
-                {left: 0},
-              ],
-            })
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 468,
-              top: 215,
-            })
-            .add({
-              begin(){
-                hammerAnime.play()
-              },
-              targets: [Scenes.items._wall_nail12.item,Scenes.items.hammer.item],
-              top: ["+=0","+=9","+=9"],
-              duration: 3000
-            })
-            // ! nailing completed ---xxx---
-            .add({
-              targets: Scenes.items.hammer.item,
-              left: 800,
-              top: 350,
-              rotate: 0,
-              complete(){
-                setIsProcessRunning(false);
-                // Quiz.loadQuiz()
-              }
-            })
-      }
+      // content adder
+      Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
+      Scenes.contentAdderAddBtn("Sheathing");
+      Scenes.contentAdderAddBtn("Nailing");
+      let contentAdderBtns = getAll(".content-adder-box .btn");
 
-      Scenes.showArrowForMenuItem()
+      const sheathingAnime = () => {
+        Dom.setBlinkArrow(-1);
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
+          })
+          .add({
+            targets: [Scenes.items._wall_sheathing1.item],
+            duration: 6000,
+            keyframes: [{ left: 0 }, { top: 0 }],
+          })
+          .add({
+            targets: [Scenes.items._wall_sheathing2.item],
+            duration: 6000,
+            keyframes: [{ left: 0 }, { top: 0 }],
+            complete() {
+              Scenes.items._wall_wall_without_rotate_layer.set(0, 0).zIndex(3);
+              Scenes.showArrowForMenuItem();
+              setCC("Click on the 'Nailing' to nail on the sheathing.");
+            },
+          });
+      };
+
+      const nailingAnime = () => {
+        Dom.setBlinkArrow(-1);
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
+            duration: 2000,
+          })
+          // ! First nailing anime
+          .add({
+            targets: Scenes.items._wall_nail1.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 215,
+            top: 70,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail1.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! Second nailing animation
+          .add({
+            targets: Scenes.items._wall_nail2.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 294,
+            top: 80,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail2.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! Third nailing animation
+          .add({
+            targets: Scenes.items._wall_nail3.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 372,
+            top: 95,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail3.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! 4 nailing animation
+          .add({
+            targets: Scenes.items._wall_nail4.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 450,
+            top: 106,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail4.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! 5 nailing animation
+          .add({
+            targets: Scenes.items._wall_nail5.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 533,
+            top: 118,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail5.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! 6 nailing animation
+          .add({
+            targets: Scenes.items._wall_nail6.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 610,
+            top: 130,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail6.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! 7 nailing animation
+          .add({
+            targets: Scenes.items._wall_nail7.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 73,
+            top: 160,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail7.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! 8 nailing animation
+          .add({
+            targets: Scenes.items._wall_nail8.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 151,
+            top: 167,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail8.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! 9 nailing animation
+          .add({
+            targets: Scenes.items._wall_nail9.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 229,
+            top: 180,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail9.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! 10 nailing animation
+          .add({
+            targets: Scenes.items._wall_nail10.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 307,
+            top: 190,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail10.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! 11 nailing animation
+          .add({
+            targets: Scenes.items._wall_nail11.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 390,
+            top: 200,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail11.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! 12  nailing animation
+          .add({
+            targets: Scenes.items._wall_nail12.item,
+            keyframes: [{ top: 0 }, { left: 0 }],
+          })
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 468,
+            top: 215,
+          })
+          .add({
+            begin() {
+              hammerAnime.play();
+            },
+            targets: [Scenes.items._wall_nail12.item, Scenes.items.hammer.item],
+            top: ["+=0", "+=9", "+=9"],
+            duration: 3000,
+          })
+          // ! nailing completed ---xxx---
+          .add({
+            targets: Scenes.items.hammer.item,
+            left: 800,
+            top: 350,
+            rotate: 0,
+            complete() {
+              setIsProcessRunning(false);
+              // Quiz.loadQuiz()
+            },
+          });
+      };
+
+      Scenes.showArrowForMenuItem();
       setCC("Click on the 'Sheathing' to put it on the beam.");
       // onclick
       contentAdderBtns[0].onclick = sheathingAnime;
       contentAdderBtns[1].onclick = nailingAnime;
-      contentAdderBtns.forEach(cab=>{
-        let previousFunction = cab.onclick
-        cab.onclick = ()=>{
-          Dom.setBlinkArrow(-1)
-          previousFunction()
-        }
-      })
+      contentAdderBtns.forEach((cab) => {
+        let previousFunction = cab.onclick;
+        cab.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          previousFunction();
+        };
+      });
       return true;
     }),
     (step8 = function () {
-      Dom.hideAll(); 
+      Dom.hideAll();
       setIsProcessRunning(true);
       Scenes.items.contentAdderBox.setContent("");
-      Scenes.setStepHeading(
-        "Step 8",
-        "Join the steel waler with timber beam using flenge claw assembly."
-      );
+      Scenes.setStepHeading("Step 8", "Join the steel waler with timber beam using flenge claw assembly.");
 
-    // required items
-    
-    let tup = -70
-    // Scenes.items._wall_flange_claw1.set(700,250).zIndex(1)
-    Scenes.items._wall_flange_claw1.set(416,250 +  tup).zIndex(1)
-    Scenes.items._wall_flange_claw2.set(350,227 + tup).zIndex(1)
-    Scenes.items._wall_flange_claw3.set(250,203 + tup).zIndex(1)
-    Scenes.items._wall_flange_claw4.set(520,230 + tup).zIndex(1)
-    Scenes.items._wall_flange_claw5.set(450,205 + tup).zIndex(1)
-    Scenes.items._wall_flange_claw6.set(350,180 + tup).zIndex(1)
-    
+      // required items
 
-    // Scenes.items.flange_claw1.set(569,280,50,60).rotate(0).zIndex(4)
-    // Scenes.items.flange_claw2.set(630,280,50,60).rotate(0).zIndex(4)
-    // Scenes.items.flange_claw3.set(599,330,50,60).rotate(0).zIndex(4)
-    // Scenes.items.flange_claw4.set(660,330,50,60).rotate(0).zIndex(4)
-    Scenes.items.steel_waler_blue1.set(20,300,30,435).zIndex(5)
-    Scenes.items.steel_waler_blue2.set(20,340,30,435).zIndex(5)
+      let tup = -70;
+      // Scenes.items._wall_flange_claw1.set(700,250).zIndex(1)
+      Scenes.items._wall_flange_claw1.set(416, 250 + tup).zIndex(1);
+      Scenes.items._wall_flange_claw2.set(350, 227 + tup).zIndex(1);
+      Scenes.items._wall_flange_claw3.set(250, 203 + tup).zIndex(1);
+      Scenes.items._wall_flange_claw4.set(520, 230 + tup).zIndex(1);
+      Scenes.items._wall_flange_claw5.set(450, 205 + tup).zIndex(1);
+      Scenes.items._wall_flange_claw6.set(350, 180 + tup).zIndex(1);
 
- 
+      // Scenes.items.flange_claw1.set(569,280,50,60).rotate(0).zIndex(4)
+      // Scenes.items.flange_claw2.set(630,280,50,60).rotate(0).zIndex(4)
+      // Scenes.items.flange_claw3.set(599,330,50,60).rotate(0).zIndex(4)
+      // Scenes.items.flange_claw4.set(660,330,50,60).rotate(0).zIndex(4)
+      Scenes.items.steel_waler_blue1.set(20, 300, 30, 435).zIndex(5);
+      Scenes.items.steel_waler_blue2.set(20, 340, 30, 435).zIndex(5);
 
-    // Scenes.items.flange_claw1.set(611,352,50)
-    // Scenes.items.flange_claw2.set(622,270,50)
-    // Scenes.items.flange_claw3.set(555,352,50)
-    // Scenes.items.flange_claw4.set(562,270,50)
+      // Scenes.items.flange_claw1.set(611,352,50)
+      // Scenes.items.flange_claw2.set(622,270,50)
+      // Scenes.items.flange_claw3.set(555,352,50)
+      // Scenes.items.flange_claw4.set(562,270,50)
 
-    // ! before rotation
+      // ! before rotation
 
-    // Scenes.items._wall_wall_without_rotate.set(5,-120)
-    // Scenes.items._wall_wall_with_rotate.set(0,70)
-    Scenes.items._wall_wall_with_rotate.set(0,0+tup)
-    // Scenes.items.arrowRound.set(620,120,70).rotate(75)
+      // Scenes.items._wall_wall_without_rotate.set(5,-120)
+      // Scenes.items._wall_wall_with_rotate.set(0,70)
+      Scenes.items._wall_wall_with_rotate.set(0, 0 + tup);
+      // Scenes.items.arrowRound.set(620,120,70).rotate(75)
 
-  
-    Scenes.items.tempTitle1.set(10,170).setContent("Before Rotation").rotate(7).hide()
-    
-    // ! after rotation
-    Scenes.items.tempTitle2.set(10,360).setContent("After Rotation").rotate(7).hide()
-    
-    // Scenes.items.steel_waler1.set()
-    // Scenes.items.steel_waler2.set()
+      Scenes.items.tempTitle1.set(10, 170).setContent("Before Rotation").rotate(7).hide();
 
-    
+      // ! after rotation
+      Scenes.items.tempTitle2.set(10, 360).setContent("After Rotation").rotate(7).hide();
 
-    //! final pos
-    
-    // Scenes.items._wall_flange_claw1.set(0,0+tup).zIndex(1)
-    // Scenes.items._wall_flange_claw2.set(0,0+tup).zIndex(1)
-    // Scenes.items._wall_flange_claw3.set(0,0+tup).zIndex(1)
-    // Scenes.items._wall_flange_claw4.set(-20,5+tup).zIndex(1)
-    // Scenes.items._wall_flange_claw5.set(-20,5+tup).zIndex(1)
-    // Scenes.items._wall_flange_claw6.set(-20,5+tup).zIndex(1)
-    
-    // Scenes.items._wall_steel_waler1.set(0,0+tup).zIndex(1)
-    // Scenes.items._wall_steel_waler2.set(0,4+tup).zIndex(1)
-    
-    // content adder
-    Scenes.items.contentAdderBox.set(null, -50).show("flex").push()
+      // Scenes.items.steel_waler1.set()
+      // Scenes.items.steel_waler2.set()
 
-    Scenes.contentAdderAddBtn("Steel Waler")
-    Scenes.contentAdderAddBtn("Flange Claw")
-    let contentAdderBtns = getAll(".content-adder-box .btn")
-      
-    const beforeAfterRotationAnime = ()=>{
-      anime.timeline({
-        easing: "easeInOutQuad",
-        duration: 1000,
-      })
-      .add({
-        complete(){
-          Scenes.items.arrowRound.set(620,120,70).rotate(75)
-        }
-      })
-      .add({
-        complete(){
-          Scenes.items._wall_wall_with_rotate.set(0,70)
-        }
-      })
-      .add({
-        complete(){
-          Scenes.items.tempTitle1.show()
-          Scenes.items.tempTitle2.show()      
-        }
-      })
-      .add({
-        duration: 4000,
-        complete(){
-          Scenes.items.arrowRound.hide()
-          Scenes.items.tempTitle1.hide()
-          Scenes.items.tempTitle2.hide()
-          
-          Scenes.items._wall_wall_without_rotate.hide()
+      //! final pos
 
-        }
-      })
-      .add({
-        targets: Scenes.items._wall_wall_with_rotate.item,
-        top: 0,
-        duration: 1000,
-        complete(){
-          Dom.setBlinkArrow(true,718,-35).play()
-          setCC("Click on the 'Steel Waler' to put it on the beam.")
-        }
-      })
-    }
-    
-    let steelWalerCount = 0
-    const steelWalerAnime = ()=>{
-    switch(steelWalerCount){
-      case 0:
-        anime.timeline({
-          easing: "easeInOutQuad",
-          duration: 2000,
-        })
-        .add({
-          targets: Scenes.items.steel_waler_blue1.item,
-          left: 144,
-          top: 22,
-          complete(){
-            Scenes.items.steel_waler_blue1.hide()
-            // tilt position of stel waler
-            Scenes.items._wall_steel_waler1.set(0,0+tup).zIndex(1)
+      // Scenes.items._wall_flange_claw1.set(0,0+tup).zIndex(1)
+      // Scenes.items._wall_flange_claw2.set(0,0+tup).zIndex(1)
+      // Scenes.items._wall_flange_claw3.set(0,0+tup).zIndex(1)
+      // Scenes.items._wall_flange_claw4.set(-20,5+tup).zIndex(1)
+      // Scenes.items._wall_flange_claw5.set(-20,5+tup).zIndex(1)
+      // Scenes.items._wall_flange_claw6.set(-20,5+tup).zIndex(1)
 
-            Scenes.showArrowForMenuItem()
-            setCC("Click on the 'Flange Claw' to attach it with steel waler.")
-          }
-        })
-        break
-      
-      case 1:
-        anime.timeline({
-          easing: "easeInOutQuad",
-          duration: 2000,
-        })
-        .add({
-          targets: Scenes.items.steel_waler_blue2.item,
-          left: 40,
-          top: 113,
-          complete(){
-            Scenes.items.steel_waler_blue2.hide()
-            // tilt position of steel waler
-            Scenes.items._wall_steel_waler2.set(0,4+tup).zIndex(1)
-            Scenes.showArrowForMenuItem()
-            setCC("Click on the 'Flange Claw' to attach it with steel waler.")
-          }
-        })
-        break
-    }
-    steelWalerCount++
-    }
+      // Scenes.items._wall_steel_waler1.set(0,0+tup).zIndex(1)
+      // Scenes.items._wall_steel_waler2.set(0,4+tup).zIndex(1)
 
-    let flangeClawCount = 0
-    const flangeClawAnime = ()=>{
-      switch(flangeClawCount){
-        case 0:
-          anime.timeline({
+      // content adder
+      Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
+
+      Scenes.contentAdderAddBtn("Steel Waler");
+      Scenes.contentAdderAddBtn("Flange Claw");
+      let contentAdderBtns = getAll(".content-adder-box .btn");
+
+      const beforeAfterRotationAnime = () => {
+        anime
+          .timeline({
             easing: "easeInOutQuad",
-            duration: 2000
+            duration: 1000,
           })
           .add({
-            targets: Scenes.items._wall_flange_claw1.item,
-            left: 0,
-            top: tup,
+            complete() {
+              Scenes.items.arrowRound.set(620, 120, 70).rotate(75);
+            },
           })
           .add({
-            targets: Scenes.items._wall_flange_claw2.item,
-            left: 0,
-            top: tup,
+            complete() {
+              Scenes.items._wall_wall_with_rotate.set(0, 70);
+            },
           })
           .add({
-            targets: Scenes.items._wall_flange_claw3.item,
-            left: 0,
-            top: tup,
-            complete(){
-              Scenes.menuItemNumber = 1
-              Scenes.showArrowForMenuItem()
-              setCC("Click on the 'Steel Waler' to put it on the beam.")
-            }
+            complete() {
+              Scenes.items.tempTitle1.show();
+              Scenes.items.tempTitle2.show();
+            },
           })
-          break
+          .add({
+            duration: 4000,
+            complete() {
+              Scenes.items.arrowRound.hide();
+              Scenes.items.tempTitle1.hide();
+              Scenes.items.tempTitle2.hide();
+
+              Scenes.items._wall_wall_without_rotate.hide();
+            },
+          })
+          .add({
+            targets: Scenes.items._wall_wall_with_rotate.item,
+            top: 0,
+            duration: 1000,
+            complete() {
+              Dom.setBlinkArrow(true, 718, -35).play();
+              setCC("Click on the 'Steel Waler' to put it on the beam.");
+            },
+          });
+      };
+
+      let steelWalerCount = 0;
+      const steelWalerAnime = () => {
+        switch (steelWalerCount) {
+          case 0:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 2000,
+              })
+              .add({
+                targets: Scenes.items.steel_waler_blue1.item,
+                left: 144,
+                top: 22,
+                complete() {
+                  Scenes.items.steel_waler_blue1.hide();
+                  // tilt position of stel waler
+                  Scenes.items._wall_steel_waler1.set(0, 0 + tup).zIndex(1);
+
+                  Scenes.showArrowForMenuItem();
+                  setCC("Click on the 'Flange Claw' to attach it with steel waler.");
+                },
+              });
+            break;
 
           case 1:
-            anime.timeline({
-              easing: "easeInOutQuad",
-              duration: 2000
-            })
-            .add({
-              targets: Scenes.items._wall_flange_claw4.item,
-              left: -20,
-              top: 5+tup,
-            })
-            .add({
-              targets: Scenes.items._wall_flange_claw5.item,
-              left: -20,
-              top: 5+tup,
-            })
-            .add({
-              targets: Scenes.items._wall_flange_claw6.item,
-              left: -20,
-              top: 5+tup,
-              complete(){
-                setIsProcessRunning(false);
-                // Quiz.loadQuiz()
-              }
-            })
-            break
-      }
-      flangeClawCount++;
-    }
-
-     //! starter animes
-    //  beforeAfterRotationAnime()
-     
-    Scenes.showArrowForMenuItem()
-     setCC("Click on the 'Steel Waler' to put it on the beam.")
-     //onclick pipe waler 
-     contentAdderBtns[0].onclick = steelWalerAnime;
-     contentAdderBtns[1].onclick = flangeClawAnime;
-      contentAdderBtns.forEach(cab=>{
-        let previousFunction = cab.onclick
-        cab.onclick = ()=>{
-          Dom.setBlinkArrow(-1)
-          previousFunction()
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 2000,
+              })
+              .add({
+                targets: Scenes.items.steel_waler_blue2.item,
+                left: 40,
+                top: 113,
+                complete() {
+                  Scenes.items.steel_waler_blue2.hide();
+                  // tilt position of steel waler
+                  Scenes.items._wall_steel_waler2.set(0, 4 + tup).zIndex(1);
+                  Scenes.showArrowForMenuItem();
+                  setCC("Click on the 'Flange Claw' to attach it with steel waler.");
+                },
+              });
+            break;
         }
-      })
-     return true;
+        steelWalerCount++;
+      };
 
+      let flangeClawCount = 0;
+      const flangeClawAnime = () => {
+        switch (flangeClawCount) {
+          case 0:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 2000,
+              })
+              .add({
+                targets: Scenes.items._wall_flange_claw1.item,
+                left: 0,
+                top: tup,
+              })
+              .add({
+                targets: Scenes.items._wall_flange_claw2.item,
+                left: 0,
+                top: tup,
+              })
+              .add({
+                targets: Scenes.items._wall_flange_claw3.item,
+                left: 0,
+                top: tup,
+                complete() {
+                  Scenes.menuItemNumber = 1;
+                  Scenes.showArrowForMenuItem();
+                  setCC("Click on the 'Steel Waler' to put it on the beam.");
+                },
+              });
+            break;
+
+          case 1:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 2000,
+              })
+              .add({
+                targets: Scenes.items._wall_flange_claw4.item,
+                left: -20,
+                top: 5 + tup,
+              })
+              .add({
+                targets: Scenes.items._wall_flange_claw5.item,
+                left: -20,
+                top: 5 + tup,
+              })
+              .add({
+                targets: Scenes.items._wall_flange_claw6.item,
+                left: -20,
+                top: 5 + tup,
+                complete() {
+                  setIsProcessRunning(false);
+                  // Quiz.loadQuiz()
+                },
+              });
+            break;
+        }
+        flangeClawCount++;
+      };
+
+      //! starter animes
+      //  beforeAfterRotationAnime()
+
+      Scenes.showArrowForMenuItem();
+      setCC("Click on the 'Steel Waler' to put it on the beam.");
+      //onclick pipe waler
+      contentAdderBtns[0].onclick = steelWalerAnime;
+      contentAdderBtns[1].onclick = flangeClawAnime;
+      contentAdderBtns.forEach((cab) => {
+        let previousFunction = cab.onclick;
+        cab.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          previousFunction();
+        };
+      });
+      return true;
     }),
     (step9 = function () {
       setIsProcessRunning(true);
-      Dom.hideAll()
-      Scenes.setStepHeading(
-        "Step 9",
-        "Lift the one side of wall and attach CT prop."
-      );
+      Dom.hideAll();
+      Scenes.setStepHeading("Step 9", "Lift the one side of wall and attach CT prop.");
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
 
       //! Required Items
       // Scenes.items._wall_wall_with_steel_waler_and_flange_claw.set(200,-150,800).hide()
-      Scenes.items._wall_wall_with_steel_waler_and_flange_claw.set(200,-150,800).hide()
-      Scenes.items._wall_wall_with_steel_waler_down.set(0,80,300)
-      Scenes.items.arrowRound.set(380 ,60,80).rotate(-20).hide()
-      Scenes.items.tempTitle1.set(529, 86).rotate(-45).setContent("After Lifting").hide()
+      Scenes.items._wall_wall_with_steel_waler_and_flange_claw.set(200, -150, 800).hide();
+      Scenes.items._wall_wall_with_steel_waler_down.set(0, 80, 300);
+      Scenes.items.arrowRound.set(380, 60, 80).rotate(-20).hide();
+      Scenes.items.tempTitle1.set(529, 86).rotate(-45).setContent("After Lifting").hide();
 
-      Scenes.items.head_adapter1.set(500, 230, 25).zIndex(10).hide() 
-      Scenes.items.head_adapter2.set(540, 230, 25).zIndex(10).hide()
-      Scenes.items.head_adapter3.set(500, 270, 25).zIndex(10).hide()
-      Scenes.items.head_adapter4.set(540, 270, 25).zIndex(10).hide()
-      
-      Scenes.items.ct_prop1     .set(755,130,220,40).rotate(-90).zIndex(11).hide()
-      Scenes.items.ct_prop2     .set(755,190,150,40).rotate(-90).zIndex(11).hide()
-      Scenes.items.ct_prop3     .set(755,200,220,40).rotate(-90).zIndex(11).hide()
-      Scenes.items.ct_prop4     .set(755,260,150,40).rotate(-90).zIndex(11).hide()
+      Scenes.items.head_adapter1.set(500, 230, 25).zIndex(10).hide();
+      Scenes.items.head_adapter2.set(540, 230, 25).zIndex(10).hide();
+      Scenes.items.head_adapter3.set(500, 270, 25).zIndex(10).hide();
+      Scenes.items.head_adapter4.set(540, 270, 25).zIndex(10).hide();
 
-      Scenes.items.foot_adapter1.set(480-15, 310, 75).zIndex(12).hide()
-      Scenes.items.foot_adapter2.set(540-15, 310, 75).zIndex(12).hide()
-        
-     
-      
-      
+      Scenes.items.ct_prop1.set(755, 130, 220, 40).rotate(-90).zIndex(11).hide();
+      Scenes.items.ct_prop2.set(755, 190, 150, 40).rotate(-90).zIndex(11).hide();
+      Scenes.items.ct_prop3.set(755, 200, 220, 40).rotate(-90).zIndex(11).hide();
+      Scenes.items.ct_prop4.set(755, 260, 150, 40).rotate(-90).zIndex(11).hide();
+
+      Scenes.items.foot_adapter1
+        .set(480 - 15, 310, 75)
+        .zIndex(12)
+        .hide();
+      Scenes.items.foot_adapter2
+        .set(540 - 15, 310, 75)
+        .zIndex(12)
+        .hide();
+
       // !final pos
-      // Scenes.items.head_adapter1.set(205,154,25).rotate(50).zIndex(10) 
+      // Scenes.items.head_adapter1.set(205,154,25).rotate(50).zIndex(10)
       // Scenes.items.head_adapter2.set(206,240,25).rotate(50).zIndex(10)
       // Scenes.items.ct_prop1     .set(265,130,220,40).rotate(-40).zIndex(11)
       // Scenes.items.ct_prop2     .set(265,215,150,40).rotate(-65).zIndex(11)
@@ -2945,8 +2827,8 @@ const Scenes = {
       // Scenes.items.ct_prop3     .set(265+80, 130-90 ,220,40).rotate(-40).zIndex(11)
       // Scenes.items.ct_prop4     .set(265+80, 215-90 ,150,40).rotate(-65).zIndex(11)
       // Scenes.items.foot_adapter2.set(310+80, 260-90 , 75).zIndex(12)
-     
-      // content adder         
+
+      // content adder
       Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
       Scenes.contentAdderAddBtn("Head Adapter");
       Scenes.contentAdderAddBtn("Foot Adapter");
@@ -2954,256 +2836,252 @@ const Scenes = {
 
       let contentAdderBtns = getAll(".content-adder-box .btn");
 
-      const beforeAfterAnime = ()=>{
-      
-        anime.timeline({
-          easing: "easeInOutQuad",
-          duration: 1000,
-        })
-        .add({
-          complete(){
-            Scenes.items.arrowRound.show()
-          }
-        })
-        .add({
-          complete(){
-            Scenes.items._wall_wall_with_steel_waler_and_flange_claw.show()
-          }
-        })
-        .add({
-          complete(){
-            Scenes.items.tempTitle1.show()      
-          }
-        })
-        .add({
-          duration: 4000,
-          complete(){
-            Scenes.items.arrowRound.hide()
-            Scenes.items.tempTitle1.hide()
-          }
-        })
-        .add({
-          complete(){
-            Scenes.items._wall_wall_with_steel_waler_down.hide()
-          }
-        })
-        .add({
-          targets: Scenes.items._wall_wall_with_steel_waler_and_flange_claw.item,
-          left: -200,
-          complete(){
-            setCC("Click on the 'Head Adapter' to connect it with steel waler.")
-            Scenes.showArrowForMenuItem()
+      const beforeAfterAnime = () => {
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
+            duration: 1000,
+          })
+          .add({
+            complete() {
+              Scenes.items.arrowRound.show();
+            },
+          })
+          .add({
+            complete() {
+              Scenes.items._wall_wall_with_steel_waler_and_flange_claw.show();
+            },
+          })
+          .add({
+            complete() {
+              Scenes.items.tempTitle1.show();
+            },
+          })
+          .add({
+            duration: 4000,
+            complete() {
+              Scenes.items.arrowRound.hide();
+              Scenes.items.tempTitle1.hide();
+            },
+          })
+          .add({
+            complete() {
+              Scenes.items._wall_wall_with_steel_waler_down.hide();
+            },
+          })
+          .add({
+            targets: Scenes.items._wall_wall_with_steel_waler_and_flange_claw.item,
+            left: -200,
+            complete() {
+              setCC("Click on the 'Head Adapter' to connect it with steel waler.");
+              Scenes.showArrowForMenuItem();
 
-            Scenes.items.head_adapter1.show() 
-            Scenes.items.head_adapter2.show()
-            Scenes.items.head_adapter3.show()
-            Scenes.items.head_adapter4.show()
-            
-            Scenes.items.ct_prop1.show()
-            Scenes.items.ct_prop2.show()
-            Scenes.items.ct_prop3.show()
-            Scenes.items.ct_prop4.show()
-      
-            Scenes.items.foot_adapter1.show()
-            Scenes.items.foot_adapter2.show()
-          }
-        })  
-      }
+              Scenes.items.head_adapter1.show();
+              Scenes.items.head_adapter2.show();
+              Scenes.items.head_adapter3.show();
+              Scenes.items.head_adapter4.show();
 
-      let headAdapterCount = 0
-      const headAdapterAnime = ()=>{
-            switch(headAdapterCount){
-              case 0:
-                anime.timeline({
-                  easing: "easeInOutQuad",
-                  duration: 1000,
+              Scenes.items.ct_prop1.show();
+              Scenes.items.ct_prop2.show();
+              Scenes.items.ct_prop3.show();
+              Scenes.items.ct_prop4.show();
+
+              Scenes.items.foot_adapter1.show();
+              Scenes.items.foot_adapter2.show();
+            },
+          });
+      };
+
+      let headAdapterCount = 0;
+      const headAdapterAnime = () => {
+        switch (headAdapterCount) {
+          case 0:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 1000,
               })
               .add({
                 targets: Scenes.items.head_adapter1.item,
-                left:205,
-                top:154,
-                rotate: 50
+                left: 205,
+                top: 154,
+                rotate: 50,
               })
               .add({
                 targets: Scenes.items.head_adapter2.item,
-                left:206,
-                top:240,
+                left: 206,
+                top: 240,
                 rotate: 50,
-                complete(){
-                  setCC("Click on the 'Foot Adapter' to support the CT Prop.")
-                  Scenes.showArrowForMenuItem()
-                }
-              })
-              break
+                complete() {
+                  setCC("Click on the 'Foot Adapter' to support the CT Prop.");
+                  Scenes.showArrowForMenuItem();
+                },
+              });
+            break;
 
-              case 1:
-                anime.timeline({
-                  easing: "easeInOutQuad",
-                  duration: 1000,
+          case 1:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 1000,
               })
               .add({
                 targets: Scenes.items.head_adapter3.item,
-                left:205+80,
-                top:154-90,
-                rotate: 50
+                left: 205 + 80,
+                top: 154 - 90,
+                rotate: 50,
               })
               .add({
                 targets: Scenes.items.head_adapter4.item,
-                left:205+80,
-                top:240-90,
+                left: 205 + 80,
+                top: 240 - 90,
                 rotate: 50,
-                complete(){
-                  setCC("Click on the 'Foot Adapter' to support the CT Prop.")
-                  Scenes.showArrowForMenuItem()
-                }
-              })
-              break 
-            }
-            headAdapterCount++
-    }
-    
-      let footAdapterCount = 0
-      const footAdapterAnime = ()=>{
-            switch(footAdapterCount){
-              case 0:
-                anime({
-                  easing: "easeInOutQuad",
-                  targets: Scenes.items.foot_adapter1.item,
-                  left:310,
-                  top:260,
-                  duration: 1000,
-                  complete(){
-                    setCC("Click on the 'CT Prop' to support the form floor panel.")
-                   Scenes.showArrowForMenuItem()
-                  }
-                })
-                break
-                
-                case 1:
-                  anime({
-                    easing: "easeInOutQuad",
-                    targets: Scenes.items.foot_adapter2.item,
-                    left:310+80,
-                    top:260-90,
-                    duration: 1000,
-                    complete(){
-                      setCC("Click on the 'CT Prop' to support the form floor panel.")
-                     Scenes.showArrowForMenuItem()
-                    }
-                  })
-                  break
-            }
-            footAdapterCount++
-      }
-  
-      let ctPropCount = 0
-      const ctPropAnime = ()=>{
-           switch(ctPropCount){
-            case 0:
-              anime.timeline({
-                easing: "easeInOutQuad",
-                duration: 1000,
-            })
-            .add({
-              targets: Scenes.items.ct_prop1.item,
-              left:265, 
-              top:130,
-              rotate: -40
-            })
-            .add({
-              targets: Scenes.items.ct_prop2.item,
-              left:265, 
-              top:215,
-              rotate: -65,
-              complete(){
-                setCC("Click on the 'Head Adapter' to connect it with steel waler.")
-                Scenes.menuItemNumber = 1
-                Scenes.showArrowForMenuItem()
-              }
-            })
-            break
-
-            case 1:
-              anime.timeline({
-                easing: "easeInOutQuad",
-                duration: 1000,
-            })
-            .add({
-              targets: Scenes.items.ct_prop3.item,
-              left:265+80, 
-              top:130-90,
-              rotate: -40
-            })
-            .add({
-              targets: Scenes.items.ct_prop4.item,
-              left:265+80, 
-              top:215-90,
-              rotate: -65,
-              complete(){
-                setIsProcessRunning(false);
-                // Quiz.loadQuiz()
-              }
-            })
-            break
-           }
-
-           ctPropCount++
-      }
-
-
-    // !starter animes
-    beforeAfterAnime()
-    
-    
-    //onclick
-    contentAdderBtns[0].onclick = headAdapterAnime
-    contentAdderBtns[1].onclick = footAdapterAnime
-    contentAdderBtns[2].onclick = ctPropAnime
-      contentAdderBtns.forEach(cab=>{
-        let previousFunction = cab.onclick
-        cab.onclick = ()=>{
-          Dom.setBlinkArrow(-1)
-          previousFunction()
+                complete() {
+                  setCC("Click on the 'Foot Adapter' to support the CT Prop.");
+                  Scenes.showArrowForMenuItem();
+                },
+              });
+            break;
         }
-      })
-    // setCC("Click 'Next' to go to next step");
-        //   Dom.setBlinkArrow(true, 790, 408).play();
-        //   setIsProcessRunning(false);
-          anime({
-            duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
-          });
-        // };
+        headAdapterCount++;
+      };
+
+      let footAdapterCount = 0;
+      const footAdapterAnime = () => {
+        switch (footAdapterCount) {
+          case 0:
+            anime({
+              easing: "easeInOutQuad",
+              targets: Scenes.items.foot_adapter1.item,
+              left: 310,
+              top: 260,
+              duration: 1000,
+              complete() {
+                setCC("Click on the 'CT Prop' to support the form floor panel.");
+                Scenes.showArrowForMenuItem();
+              },
+            });
+            break;
+
+          case 1:
+            anime({
+              easing: "easeInOutQuad",
+              targets: Scenes.items.foot_adapter2.item,
+              left: 310 + 80,
+              top: 260 - 90,
+              duration: 1000,
+              complete() {
+                setCC("Click on the 'CT Prop' to support the form floor panel.");
+                Scenes.showArrowForMenuItem();
+              },
+            });
+            break;
+        }
+        footAdapterCount++;
+      };
+
+      let ctPropCount = 0;
+      const ctPropAnime = () => {
+        switch (ctPropCount) {
+          case 0:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 1000,
+              })
+              .add({
+                targets: Scenes.items.ct_prop1.item,
+                left: 265,
+                top: 130,
+                rotate: -40,
+              })
+              .add({
+                targets: Scenes.items.ct_prop2.item,
+                left: 265,
+                top: 215,
+                rotate: -65,
+                complete() {
+                  setCC("Click on the 'Head Adapter' to connect it with steel waler.");
+                  Scenes.menuItemNumber = 1;
+                  Scenes.showArrowForMenuItem();
+                },
+              });
+            break;
+
+          case 1:
+            anime
+              .timeline({
+                easing: "easeInOutQuad",
+                duration: 1000,
+              })
+              .add({
+                targets: Scenes.items.ct_prop3.item,
+                left: 265 + 80,
+                top: 130 - 90,
+                rotate: -40,
+              })
+              .add({
+                targets: Scenes.items.ct_prop4.item,
+                left: 265 + 80,
+                top: 215 - 90,
+                rotate: -65,
+                complete() {
+                  setIsProcessRunning(false);
+                  // Quiz.loadQuiz()
+                },
+              });
+            break;
+        }
+
+        ctPropCount++;
+      };
+
+      // !starter animes
+      beforeAfterAnime();
+
+      //onclick
+      contentAdderBtns[0].onclick = headAdapterAnime;
+      contentAdderBtns[1].onclick = footAdapterAnime;
+      contentAdderBtns[2].onclick = ctPropAnime;
+      contentAdderBtns.forEach((cab) => {
+        let previousFunction = cab.onclick;
+        cab.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          previousFunction();
+        };
+      });
+      // setCC("Click 'Next' to go to next step");
+      //   Dom.setBlinkArrow(true, 790, 408).play();
+      //   setIsProcessRunning(false);
+      anime({
+        duration: 1000,
+        complete() {
+          Quiz.loadQuiz();
+        },
+      });
+      // };
       return true;
     }),
     (step10 = function () {
       setIsProcessRunning(true);
-      Dom.hideAll()
-      Scenes.setStepHeading(
-        "Step 10",
-        "Repeat step 2 to step 9 to build remaining three sides of the wall."
-      );
+      Dom.hideAll();
+      Scenes.setStepHeading("Step 10", "Repeat step 2 to step 9 to build remaining three sides of the wall.");
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
 
       //! Required Items
-      Scenes.items._wall_wall_front_side.set(170-120,-30-50,700).zIndex(3)
+      Scenes.items._wall_wall_front_side.set(170 - 120, -30 - 50, 700).zIndex(3);
 
       // Scenes.items._wall_wall_left_side .set(-255,-30+45 ,470).zIndex(4)
       // Scenes.items._wall_wall_back_side .set(170-100,-30-50,600).zIndex(2)
       // Scenes.items._wall_wall_right_side.set(170-65 ,-30-10,400).zIndex(1)
-        
-     
-      
-      
+
       // !final pos
-       // Scenes.items._wall_wall_left_side .set(170-255,-30+45 ,470).zIndex(4).hide()
+      // Scenes.items._wall_wall_left_side .set(170-255,-30+45 ,470).zIndex(4).hide()
       // Scenes.items._wall_wall_back_side .set(170-100,-30-50,600).zIndex(2)
       // Scenes.items._wall_wall_right_side.set(170-65 ,-30-10,400).zIndex(1).hide()
-     
-      // content adder         
+
+      // content adder
       Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
       Scenes.contentAdderAddBtn("Left Side");
       Scenes.contentAdderAddBtn("Back Side");
@@ -3211,85 +3089,84 @@ const Scenes = {
 
       let contentAdderBtns = getAll(".content-adder-box .btn");
 
+      const leftSideAnime = () => {
+        // ! solution
+        Scenes.items._wall_wall_left_side.set(-255, -30 + 45, 470).zIndex(4);
 
-      const leftSideAnime = ()=>{
-        // ! solution 
-              Scenes.items._wall_wall_left_side .set(-255,-30+45 ,470).zIndex(4)
-
-                anime.timeline({
-                  easing: "easeInOutQuad",
-                  duration: 2000,
-              })
-              .add({
-                targets: Scenes.items._wall_wall_left_side.item,
-                left:170-255,
-                complete(){
-                  setCC("Click on the 'Back Side' to add back side of the wall.")
-                  Scenes.showArrowForMenuItem()
-                }
-              })
-              
-    }
-
-    const backSideAnime = ()=>{
-      // ! solution 
-            Scenes.items._wall_wall_back_side .set(-100,-30-50,600).zIndex(2)
-
-              anime.timeline({
-                easing: "easeInOutQuad",
-                duration: 2000,
-            })
-            .add({
-              targets: Scenes.items._wall_wall_back_side.item,
-              left:170-100,
-              complete(){
-                setCC("Click on the 'Right Side' to add right side of the wall.")
-                Scenes.showArrowForMenuItem()
-              }
-            })
-            
-  }
-    const rightSideAnime = ()=>{
-      // ! solution 
-            Scenes.items._wall_wall_right_side .set(400 ,-30-10,400).zIndex(1)
-
-              anime.timeline({
-                easing: "easeInOutQuad",
-                duration: 2000,
-            })
-            .add({
-              targets: Scenes.items._wall_wall_right_side.item,
-              left:170-65,
-              complete(){
-                setIsProcessRunning(false);
-              }
-            })
-            
-  }
-
-    setCC("Click on the 'Left Side' to add left side of the wall.")
-    Scenes.showArrowForMenuItem()
-    //onclick
-    contentAdderBtns[0].onclick = leftSideAnime
-    contentAdderBtns[1].onclick = backSideAnime
-    contentAdderBtns[2].onclick = rightSideAnime
-      contentAdderBtns.forEach(cab=>{
-        let previousFunction = cab.onclick
-        cab.onclick = ()=>{
-          Dom.setBlinkArrow(-1)
-          previousFunction()
-        }
-      })
-    // setCC("Click 'Next' to go to next step");
-        //   Dom.setBlinkArrow(true, 790, 408).play();
-        //   setIsProcessRunning(false);
-          anime({
-            duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
+            duration: 2000,
+          })
+          .add({
+            targets: Scenes.items._wall_wall_left_side.item,
+            left: 170 - 255,
+            complete() {
+              setCC("Click on the 'Back Side' to add back side of the wall.");
+              Scenes.showArrowForMenuItem();
+            },
           });
-        // };
+      };
+
+      const backSideAnime = () => {
+        // ! solution
+        Scenes.items._wall_wall_back_side.set(-100, -30 - 50, 600).zIndex(2);
+
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
+            duration: 2000,
+          })
+          .add({
+            targets: Scenes.items._wall_wall_back_side.item,
+            left: 170 - 100,
+            complete() {
+              setCC("Click on the 'Right Side' to add right side of the wall.");
+              Scenes.showArrowForMenuItem();
+            },
+          });
+      };
+      const rightSideAnime = () => {
+        // ! solution
+        Scenes.items._wall_wall_right_side.set(400, -30 - 10, 400).zIndex(1);
+
+        anime
+          .timeline({
+            easing: "easeInOutQuad",
+            duration: 2000,
+          })
+          .add({
+            targets: Scenes.items._wall_wall_right_side.item,
+            left: 170 - 65,
+            complete() {
+              setIsProcessRunning(false);
+            },
+          });
+      };
+
+      setCC("Click on the 'Left Side' to add left side of the wall.");
+      Scenes.showArrowForMenuItem();
+      //onclick
+      contentAdderBtns[0].onclick = leftSideAnime;
+      contentAdderBtns[1].onclick = backSideAnime;
+      contentAdderBtns[2].onclick = rightSideAnime;
+      contentAdderBtns.forEach((cab) => {
+        let previousFunction = cab.onclick;
+        cab.onclick = () => {
+          Dom.setBlinkArrow(-1);
+          previousFunction();
+        };
+      });
+      // setCC("Click 'Next' to go to next step");
+      //   Dom.setBlinkArrow(true, 790, 408).play();
+      //   setIsProcessRunning(false);
+      anime({
+        duration: 1000,
+        complete() {
+          Quiz.loadQuiz();
+        },
+      });
+      // };
       return true;
     }),
     // (step11 = function () {
@@ -3313,7 +3190,7 @@ const Scenes = {
     // // Scenes.items.tie_rod2.set(259,130,130,50).rotate(-57).zIndex(2)
     // // Scenes.items.tie_rod3.set(259,210,140,50).rotate(-52).zIndex(2)
     // // Scenes.items.tie_rod4.set(355,245,135,50).rotate(58).zIndex(2)
-    
+
     // // Scenes.items.wing_nut_top1.set(304,187,14).zIndex(10).rotate(-90)
     // // Scenes.items.wing_nut_top2.set(431,106,14).zIndex(10).rotate(60)
     // // Scenes.items.wing_nut_top3.set(216,160,14).zIndex(10).rotate(-70)
@@ -3322,7 +3199,7 @@ const Scenes = {
     // // Scenes.items.wing_nut_top6.set(327,320,14).zIndex(10).rotate(100)
     // // Scenes.items.wing_nut_top7.set(307,335,14).zIndex(10).rotate(-100)
     // // Scenes.items.wing_nut_top8.set(429,264,14).zIndex(10).rotate(60)
-     
+
     // // content adder
     // Scenes.items.contentAdderBox.set(null, -50).show("flex").push();
     // Scenes.contentAdderAddBtn("Tie Rod");
@@ -3337,41 +3214,41 @@ const Scenes = {
     //       anime({
     //         easing: "easeInOutQuad",
     //         targets: Scenes.items.tie_rod1.item,
-    //         left: 355, 
+    //         left: 355,
     //         top: 85,
     //         rotate: 57,
     //         complete(){
     //           setCC("Click on the 'Wing Nut' to tighten the tie rod.")
     //           Dom.setBlinkArrow(true,725,15).play()
     //         }
-    //       })          
+    //       })
     //       break
 
     //       case 1:
     //         anime({
     //           easing: "easeInOutQuad",
     //           targets: Scenes.items.tie_rod2.item,
-    //           left: 259, 
+    //           left: 259,
     //           top: 130,
     //           rotate: -57,
     //         })
     //         break
-          
+
     //         case 2:
     //         anime({
     //           easing: "easeInOutQuad",
     //           targets: Scenes.items.tie_rod3.item,
-    //           left: 259, 
+    //           left: 259,
     //           top: 210,
     //           rotate: -52,
     //         })
     //         break
-            
+
     //         case 3:
     //         anime({
     //           easing: "easeInOutQuad",
     //           targets: Scenes.items.tie_rod4.item,
-    //           left: 355, 
+    //           left: 355,
     //           top: 245,
     //           rotate: 58,
     //         })
@@ -3379,7 +3256,7 @@ const Scenes = {
     //   }
     //   tieRodCount++;
     // }
-    
+
     // let wingNutCount = 0
     // const wingNutAnime = ()=>{
     //   switch(wingNutCount){
@@ -3433,7 +3310,7 @@ const Scenes = {
     //           }
     //         })
     //         break
-            
+
     //       case 2:
     //         anime.timeline({
     //           easing: "easeOutQuad",
@@ -3522,13 +3399,12 @@ const Scenes = {
     //   return true;
     // }),
 
-
     (completed = function () {
       Dom.hideAll();
       Scenes.items.contentAdderBox.setContent("");
 
-            let certificateExpName = get(".certificate .student-detail .row span:nth-child(2)")
-      certificateExpName.innerHTML = Scenes.experimentNameCertificate
+      let certificateExpName = get(".certificate .student-detail .row span:nth-child(2)");
+      certificateExpName.innerHTML = Scenes.experimentNameCertificate;
 
       // get(".btn-save").style.display = "block";
       Scenes.items.btn_save.show().push();
@@ -3547,7 +3423,7 @@ const Scenes = {
       nxtBtn.innerHTML = "Restart";
       nxtBtn.onclick = function () {
         location.reload();
-      }
+      };
 
       return true;
     }),
@@ -3559,37 +3435,36 @@ const Scenes = {
     // }
     if (this.currentStep > 1) {
       Scenes.items.btn_next.setContent("Next");
-      Scenes.items.btn_next.item.onclick = ()=>{}
+      Scenes.items.btn_next.item.onclick = () => {};
       this.currentStep -= 2;
-      this.steps[this.currentStep]()
-      this.currentStep++
-      backDrawerItem()
+      this.steps[this.currentStep]();
+      this.currentStep++;
+      backDrawerItem();
       backProgressBar();
       // reset menu item for showArrow
-      this.menuItemNumber = 1
+      this.menuItemNumber = 1;
     }
   },
   next() {
     //! animation isRunning
     if (isRunning) {
-      return
+      return;
     }
     if (this.currentStep < this.steps.length) {
       if (this.steps[this.currentStep]()) {
         nextDrawerItem();
         nextProgressBar();
         this.currentStep++;
-      }         
+      }
     } else {
-      
     }
   },
-}
+};
 
-// Scenes.steps[2]() 
+// Scenes.steps[2]()
 // stepcalling
-Scenes.currentStep = 0
-Scenes.next()  
+Scenes.currentStep = 0;
+Scenes.next();
 // Scenes.next()
 // Scenes.next()
 
@@ -3630,5 +3505,3 @@ muteBtn.addEventListener("click", () => {
 
 // i really enjoyed the voice of keybord
 // its amazing
-
- 
