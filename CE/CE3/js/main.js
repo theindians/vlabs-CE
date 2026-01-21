@@ -1192,6 +1192,7 @@ const Scenes = {
       Scenes.items.form_floor_corner1.set(-50,75)
       Scenes.items.panel1.set(-250,75)
       Scenes.items.waler_clip1.set(-50,252,50)
+      setCC("Click on the 'Waler Clip' to add it in the lab.");
 
       function walerClicpAnime(){
         anime({
@@ -1258,7 +1259,7 @@ const Scenes = {
       Scenes.items.contentAdderBox.item.innerHTML = "";
 
       // Required Elements
-      Scenes.setStepHeading("Step 3", "Connect form floor corner with form form floor corner using waler clip,");
+      Scenes.setStepHeading("Step 3", "Connect form floor corner with form floor corner using waler clip.");
 
       Scenes.items.contentAdderBox.set(null,-50).show("flex").push();
       Scenes.contentAdderAddBtn("Floor Corner");
@@ -1317,7 +1318,7 @@ const Scenes = {
               duration: 1000,
               complete(){
                 Scenes.showArrowForMenuItem()
-                setCC("Click on the 'Floor Panel' to add it in the lab.");
+                setCC("Click on the 'Floor Panel' to place it with the floor corner.");
               }
             })
             break;
@@ -1347,7 +1348,7 @@ const Scenes = {
               duration: 2000,
               complete(){
                 Scenes.showArrowForMenuItem()
-                setCC("Click on the 'Waler Clip' to add it in the lab.");
+                setCC("Click on the 'Waler Clip' to attach floor corner with floor panel.");
               }
             })
             break;
@@ -1508,7 +1509,7 @@ const Scenes = {
       }
             
       Scenes.showArrowForMenuItem()
-      setCC("Click on the 'Floor Corner' to add it in the lab.");
+      setCC("Click on the 'Floor Corner' to place it with the floor panel.");
       // onclick
       contentAdderBtns[0].onclick = floorCornerAnime;
       contentAdderBtns[1].onclick = floorPanelAnime;
@@ -1633,7 +1634,7 @@ const Scenes = {
             duration: 2000,
             complete(){
               Scenes.showArrowForMenuItem()
-              setCC("Click on the 'Pipe Clamp' to add it in the lab.")
+              setCC("Click on the 'Pipe Clamp' to attach it with pipe waler.")
             }
           })
           break;
@@ -1647,7 +1648,7 @@ const Scenes = {
             duration: 2000,
             complete(){
               Scenes.showArrowForMenuItem()
-              setCC("Click on the 'Pipe Clamp' to add it in the lab.")
+              setCC("Click on the 'Pipe Clamp' to attach it with pipe waler.")
             }
           })
           break;
@@ -1685,7 +1686,7 @@ const Scenes = {
             complete(){
               Scenes.menuItemNumber = 1
               Scenes.showArrowForMenuItem()
-              setCC("Click on the 'Pipe Waler' to add it in the lab.")
+              setCC("Click on the 'Pipe Waler' to attach it with pipe clamp.")
             }
           })
         break;
@@ -1731,7 +1732,7 @@ const Scenes = {
      }
      
      Scenes.showArrowForMenuItem()
-     setCC("Click on the 'Pipe Waler' to add it in the lab.")
+     setCC("Click on the 'Pipe Waler' to attach it with pipe clamp.")
      //onclick pipe waler 
      contentAdderBtns[0].onclick = pipeWalerAnime;
      contentAdderBtns[1].onclick = walerClampAnime;
@@ -1875,6 +1876,7 @@ const Scenes = {
     let steelWalerCount = 0;
     let anchorPlateCount = 0;
     let wingNutCount = 0; 
+    setCC("Click on the 'Waler Connector' to attach it with the steel waler connector.")
 
     const walerConnectorAnime = ()=>{
       switch(walerConnectorCount){
@@ -2551,7 +2553,7 @@ const Scenes = {
       setIsProcessRunning(true);
       Scenes.setStepHeading(
         "Step 7",
-        "Repeat Step 2 to Step 6 for remainnig three sides."
+        "Repeat Step 2 to Step 6 for remaining three sides."
       );
       // todo remove all previous
       Scenes.items.contentAdderBox.setContent("");
@@ -2606,13 +2608,13 @@ const Scenes = {
         easing: "easeOutQuad",
         duration: 3000,
         complete(){
-          // Quiz.loadQuiz();
-
+          Quiz.loadQuiz();
           setIsProcessRunning(false);
         }
       })
     }
 
+    setCC("Repeat Step 2 to Step 6 for remaining three sides.")
     setCC("Click on the 'Left Side' to add left side of the foundation.");      
     Scenes.showArrowForMenuItem()
     //onclick
@@ -2629,12 +2631,6 @@ const Scenes = {
     // setCC("Click 'Next' to go to next step");
     //       Dom.setBlinkArrow(true, 790, 408).play();
     //       setIsProcessRunning(false);
-          anime({
-            duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
-          });
         // };
       return true;
     }),
