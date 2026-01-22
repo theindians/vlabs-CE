@@ -521,7 +521,7 @@ class Dom {
       autoplay: false,
       duration: 300,
     });
-
+    Dom.animePush(blink);
     return blink;
   }
   push() {
@@ -973,7 +973,7 @@ const Scenes = {
         Dom.setBlinkArrow(true, 790, 450);
       }
     })
-    Dom.arrayOfAnimes.push(amineObj);
+    Dom.animePush(amineObj);
     return true;
   }),
     (step1 = function () {
@@ -1327,10 +1327,11 @@ const Scenes = {
                   Dom.setBlinkArrow(-1)
                   let allSpacerDom = getAll(".spacer")
                   let position = [300].reverse()
-                    anime.timeline({
+                    let animeObj = anime.timeline({
                       easing: "easeOutQuad",
                     })
-                    .add({
+                    Dom.animePush(animeObj)
+                    animeObj.add({
                       targets: allSpacerDom[spacerIdx],
                       keyframes: [
                         { top: position[spacerIdx++] },
@@ -1355,11 +1356,12 @@ const Scenes = {
                             Dom.setBlinkArrow(-1)
                             let allSteelRodDom = getAll(".steelrod")
                             let position = [302].reverse()
-                            anime
+                            let animeObj = anime
                               .timeline({
                                 easing: "easeOutQuad",
                               })
-                              .add({
+                            Dom.animePush(animeObj)
+                            animeObj.add({
                                 targets: allSteelRodDom[steelRodIdx],
                                 keyframes: [
                                   { top: position[steelRodIdx++] },
@@ -1393,11 +1395,12 @@ const Scenes = {
                                         // i.style.transform = "rotate(0deg)";
                                       }
                                       let position = [285].reverse();
-                                      anime
+                                      let animeObj = anime
                                         .timeline({
                                           easing: "easeOutQuad",
                                         })
-                                        .add({
+                                      Dom.animePush(animeObj)
+                                      animeObj.add({
                                           targets: allLeftNutDom[nutIdx],
                                           keyframes: [
                                             {
@@ -1427,7 +1430,7 @@ const Scenes = {
                                       if (nutIdx >= position.length) {
                                         contentAdderBtns[3].onclick =
                                               () => {};
-                                        anime({
+                                        let animeObjSmall = anime({
                                           duration: 5700,
                                           complete() {
                                             contentAdderBtns[3].onclick =
@@ -1459,7 +1462,8 @@ const Scenes = {
                                               let animeObj = anime.timeline({
                                                 easing: "easeOutQuad",
                                               })
-                                              .add({
+                                              Dom.animePush(animeObj)
+                                              animeObj.add({
                                                 targets: allWasherDom[repeatIdx * 2 + 2],
                                                 keyframes: [{ top: allPositions[0][repeatIdx] }, { left: 217 }],
                                                 duration: 2000,
@@ -1471,10 +1475,11 @@ const Scenes = {
                                                 complete(){
 
                                                   // spacer
-                                                  anime.timeline({
+                                                  let animeObj = anime.timeline({
                                                     easing: "easeOutQuad",
                                                   })
-                                                  .add({
+                                                  Dom.animePush(animeObj)
+                                                  animeObj.add({
                                                     targets: allSpacerDom[repeatIdx+1],
                                                     keyframes: [
                                                       { top: allPositions[1][repeatIdx] },
@@ -1484,10 +1489,11 @@ const Scenes = {
                                                     complete(){
 
                                                       // steel rod
-                                                      anime.timeline({
+                                                      let animeObj = anime.timeline({
                                                         easing: "easeOutQuad",
                                                       })
-                                                      .add({
+                                                      Dom.animePush(animeObj)
+                                                      animeObj.add({
                                                         targets: allSteelRodDom[repeatIdx+1],
                                                         keyframes: [
                                                           { top: allPositions[2][repeatIdx] },
@@ -1497,10 +1503,11 @@ const Scenes = {
                                                         complete(){
 
                                                           // lock nut
-                                                          anime.timeline({
+                                                          let animeObj = anime.timeline({
                                                             easing: "easeOutQuad",
                                                           })
-                                                          .add({
+                                                          Dom.animePush(animeObj)
+                                                          animeObj.add({
                                                             targets: allLeftNutDom[repeatIdx+1],
                                                             keyframes: [
                                                               {
@@ -1568,8 +1575,8 @@ const Scenes = {
               }
             },
           });
+        Dom.animePush(animeObjSmall)
         Dom.animePush(animeObj)
-
       };
       return true;
     }),
@@ -1646,10 +1653,11 @@ const Scenes = {
 
 
         // anime
-        anime.timeline({
+        let animeObj = anime.timeline({
           easing: "easeOutExpo"
         }) 
-        .add({
+        Dom.animePush(animeObj)
+        animeObj.add({
           targets: Scenes.items.ct_prop1.item,
           left: 250,      
           duration: 3000,
@@ -1681,10 +1689,11 @@ const Scenes = {
           Scenes.items.tempTitle1.set(760,182).setContent("CT Prop").push()
           
           // anime
-        anime.timeline({
+        let animeObj2 = anime.timeline({
           easing: "easeOutExpo"
         }) 
-        .add({
+        Dom.animePush(animeObj2)
+        animeObj2.add({
           targets: Scenes.items.ct_prop3.item,
           left: 640,      
           duration: 3000,
@@ -1701,12 +1710,13 @@ const Scenes = {
         },0)
           
           setIsProcessRunning(false);
-          anime({
+          let animeObj3 = anime({
             duration: 1000,
             complete(){
               // Quiz.loadQuiz()
             }
           });
+          Dom.animePush(animeObj3)
         };
       };
       return true;
@@ -1792,7 +1802,7 @@ const Scenes = {
 
 // Scenes.steps[6]();
 // stepcalling
-Scenes.currentStep = 0 
+Scenes.currentStep = 0; 
 Scenes.next();
 // Scenes.next();
 // Scenes.next();
