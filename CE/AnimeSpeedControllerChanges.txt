@@ -1,0 +1,166 @@
+In index.html
+
+<div class="header-controls"> (paste below this line)
+                <div class="speed-control" title="Animation Speed">
+                  <div class="icon-wrapper" title="Click to Reset Speed">
+                    <svg class="speed-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" opacity="0.4" />
+                      <path d="M12 2a10 10 0 0 1 10 10" />
+                      <path d="M12 12l0-7" id="speed-needle" style="transform-origin: 12px 12px; transition: transform 0.2s ease;" />
+                      <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span class="speed-badge" id="speed-badge"></span>
+                  </div>
+                  <input type="range" id="speed-slider" min="0.5" max="3" step="0.1" value="1" />
+                </div>
+                <div class="divider"></div>
+
+_______________________________________
+
+In main.js
+
+const textToSpeach = (text) => { (replace this function)
+  let utterance = new SpeechSynthesisUtterance();
+  utterance.text = text;
+  utterance.voice = window.speechSynthesis.getVoices()[0];
+  if (isMute) {
+    utterance.rate = 10;
+    utterance.volume = 0;
+  } else {
+    // Sync speech rate with animation speed (1x = 1 rate, up to 2x)
+    utterance.rate = Math.min(2, anime.speed || 1);
+  }
+  window.speechSynthesis.speak(utterance);
+  return utterance;
+};
+
+_______________________________________
+
+In layout.css
+
+add this css below .header-controls .divider
+
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.icon-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.speed-icon {
+  width: 22px;
+  height: 22px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.speed-badge {
+  position: absolute;
+  bottom: 0px;
+  font-size: 9px;
+  font-weight: bold;
+  color: #9f91cc;
+  background: white;
+  padding: 0px 3px;
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: all 0.3s ease;
+  line-height: normal;
+}
+
+.speed-badge.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#speed-slider {
+  width: 0;
+  height: 4px;
+  cursor: pointer;
+  accent-color: #9f91cc;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-left: 0;
+}
+
+.speed-control:hover {
+  gap: 2px;
+}
+
+.speed-control:hover #speed-slider {
+  width: 80px;
+  opacity: 1;
+  pointer-events: auto;
+  margin-left: 4px;
+}
+
+
+_______________________________________
+
+In layout.js
+
+Append these functions at the end of the file
+
+
+// ! Animation Speed Control
+function initSpeedControl() {
+  const speedSlider = document.getElementById("speed-slider");
+  const speedBadge = document.getElementById("speed-badge");
+  const speedNeedle = document.getElementById("speed-needle");
+  const iconWrapper = document.querySelector(".icon-wrapper");
+
+  if (!speedSlider) return;
+
+  const syncSpeed = (speed) => {
+    // Update global anime speed
+    if (typeof anime !== "undefined") {
+      anime.speed = speed;
+    }
+    
+    // Update badge
+    if (speed === 1) {
+      speedBadge.classList.remove("visible");
+    } else {
+      speedBadge.innerText = `${speed}x`;
+      speedBadge.classList.add("visible");
+    }
+
+    // Rotate needle mapping: 0.5x -> -22.5deg, 1x -> 0deg, 3x -> 90deg (approx with 45 factor)
+    const rotation = (speed - 1) * 45; 
+    speedNeedle.style.transform = `rotate(${rotation}deg)`;
+    
+    // Update slider and tooltip
+    speedSlider.value = speed;
+    speedSlider.parentElement.title = `Animation Speed: ${speed}x`;
+  };
+
+  speedSlider.addEventListener("input", (e) => {
+    syncSpeed(Math.min(Math.max(parseFloat(e.target.value), 0.5), 3));
+  });
+
+  // Reset speed to 1x on icon/badge click
+  iconWrapper.addEventListener("click", () => {
+    syncSpeed(1);
+  });
+
+  // Default init
+  syncSpeed(1);
+}
+
+initSpeedControl();
+

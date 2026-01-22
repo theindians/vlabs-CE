@@ -221,6 +221,74 @@ body {
   margin: 0 4px;
 }
 
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.icon-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.speed-icon {
+  width: 22px;
+  height: 22px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.speed-badge {
+  position: absolute;
+  bottom: 0px;
+  font-size: 9px;
+  font-weight: bold;
+  color: #9f91cc;
+  background: white;
+  padding: 0px 3px;
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: all 0.3s ease;
+  line-height: normal;
+}
+
+.speed-badge.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#speed-slider {
+  width: 0;
+  height: 4px;
+  cursor: pointer;
+  accent-color: #9f91cc;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-left: 0;
+}
+
+.speed-control:hover {
+  gap: 2px;
+}
+
+.speed-control:hover #speed-slider {
+  width: 80px;
+  opacity: 1;
+  pointer-events: auto;
+  margin-left: 4px;
+}
+
 .drawer-toggle {
   position: absolute;
   left: 12px;

@@ -321,6 +321,9 @@ const textToSpeach = (text) => {
   if (isMute) {
     utterance.rate = 10;
     utterance.volume = 0;
+  } else {
+    // Sync speech rate with animation speed (1x = 1 rate, up to 2x)
+    utterance.rate = Math.min(2, anime.speed || 1);
   }
   window.speechSynthesis.speak(utterance);
   return utterance;
@@ -346,7 +349,7 @@ function setCC(text = null, speed = null) {
   ccQueue.push(text);
   ccObj = new Typed(ccDom, {
     strings: ["", ...ccQueue],
-    typeSpeed: 25,
+    typeSpeed: 25 / (anime.speed || 1),
     onStringTyped() {
       ccQueue.shift();
       // if(ccQueue.length != 0){
@@ -2861,24 +2864,5 @@ muteBtn.addEventListener("click", () => {
     window.speechSynthesis.cancel();
   }
 });
-// Scenes.steps[2]()
-// Scenes.steps[6]()
-// Scenes.steps[5]()
-// Scenes.steps[5]()
-// Scenes.steps[5]()
-// Scenes.steps[6]()
 
-// i really enjoyed the voice of keybord
-// its amazing
 
-// mouse position
-// function getCursor(event) {
-//   let x = event.clientX;
-//   let y = event.clientY;
-//   let _position = `X: ${x - 419}<br>Y: ${y - 169}`;
-
-//   const infoElement = document.getElementById("info");
-//   infoElement.innerHTML = _position;
-//   infoElement.style.top = y + "px";
-//   infoElement.style.left = x + 20 + "px";
-// }

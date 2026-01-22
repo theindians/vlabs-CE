@@ -145,6 +145,19 @@
               </div>
               <p style="text-transform: uppercase">Foundation Formwork</p>
               <div class="header-controls">
+                <div class="speed-control" title="Animation Speed">
+                  <div class="icon-wrapper" title="Click to Reset Speed">
+                    <svg class="speed-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" opacity="0.4" />
+                      <path d="M12 2a10 10 0 0 1 10 10" />
+                      <path d="M12 12l0-7" id="speed-needle" style="transform-origin: 12px 12px; transition: transform 0.2s ease;" />
+                      <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span class="speed-badge" id="speed-badge"></span>
+                  </div>
+                  <input type="range" id="speed-slider" min="0.5" max="3" step="0.1" value="1" />
+                </div>
+                <div class="divider"></div>
                 <img class="btn btn-mute" src="./src/images/speech_on_btn.png" title="Click To Mute" />
                 <div class="divider"></div>
                 <div id="fullscreen-btn" class="header-btn btn" title="Toggle Fullscreen">

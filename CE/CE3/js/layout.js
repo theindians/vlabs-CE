@@ -82,3 +82,50 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 document.getElementById("fullscreen-btn").addEventListener("click", toggleFullscreen);
+
+// ! Animation Speed Control
+function initSpeedControl() {
+  const speedSlider = document.getElementById("speed-slider");
+  const speedBadge = document.getElementById("speed-badge");
+  const speedNeedle = document.getElementById("speed-needle");
+  const iconWrapper = document.querySelector(".icon-wrapper");
+
+  if (!speedSlider) return;
+
+  const syncSpeed = (speed) => {
+    // Update global anime speed
+    if (typeof anime !== "undefined") {
+      anime.speed = speed;
+    }
+    
+    // Update badge
+    if (speed === 1) {
+      speedBadge.classList.remove("visible");
+    } else {
+      speedBadge.innerText = `${speed}x`;
+      speedBadge.classList.add("visible");
+    }
+
+    // Rotate needle mapping: 0.5x -> -22.5deg, 1x -> 0deg, 3x -> 90deg (approx with 45 factor)
+    const rotation = (speed - 1) * 45; 
+    speedNeedle.style.transform = `rotate(${rotation}deg)`;
+    
+    // Update slider and tooltip
+    speedSlider.value = speed;
+    speedSlider.parentElement.title = `Animation Speed: ${speed}x`;
+  };
+
+  speedSlider.addEventListener("input", (e) => {
+    syncSpeed(Math.min(Math.max(parseFloat(e.target.value), 0.5), 3));
+  });
+
+  // Reset speed to 1x on icon/badge click
+  iconWrapper.addEventListener("click", () => {
+    syncSpeed(1);
+  });
+
+  // Default init
+  syncSpeed(1);
+}
+
+initSpeedControl();
