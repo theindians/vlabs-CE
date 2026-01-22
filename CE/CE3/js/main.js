@@ -1,5 +1,6 @@
 // * Audio Mute
 let isMute = false;
+let currentSpeechText = "";
 
 // * Current Date
 let cd = new Date();
@@ -49,14 +50,21 @@ const Quiz = {
   loadQuizCallCount: 0,
   currentQuiz: 0,
   score: 0,
+  completedSteps: [],
+  currentStepId: null,
   loadQuiz() {
+    const stepId = Scenes.currentStep;
+    if (this.completedSteps.includes(stepId)) {
+      return;
+    }
+    this.currentStepId = stepId;
 
     
     if (this.currentQuiz >= this.quizData.length) {
       return;
     }
     document.querySelector(".transparent-box").style.display = "block";
-    this.loadQuizCallCount++;
+    this.loadQuizCallCount = this.currentQuiz + 1;
     window.speechSynthesis.cancel();
     setCC("Choose the correct answer.");
     this.deselectAnswers();
@@ -146,9 +154,13 @@ const Quiz = {
 
         okBtn.textContent = "Ok";
         okBtn.onclick = function(){
+          if (Quiz.currentStepId !== null) {
+            Quiz.completedSteps.push(Quiz.currentStepId);
+            Quiz.currentStepId = null;
+          }
           Quiz.close();
           Quiz.init();
-        }                                                                                                                      
+        }     
 
         // to stop the next question
         // if (this.currentQuiz < this.quizData.length) {
@@ -313,16 +325,14 @@ let student_name = "";
 
 // ! text to audio
 
-const 
-
-
-textToSpeach = (text) => {
-  // if(isMute){
-  //   return;
-  // }
+const textToSpeach = (text) => {
   let utterance = new SpeechSynthesisUtterance();
   utterance.text = text;
   utterance.voice = window.speechSynthesis.getVoices()[0];
+  if (isMute){
+    utterance.rate = 10;
+    utterance.volume = 0;
+  }
   window.speechSynthesis.speak(utterance);
   return utterance;
 };
@@ -332,17 +342,23 @@ let ccQueue = [];
 // for subtitile
 let ccObj = null;
 function setCC(text = null, speed = null) {
+  currentSpeechText = text;
   if (ccObj != null) {
     ccObj.destroy();
+    ccObj = null;
   }
   
   let ccDom = get(".steps-subtitle .subtitle");
+  if (!text || text.trim() === "") {
+    ccDom.innerHTML = "";
+    ccQueue = [];
+    return ccDom;
+  }
   ccQueue.push(text);
   ccObj = new Typed(ccDom, {
     strings: ["", ...ccQueue],
     typeSpeed: 25,
     onStringTyped(){
-       ;
       ccQueue.shift();
       // if(ccQueue.length != 0){
       //   setCC(ccQueue.shift())
@@ -452,8 +468,15 @@ class Dom {
   static hideAll() {
     //to empty the setCC
     setCC("");
+    if (typeof Scenes !== "undefined" && Scenes.intru) {
+      Scenes.intru.destroy();
+      Scenes.intru = null;
+    }
+
     // to delete all content of content adder menu
-    Scenes.items.contentAdderBox.setContent("");
+    if (typeof Scenes !== "undefined") {
+      Scenes.items.contentAdderBox.setContent("");
+    }
     for (let i of Dom.arrayOfItems) {
       i.hide();
       i.opacity();
@@ -502,6 +525,7 @@ class Dom {
       autoplay: false,
       duration: 300,
     });
+    Dom.animePush(blink);
 
     return blink;
   }
@@ -865,6 +889,9 @@ const Scenes = {
   activeAllMenuItems(){
     getAll(".content-adder-box li").forEach(item=>item.style.pointerEvents = "")
   },
+  lockAllMenuItems(){
+    getAll(".content-adder-box li").forEach(item=>item.style.pointerEvents = "none")
+  },
   repeatShowArrowForMenuItem(){
     this.showArrowForMenuItem(true)
   },
@@ -908,6 +935,7 @@ const Scenes = {
       show(inputWindow, "flex");
       let man = new Dom("man").set(650, 80).push();
 
+      new Dom(".user-input").push();
       let submitBtn = get("#nameSubmitBtn");
       submitBtn.onclick = () => {
         student_name = get("#stuName").value;
@@ -944,9 +972,10 @@ const Scenes = {
               // Scenes.items.tempText.innerHTML = `👋 Hey!<br>${fName}`;
               Scenes.items.tempText.item.style.fontWeight = "bold";
               // show(Scenes.items.tempText);
-              intru = new Typed(Scenes.items.tempText.item, {
+              Scenes.intru = new Typed(Scenes.items.tempText.item, {
                 strings: ["", `Hey!👋<br>${fName}`],
                 typeSpeed: 25,
+                showCursor: false,
               });
               Scenes.items.tempText.set(482, 1);
               textToSpeach(`Hey! ${fName}`);
@@ -962,7 +991,10 @@ const Scenes = {
           .add({
             begin(){
                // to hide previous step images
-               intru.destroy();
+               if (Scenes.intru) {
+                 Scenes.intru.destroy();
+                 Scenes.intru = null;
+               }
                Dom.hideAll();
               Scenes.items.welcomeBox.show("flex");
             }
@@ -1024,14 +1056,14 @@ const Scenes = {
       Scenes.items.pipe_waler_cutout1.set(570,360,20,330)
       Scenes.items.tempTitle11.set(689,380).setContent("(Waler Pipe)")
 
-    anime({
+    Dom.animePush(anime({
       duration:4000, 
       complete(){
         setIsProcessRunning(false);
         Dom.setBlinkArrow(true, 790, 450).play();
       }
 
-    })
+    }))
     return true;
   }),
     (step1 = function () {
@@ -1072,7 +1104,7 @@ const Scenes = {
       Scenes.items.chalk_with_hand.item.onclick = ()=>{
         Dom.setBlinkArrow(-1);
 
-        anime.timeline({
+        Dom.animePush(anime.timeline({
           easing: "easeOutExpo"
         })
         .add({
@@ -1163,7 +1195,7 @@ const Scenes = {
             setCC("Click 'Next' to go to next step")
             setIsProcessRunning(false)
           }
-        },15500)
+        },15500))
       }
       return true
     }),
@@ -1195,7 +1227,7 @@ const Scenes = {
       setCC("Click on the 'Waler Clip' to add it in the lab.");
 
       function walerClicpAnime(){
-        anime({
+        Dom.animePush(anime({
           targets: Scenes.items.waler_clip1.item,
           left: 556,
           easing: "easeInOutQuad",
@@ -1205,11 +1237,11 @@ const Scenes = {
             Scenes.showArrowForMenuItem()
             
           }
-        })
+        }))
       }
 
       function formFloorPanelAnime(){
-        anime({
+        Dom.animePush(anime({
           targets: Scenes.items.panel1.item,
           left: 245,
           easing: "easeInOutQuad",
@@ -1218,11 +1250,11 @@ const Scenes = {
             setCC("Click on the 'Form Floor Corner' to add corner in the lab.")
             Scenes.showArrowForMenuItem()
           }
-        })
+        }))
       }
 
       function formFloorCornerAinme(){
-        anime({
+        Dom.animePush(anime({
           targets: Scenes.items.form_floor_corner1.item,
           left: 73,
           easing: "easeInOutQuad",
@@ -1230,7 +1262,7 @@ const Scenes = {
           complete(){
             setIsProcessRunning(false);
           }
-        })
+        }))
       }
 
       Scenes.showArrowForMenuItem()
@@ -1310,7 +1342,7 @@ const Scenes = {
         Dom.setBlinkArrow(-1);
         switch(cornerCount){
           case 0:
-            anime({
+            Dom.animePush(anime({
               easing: "easeInOutQuad",
               targets: [Scenes.items.form_floor_corner2.item],
               left: 121,
@@ -1320,17 +1352,17 @@ const Scenes = {
                 Scenes.showArrowForMenuItem()
                 setCC("Click on the 'Floor Panel' to place it with the floor corner.");
               }
-            })
+            }))
             break;
 
           case 1:
-            anime({
+            Dom.animePush(anime({
               easing: "easeInOutQuad",
               targets: [Scenes.items.form_floor_corner1.item],
               left: 626,
               top: 87,
               duration: 2000,
-            })
+            }))
             break;
         }
         cornerCount++;
@@ -1340,7 +1372,7 @@ const Scenes = {
         Dom.setBlinkArrow(-1)
         switch(panelCount){
           case 0:
-            anime({
+            Dom.animePush(anime({
               easing: "easeInOutQuad",
               targets: [Scenes.items.panel3.item],
               left: 153,
@@ -1350,28 +1382,28 @@ const Scenes = {
                 Scenes.showArrowForMenuItem()
                 setCC("Click on the 'Waler Clip' to attach floor corner with floor panel.");
               }
-            })
+            }))
             break;
           
           case 1:
-            anime({
+            Dom.animePush(anime({
               easing: "easeInOutQuad",
               targets: [Scenes.items.panel2.item],
               left: 311,
               top: 95,
               duration: 2000,
-            })
+            }))
             break;
           
           case 2:
-            anime({
+            Dom.animePush(anime({
               easing: "easeInOutQuad",
               targets: [Scenes.items.panel1.item],
               left: 469,
               top: 95,
               duration: 2000,
               
-            })
+            }))
             break;
           
         }
@@ -1383,7 +1415,7 @@ const Scenes = {
         let gap;
         switch(walerClipCount){
           case 0:
-            anime.timeline({
+            Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1500,
             })
@@ -1410,12 +1442,12 @@ const Scenes = {
                 Scenes.showArrowForMenuItem()
                 setCC("Click on the 'Repeat' to repeat the above steps.");
               }
-            })
+            }))
             break;
           
           case 1:
             gap = (156*walerClipCount);
-            anime.timeline({
+            Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
             })
             .add({
@@ -1440,12 +1472,12 @@ const Scenes = {
               complete(){
                 Scenes.repeatShowArrowForMenuItem()
               }
-            })
+            }))
             break;
           
           case 2:
             gap = (156*walerClipCount);
-            anime.timeline({
+            Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
             })
             .add({
@@ -1470,12 +1502,12 @@ const Scenes = {
               complete(){
                 Scenes.repeatShowArrowForMenuItem()
               }
-            })
+            }))
             break;
           
             case 3:
               gap = (156*walerClipCount);
-              anime.timeline({
+              Dom.animePush(anime.timeline({
                 easing: "easeInOutQuad",
               })
               .add({
@@ -1502,7 +1534,7 @@ const Scenes = {
                   // Quiz.loadQuiz();
                   setIsProcessRunning(false);
                 }
-              })
+              }))
               break;
         }
         walerClipCount++;
@@ -1626,7 +1658,7 @@ const Scenes = {
      const pipeWalerAnime = ()=>{
       switch(pipeCount){
         case 0:
-          anime({
+          Dom.animePush(anime({
             easing: "easeInOutQuad",
             targets: Scenes.items.pipe_waler_cutout1.item,
             left: 115,
@@ -1636,11 +1668,11 @@ const Scenes = {
               Scenes.showArrowForMenuItem()
               setCC("Click on the 'Pipe Clamp' to attach it with pipe waler.")
             }
-          })
+          }))
           break;
           
         case 1:
-          anime({
+          Dom.animePush(anime({
             easing: "easeInOutQuad",
             targets: Scenes.items.pipe_waler_cutout2.item,
             left: 115,
@@ -1650,7 +1682,7 @@ const Scenes = {
               Scenes.showArrowForMenuItem()
               setCC("Click on the 'Pipe Clamp' to attach it with pipe waler.")
             }
-          })
+          }))
           break;
       }
       pipeCount++;
@@ -1660,7 +1692,7 @@ const Scenes = {
      const walerClampAnime = ()=>{
       switch(walerClampCount){
         case 0:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
             easing: "easeInOutQuad",
             duration: 1000,
           })
@@ -1688,11 +1720,11 @@ const Scenes = {
               Scenes.showArrowForMenuItem()
               setCC("Click on the 'Pipe Waler' to attach it with pipe clamp.")
             }
-          })
+          }))
         break;
           
         case 1:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
             easing: "easeInOutQuad",
             duration: 1000,
           })
@@ -1724,7 +1756,7 @@ const Scenes = {
               // Quiz.loadQuiz();
               setIsProcessRunning(false);
             }
-          })
+          }))
           break;
           
       }
@@ -1881,7 +1913,7 @@ const Scenes = {
     const walerConnectorAnime = ()=>{
       switch(walerConnectorCount){
         case 0:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -1898,10 +1930,10 @@ const Scenes = {
               Scenes.showArrowForMenuItem()
               setCC("Click on the 'Steel Waler' to attach it with the steel waler connector.")
             }
-          })
+          }))
           break
         case 1:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -1914,10 +1946,10 @@ const Scenes = {
             targets: Scenes.items.steel_waler_connector4.item,
             left:380,
             top:216,
-          })
+          }))
           break
         case 2:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -1930,7 +1962,7 @@ const Scenes = {
             targets: Scenes.items.steel_waler_connector6.item,
             left:535,
             top:216,
-          })
+          }))
           break
 
       }
@@ -1940,7 +1972,7 @@ const Scenes = {
     const steelWalerAnime = ()=>{
       switch(steelWalerCount){
         case 0:
-          anime({
+          Dom.animePush(anime({
             easing: "easeInOutQuad",
             targets: Scenes.items.steel_waler1.item,
             left:140,
@@ -1951,27 +1983,27 @@ const Scenes = {
               Scenes.showArrowForMenuItem()
               setCC("Click on the 'Anchor Plate' to attach it with the steel waler connector.")
             }
-          })
+          }))
           break
         case 1:
-          anime({
+          Dom.animePush(anime({
             easing: "easeInOutQuad",
             targets: Scenes.items.steel_waler2.item,
             left:300,
             top:168,
             duration: 1000,
             rotate: 90
-          })
+          }))
           break
         case 2:
-          anime({
+          Dom.animePush(anime({
             easing: "easeInOutQuad",
             targets: Scenes.items.steel_waler3.item,
             left:455,
             top:168,
             duration: 1000,
             rotate: 90
-          })
+          }))
           break
 
         
@@ -1983,7 +2015,7 @@ const Scenes = {
       let rotationCount = 1;
       switch(anchorPlateCount){
         case 0:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -2004,10 +2036,10 @@ const Scenes = {
               Scenes.showArrowForMenuItem()
               setCC("Click on the 'Wing Nut' to tighten it.")
             }
-          })
+          }))
           break
         case 1:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -2024,10 +2056,10 @@ const Scenes = {
               {left:380, top:212,},
               {rotate: 360 * rotationCount, duration: 3000}
             ]
-          })
+          }))
           break
         case 2:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
             easing: "easeInOutQuad",
             duration: 1000,
           })
@@ -2044,7 +2076,7 @@ const Scenes = {
               {left:536, top:212,},
               {rotate: 360 * rotationCount, duration: 3000}
             ]
-          })
+          }))
           break
       }
       anchorPlateCount++;
@@ -2054,7 +2086,7 @@ const Scenes = {
       let rotationCount = 1;
       switch(wingNutCount){
         case 0:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -2075,10 +2107,10 @@ const Scenes = {
               Scenes.showArrowForMenuItem()
               setCC("Click on the 'Repeat' to repeat the previous steps.")
             }
-          })
+          }))
           break
         case 1:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -2098,10 +2130,10 @@ const Scenes = {
             complete(){
               Scenes.repeatShowArrowForMenuItem()
             }
-          })
+          }))
           break
         case 2:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
             easing: "easeInOutQuad",
             duration: 1000,
           })
@@ -2124,11 +2156,15 @@ const Scenes = {
               Scenes.items.larrow2.hide()
               Scenes.items.wing_nut_full.hide()
               Scenes.items.tempTitle1.hide()
-              // Quiz.loadQuiz();
-
-              setIsProcessRunning(false);
+              Dom.animePush(anime({
+                duration: 1000,
+                complete(){
+                  Quiz.loadQuiz()
+                  setIsProcessRunning(false);
+                }
+              }));
             }
-          })
+          }))
           break
       }
       wingNutCount++;
@@ -2141,7 +2177,7 @@ const Scenes = {
     contentAdderBtns[2].onclick = anchorPlateAnime
     contentAdderBtns[3].onclick = wingNutAnime
     contentAdderBtns[4].onclick = ()=>{
-      anime.timeline()
+      Dom.animePush(anime.timeline()
       .add({
         duration: 2000,
         begin(){
@@ -2165,7 +2201,7 @@ const Scenes = {
         begin(){
           wingNutAnime()
         }
-      })
+      }))
     }
     
 
@@ -2181,12 +2217,7 @@ const Scenes = {
     // setCC("Click 'Next' to go to next step");
         //   Dom.setBlinkArrow(true, 790, 408).play();
         //   setIsProcessRunning(false);
-          anime({
-            duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
-          });
+          
         // };
       return true;
     }),
@@ -2325,7 +2356,7 @@ const Scenes = {
     const headAdapterAnime = ()=>{
       switch(headAdapterCount){
         case 0:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -2342,11 +2373,11 @@ const Scenes = {
               setCC("Click on the 'Foot Adapter' to support the CT Prop.")
               Scenes.showArrowForMenuItem()
             }
-          })
+          }))
           break
 
         case 1:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -2359,11 +2390,11 @@ const Scenes = {
             targets: Scenes.items.head_adapter4.item,
             left:380,
             top:212,
-          })
+          }))
           break
 
         case 2:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -2376,7 +2407,7 @@ const Scenes = {
             targets: Scenes.items.head_adapter6.item,
             left:536,
             top:212,
-          })
+          }))
           break
 
       }
@@ -2386,7 +2417,7 @@ const Scenes = {
     const footAdapterAnime = ()=>{
       switch(footAdapterCount){
         case 0:
-          anime({
+          Dom.animePush(anime({
             easing: "easeInOutQuad",
             targets: Scenes.items.foot_adapter1.item,
             left:55,
@@ -2396,25 +2427,25 @@ const Scenes = {
               setCC("Click on the 'CT Prop' to support the form floor panel.")
               Scenes.showArrowForMenuItem()
             }
-          })
+          }))
           break
         case 1:
-          anime({
+          Dom.animePush(anime({
             easing: "easeInOutQuad",
             targets: Scenes.items.foot_adapter2.item,
             left:216,
             top:280,
             duration: 1000,
-          })
+          }))
           break
         case 2:
-          anime({
+          Dom.animePush(anime({
             easing: "easeInOutQuad",
             targets: Scenes.items.foot_adapter3.item,
             left:376,
             top:280,
             duration: 1000,
-          })
+          }))
           break
 
         
@@ -2426,7 +2457,7 @@ const Scenes = {
       let rotationCount = 2;
       switch(ctPropCount){
         case 0:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -2454,10 +2485,10 @@ const Scenes = {
               setCC("Click on the 'Repeat' to repeat the previous steps.")
               Scenes.showArrowForMenuItem()
             }
-          })
-          break
+          }))
+          break;
         case 1:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
               easing: "easeInOutQuad",
               duration: 1000,
           })
@@ -2487,11 +2518,11 @@ const Scenes = {
               Scenes.items.imageBoxTitle.setContent("Foot Adapter")
               Scenes.repeatShowArrowForMenuItem()
             }  
-          })
+          }))
           
-          break
+          break;
         case 2:
-          anime.timeline({
+          Dom.animePush(anime.timeline({
             easing: "easeInOutQuad",
             duration: 1000,
           })
@@ -2508,11 +2539,16 @@ const Scenes = {
             top:190,
             rotate: 50,
             complete(){
-              // Quiz.loadQuiz();
+              Dom.animePush(anime({
+                duration: 1000,
+                complete(){
+                  Quiz.loadQuiz()
+                  setIsProcessRunning(false);
+                }
+              }));
 
-              setIsProcessRunning(false);
             }
-          })
+          }))
           break
       }
 
@@ -2540,12 +2576,6 @@ const Scenes = {
     // setCC("Click 'Next' to go to next step");
     //       Dom.setBlinkArrow(true, 790, 408).play();
     //       setIsProcessRunning(false);
-          anime({
-            duration: 1000,
-            complete(){
-              Quiz.loadQuiz()
-            }
-          });
         // };
       return true;
     }),
@@ -2573,7 +2603,7 @@ const Scenes = {
 
     const leftSideAnime = ()=>{
       Scenes.items.full_foundation_front2.hidden(false)
-      anime({
+      Dom.animePush(anime({
         targets: Scenes.items.full_foundation_front2.item,
         left: 0,
         easing: "easeOutQuad",
@@ -2582,12 +2612,12 @@ const Scenes = {
           setCC("Click on the 'Back Side' to add back side of the foundation.");      
           Scenes.showArrowForMenuItem()
         }
-      })
+      }))
     }
     
     const backSideAnime = ()=>{
       Scenes.items.full_foundation_front3.hidden(false)
-      anime({
+      Dom.animePush(anime({
         targets: Scenes.items.full_foundation_front3.item,
         top: 0,
         left: 0,
@@ -2597,12 +2627,12 @@ const Scenes = {
           setCC("Click on the 'Right Side' to add right side of the foundation.");      
           Scenes.showArrowForMenuItem()
         }
-      })
+      }))
     }
 
     const rightSideAnime = ()=>{
       Scenes.items.full_foundation_front4.hidden(false)
-      anime({
+      Dom.animePush(anime({
         targets: Scenes.items.full_foundation_front4.item,
         left: 0,
         easing: "easeOutQuad",
@@ -2611,7 +2641,7 @@ const Scenes = {
           Quiz.loadQuiz();
           setIsProcessRunning(false);
         }
-      })
+      }))
     }
 
     setCC("Repeat Step 2 to Step 6 for remaining three sides.")
@@ -2658,9 +2688,13 @@ const Scenes = {
 
       let nxtBtn = get(".btn-next");
       nxtBtn.innerHTML = "Restart";
-      nxtBtn.onclick = function () {
-        location.reload();
-      };
+      toggleNextBtn();
+      setTimeout(() => {
+        nxtBtn.onclick = function () {
+          location.reload();
+        };
+        toggleNextBtn();
+      }, 2000);
 
       return true;
     }),
@@ -2674,12 +2708,17 @@ const Scenes = {
       Scenes.items.btn_next.setContent("Next");
       Scenes.items.btn_next.item.onclick = ()=>{}
       this.currentStep -= 2;
+      // reset menu item for showArrow
+      this.menuItemNumber = 1;
       this.steps[this.currentStep]();
       this.currentStep++;
       backDrawerItem();
       backProgressBar();
-      // reset menu item for showArrow
-      this.menuItemNumber = 1;
+    }
+    if (this.currentStep > 1) {
+      get(".btn-back").style.visibility = "visible";
+    } else {
+      get(".btn-back").style.visibility = "hidden";
     }
   },
   next() {
@@ -2695,6 +2734,12 @@ const Scenes = {
       }         
     } else {
       
+    }
+
+    if (this.currentStep > 1) {
+      get(".btn-back").style.visibility = "visible";
+    } else {
+      get(".btn-back").style.visibility = "hidden";
     }
   },
 }
@@ -2715,6 +2760,13 @@ backBtn.addEventListener("click", () => {
   Scenes.back();
 });
 
+// ! Global click listener for content-adder buttons to prevent double-triggering
+get(".content-adder-box").addEventListener("click", (e) => {
+  if (e.target.closest(".content-adder")) {
+    Scenes.lockAllMenuItems();
+  }
+}, true); // capturing phase ensures this runs before the button's own onclick
+
 // print certificate
 get(".btn-save").addEventListener("click", () => {
   window.print();
@@ -2726,10 +2778,12 @@ muteBtn.addEventListener("click", () => {
     isMute = false;
     muteBtn.src = "./src/images/speech_on_btn.png";
     muteBtn.title = "Click to Mute";
+    if (currentSpeechText) textToSpeach(currentSpeechText);
   } else {
-    isMute = true;
     muteBtn.src = "./src/images/speech_off_btn.png";
     muteBtn.title = "Click to Unmute";
+    isMute = true;
+    window.speechSynthesis.cancel();
   }
 });
 // Scenes.steps[2]()

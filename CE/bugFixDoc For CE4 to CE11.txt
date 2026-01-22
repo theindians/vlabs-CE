@@ -1,0 +1,275 @@
+mute/unmute speak last text as well, (added)
+intro step submit button cursor, 
+back button not show on first step, (added)
+content adder btn, 
+objective step,
+animObj push, (push every anime object using Dom.animePush() in whole main.js file)
+quiz showing again and again, (added)
+download button show after a delay - fixes (added)
+load every quiz at the end of the step not first
+
+
+_____________________________________________________________
+First give this prompt after completion of this review the changes add the changes
+
+change in whole main.js (except in one place let tl = anime.timeline ignore this anime object in intro step)
+we are using Dom.animePush(animeObj)
+to push all the animation in an array and when user press back or next this will reset the anime object but we are not doing every where can you every anime object using this function in whole main.js so most bugs will reduced related to anime
+
+
+
+then after completion give the below prompt
+_________________________________________________________________
+1) mute/unmute speak last text
+
+let isMute = false; (search and baste below)
+let currentSpeechText = "";
+
+(search and replace)
+const textToSpeach = (text) => {
+  let utterance = new SpeechSynthesisUtterance();
+  utterance.text = text;
+  utterance.voice = window.speechSynthesis.getVoices()[0];
+  if (isMute){
+    utterance.rate = 10;
+    utterance.volume = 0;
+  }
+  window.speechSynthesis.speak(utterance);
+  return utterance;
+};
+
+//queue for 
+let ccQueue = [];
+// for subtitile
+let ccObj = null;
+function setCC(text = null, speed = null) {
+  currentSpeechText = text;
+  if (ccObj != null) {
+    ccObj.destroy();
+    ccObj = null;
+  }
+  
+  let ccDom = get(".steps-subtitle .subtitle");
+  if (!text || text.trim() === "") {
+    ccDom.innerHTML = "";
+    ccQueue = [];
+    return ccDom;
+  }
+  ccQueue.push(text);
+  ccObj = new Typed(ccDom, {
+    strings: ["", ...ccQueue],
+    typeSpeed: 25,
+    onStringTyped(){
+      ccQueue.shift();
+      // if(ccQueue.length != 0){
+      //   setCC(ccQueue.shift())
+      // }
+    }
+  });
+  if (!isMute) textToSpeach(text);
+  return ccDom;
+}
+
+
+muteBtn.addEventListener("click", () => { (search and replace this function)
+  if (isMute) {
+    isMute = false;
+    muteBtn.src = "./src/images/speech_on_btn.png";
+    muteBtn.title = "Click to Mute";
+    if (currentSpeechText) textToSpeach(currentSpeechText);
+  } else {
+    muteBtn.src = "./src/images/speech_off_btn.png";
+    muteBtn.title = "Click to Unmute";
+    isMute = true;
+    window.speechSynthesis.cancel();
+  }
+});
+
+____________________________________________________________
+2) hideAll
+
+  static hideAll() {
+    //to empty the setCC
+    setCC("");
+    if (typeof Scenes !== "undefined" && Scenes.intru) {
+      Scenes.intru.destroy();
+      Scenes.intru = null;
+    }
+
+    // to delete all content of content adder menu
+    if (typeof Scenes !== "undefined") {
+      Scenes.items.contentAdderBox.setContent("");
+    }
+    for (let i of Dom.arrayOfItems) {
+      i.hide();
+      i.opacity();
+    }
+    // * reset animes
+    for (let i of Dom.arrayOfAnimes){
+      // to reset each anime after back btn pressed
+      i.reset();
+    } 
+    Dom.resetItems();
+  }
+
+___________________________________________________________
+3) content adder btn fix and disable click event after user clicked (prevent invalid clicks)
+
+lockAllMenuItems(){
+    getAll(".content-adder-box li").forEach(item=>item.style.pointerEvents = "none")
+  },
+  repeatShowArrowForMenuItem(){   (search this line and paste above function)
+
+
+ this.menuItemNumber = 1;
+ this.steps[this.currentStep](); (search this line and paste above line at above this function call)
+
+
+get(".btn-save").addEventListener("click", () => { (search this line and paste above it)
+// ! Global click listener for content-adder buttons to prevent double-triggering
+get(".content-adder-box").addEventListener("click", (e) => {
+  if (e.target.closest(".content-adder")) {
+    Scenes.lockAllMenuItems();
+  }
+}, true); // capturing phase ensures this runs before the button's own onclick
+
+
+
+
+___________________________________________________________
+4) download button show after a delay - fixes
+
+nxtBtn.onclick = (search this)
+
+ toggleNextBtn();
+      setTimeout(() => {
+        nxtBtn.onclick = function () {
+          location.reload();
+        };
+        toggleNextBtn();
+      }, 2000);
+
+
+___________________________________________________________
+5) back button not show on first step
+
+back() (search this and add in last
+
+if (this.currentStep > 1) {
+      get(".btn-back").style.visibility = "visible";
+    } else {
+      get(".btn-back").style.visibility = "hidden";
+    }
+
+next() (search this and add in last)
+
+ if (this.currentStep > 1) {
+      get(".btn-back").style.visibility = "visible";
+    } else {
+      get(".btn-back").style.visibility = "hidden";
+    }
+
+
+___________________________________________________________
+6) quiz showing again and again
+
+in quiz.css
+.quiz-container { (search and add only one property)
+  z-index: 1101; 
+
+
+in layout.css
+.transparent-box { (search and replace)
+    display: none;
+    height: 92%;
+    bottom: 0;
+    width: 950px;
+    background-color: #00000040;
+    z-index: 1100;
+    position: absolute;
+
+}
+
+
+score: 0, (search this and paste below line below of it)
+  completedSteps: [],
+  currentStepId: null,
+
+
+loadQuiz() { (search this and paste below line below of it)
+    const stepId = Scenes.currentStep;
+    if (this.completedSteps.includes(stepId)) {
+      return;
+    }
+    this.currentStepId = stepId;
+
+
+this.loadQuizCallCount++; (search this and replace with below line)
+this.loadQuizCallCount = this.currentQuiz + 1;
+
+okBtn.onclick = function(){ (replace this okBtn.onclick function with this function)
+          if (Quiz.currentStepId !== null) {
+            Quiz.completedSteps.push(Quiz.currentStepId);
+            Quiz.currentStepId = null;
+          }
+          Quiz.close();
+          Quiz.init();
+        }     
+
+
+___________________________________________________________
+7) intro step submit button cursor at intro = () => {
+
+in layout.css
+.main-window .anime-header { search and add and replace)
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    color: white;
+    background-color: #3D246C;
+    z-index: 6000;
+}
+
+.anime-footer .btn-back {
+    visibility: hidden;
+}
+
+
+
+new Dom(".user-input").push();
+      let submitBtn = get("#nameSubmitBtn"); (search this line and paste above it)
+
+intru = new Typed(Scenes.items.tempText.item, { (replace this line with this line)
+Scenes.intru = new Typed(Scenes.items.tempText.item, {
+showCursor: false, (add this property also)
+
+ // to hide previous step images
+               intru.destroy();   (search this and replace with below condition)
+ if (Scenes.intru) {
+                 Scenes.intru.destroy();
+                 Scenes.intru = null;
+               }
+
+
+
+_________________________________________
+8) additional changes
+
+in layout.css
+
+add after .transparent-box {}
+.btn-save {
+    position: absolute;
+    right: 90px;
+    bottom: 6px;
+}
+
+
+
+
+
+
+
+
+
